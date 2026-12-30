@@ -7,7 +7,7 @@ public import Definitions.Def_GroupCohomology_CochainCup
 public import Definitions.Def_GroupCohomology_IsGradedCupProduct
 public import Definitions.Def_GroupCohomology_IsTateCupProduct
 public import Definitions.Def_GroupCohomology_RelationModule
-public import Theorems.Thm_Rep_nonempty_res_free_iso_free
+public import P2M.Sol.S_Rep_nonempty_res_free_iso_free
 public import Theorems.Thm_Rep_isZero_tateCohomology_free_tensor
 public import Theorems.Thm_Rep_isZero_tateCohomology_of_retract
 set_option backward.proofsInPublic true

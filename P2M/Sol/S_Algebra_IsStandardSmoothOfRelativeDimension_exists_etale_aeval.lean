@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
-public import Theorems.Thm_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
+public import P2M.Sol.S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
+public import P2M.Sol.S_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -77,3 +80,27 @@ theorem solution
     ∃ x : Fin n → S,
       (MvPolynomial.aeval x : MvPolynomial (Fin n) R →ₐ[R] S).toRingHom.Etale :=
   FrobRankC3.main n
+
+end S_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_aeval
+    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] (n : ℕ)
+    [Algebra.IsStandardSmoothOfRelativeDimension n R S] :
+    ∃ x : Fin n → S,
+      (MvPolynomial.aeval x : MvPolynomial (Fin n) R →ₐ[R] S).toRingHom.Etale := by p2m_exact_reverting @_root_.P2MW.S_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval.solution
+
+end

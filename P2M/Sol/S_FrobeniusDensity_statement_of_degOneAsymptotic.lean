@@ -1,7 +1,7 @@
 module
-public import Theorems.Thm_FrobeniusDensity_weight_eq
-public import Theorems.Thm_FrobeniusDensity_sum_moebius_mul_pos
-public import Theorems.Thm_FrobeniusDensity_ncard_conj_gen_ne_zero_iff
+public import P2M.Sol.S_FrobeniusDensity_weight_eq
+public import P2M.Sol.S_FrobeniusDensity_sum_moebius_mul_pos
+public import P2M.Sol.S_FrobeniusDensity_ncard_conj_gen_ne_zero_iff
 public import Theorems.Thm_FrobeniusDensity_ncard_degreeOne_primesOver_eq_ncard_frobFixed
 public import Mathlib.Analysis.Asymptotics.Lemmas
 set_option backward.proofsInPublic true

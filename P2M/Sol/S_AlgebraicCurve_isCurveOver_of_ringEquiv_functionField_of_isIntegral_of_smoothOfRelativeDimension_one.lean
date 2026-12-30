@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.Algebraic.MvPolynomial
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
-public import Theorems.Thm_AlgebraicCurve_exists_transcendental_isSeparable_of_finrank_kaehlerDifferential_eq_one
+public import P2M.Sol.S_AlgebraicCurve_exists_transcendental_isSeparable_of_finrank_kaehlerDifferential_eq_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

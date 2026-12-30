@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.GroupTheory.OrderOfElement
@@ -10,14 +11,17 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Algebra.Rat
 public import Definitions.Def_EllipticCurve_FifteenA1
-public import Theorems.Thm_WeierstrassCurve_card_dvd_card_reduction_of_nsmul_eq_zero
+public import P2M.Sol.S_WeierstrassCurve_card_dvd_card_reduction_of_nsmul_eq_zero
 public import Theorems.Thm_ModularCurve_FifteenA1_selmerBound
 public import Theorems.Thm_ModularCurve_FifteenA1_secondDescentInput
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.GroupTheory.Torsion
+public import Mathlib
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -747,3 +751,21 @@ p2m_reactivate "P2MW.S_ModularCurve_FifteenA1_coords_of_equation.M4cP1"
 
 theorem solution (x y : ℚ) (h : y ^ 2 + x * y + y = x ^ 3 + x ^ 2 - 10 * x - 10) : (x = -2 ∧ y = 3) ∨ (x = 3 ∧ y = -2) ∨ (x = -2 ∧ y = -2) ∨ (x = -1 ∧ y = 0) ∨ (x = 8 ∧ y = 18) ∨ (x = -13 / 4 ∧ y = 9 / 8) ∨ (x = 8 ∧ y = -27) :=
   M4cP1.coords_of_equation x y h
+
+end S_ModularCurve_FifteenA1_coords_of_equation
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularCurve_FifteenA1_coords_of_equation.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
+attribute [-simp] ModularCurve.FifteenA1.deltaPair_zero ModularCurve.FifteenA1.shortW_a₄ ModularCurve.FifteenA1.shortW_a₁ ModularCurve.FifteenA1.shortW_a₂ ModularCurve.FifteenA1.shortW_a₆ ModularCurve.FifteenA1.shortW_a₃ compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
+
+theorem ModularCurve.FifteenA1.coords_of_equation (x y : ℚ) (h : y ^ 2 + x * y + y = x ^ 3 + x ^ 2 - 10 * x - 10) : (x = -2 ∧ y = 3) ∨ (x = 3 ∧ y = -2) ∨ (x = -2 ∧ y = -2) ∨ (x = -1 ∧ y = 0) ∨ (x = 8 ∧ y = 18) ∨ (x = -13 / 4 ∧ y = 9 / 8) ∨ (x = 8 ∧ y = -27) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_FifteenA1_coords_of_equation.solution
+
+end

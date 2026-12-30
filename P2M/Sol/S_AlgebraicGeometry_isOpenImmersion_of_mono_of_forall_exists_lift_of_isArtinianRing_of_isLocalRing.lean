@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Module_flat_of_maximalIdeal_rTensor_injective_of_isLocalHom
+public import P2M.Sol.S_Module_flat_of_maximalIdeal_rTensor_injective_of_isLocalHom
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

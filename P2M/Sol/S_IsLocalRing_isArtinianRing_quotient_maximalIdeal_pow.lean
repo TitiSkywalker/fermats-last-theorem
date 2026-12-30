@@ -1,8 +1,11 @@
 module
+
 public import Mathlib.RingTheory.HopkinsLevitzki
 public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import P2M.Util
+public import Mathlib.RingTheory.Artinian.Ring
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -48,3 +51,21 @@ theorem solution
   rw [isArtinianRing_iff_isNilpotent_maximalIdeal, ← map_maximalIdeal_mk_of_ne_top hne]
   exact ⟨m + 1, by rw [← Ideal.map_pow, Ideal.zero_eq_bot, Ideal.map_eq_bot_iff_le_ker,
     Ideal.mk_ker]⟩
+
+end S_IsLocalRing_isArtinianRing_quotient_maximalIdeal_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_isArtinianRing_quotient_maximalIdeal_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem IsLocalRing.isArtinianRing_quotient_maximalIdeal_pow
+    {A : Type} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] (m : ℕ) :
+    IsArtinianRing (A ⧸ IsLocalRing.maximalIdeal A ^ (m + 1)) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isArtinianRing_quotient_maximalIdeal_pow.solution
+
+end

@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-public import Theorems.Thm_CerednikDrinfeld_Omega_gaussNorm_add_eq_max_of_separated_poles
+public import P2M.Sol.S_CerednikDrinfeld_Omega_gaussNorm_add_eq_max_of_separated_poles
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

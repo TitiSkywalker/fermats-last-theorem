@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
 public import Definitions.Def_ModularCurve_SL2Elementary
-public import Theorems.Thm_Matrix_SpecialLinearGroup_centralizer_semisimple_structure_of_finite
+public import P2M.Sol.S_Matrix_SpecialLinearGroup_centralizer_semisimple_structure_of_finite
 public import Theorems.Thm_Matrix_SpecialLinearGroup_borel_orbit_structure_of_sylow_eq_upper
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -1216,3 +1219,28 @@ theorem solution
     (hq : 3 < Nat.card P) (hP : Nat.card (Sylow p G) ≠ 1) :
     Nat.card (Sylow p G) = Nat.card P + 1 :=
   P2mDicksonCore.card_sylow_eq (ρ := G.subtype) G.subtype_injective hp2 P hq hP
+
+end S_Matrix_SpecialLinearGroup_card_sylow_eq_card_add_one_of_finite
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_SpecialLinearGroup_card_sylow_eq_card_add_one_of_finite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] ModularCurve.upperElem_zero ModularCurve.lowerElem_coe ModularCurve.lowerElem_zero ModularCurve.upperElem_coe
+
+set_option autoImplicit false
+
+open Matrix MatrixGroups
+
+theorem Matrix.SpecialLinearGroup.card_sylow_eq_card_add_one_of_finite
+    {K : Type} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p] (hp2 : p ≠ 2)
+    (G : Subgroup SL(2, K)) [Finite G] (P : Sylow p G)
+    (hq : 3 < Nat.card P) (hP : Nat.card (Sylow p G) ≠ 1) :
+    Nat.card (Sylow p G) = Nat.card P + 1 := by p2m_exact_reverting @_root_.P2MW.S_Matrix_SpecialLinearGroup_card_sylow_eq_card_add_one_of_finite.solution
+
+end

@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Adjoin.FG
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
@@ -8,6 +9,7 @@ public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Localization.Submodule
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -48,3 +50,26 @@ theorem solution
   rw [← hm]
   exact m.2
 
+end S_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Subalgebra.mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime
+    {κ : Type*} [Field κ] {E : Type*} [Field E] [Algebra κ E]
+    (M : Subalgebra κ E) (hfg : M.FG)
+    (hfrac : ∀ u : E, ∃ d ∈ M, d ≠ 0 ∧ u * d ∈ M)
+    (hprin : ∀ (𝔪 : Ideal M) [𝔪.IsMaximal],
+      (IsLocalRing.maximalIdeal (Localization.AtPrime 𝔪)).IsPrincipal)
+    (u : E) (hu : IsIntegral M u) : u ∈ M := by p2m_exact_reverting @_root_.P2MW.S_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime.solution
+
+end

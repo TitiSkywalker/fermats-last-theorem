@@ -3,7 +3,7 @@ public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
 public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
 public import Theorems.Thm_HopfAlgebra_isCocomm_of_isReduced_baseChange_of_withConv_equiv
 public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-public import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
+public import P2M.Sol.S_AlgHom_liftEquiv_symm_withConv_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

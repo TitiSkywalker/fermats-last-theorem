@@ -12,9 +12,9 @@ public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Algebra.CharP.Lemmas
 public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Data.ZMod.Basic
-public import Theorems.Thm_MonoidAlgebra_exists_mvPowerSeries_algHom_surjective_ker_eq
-public import Theorems.Thm_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top
-public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_MonoidAlgebra_exists_mvPowerSeries_algHom_surjective_ker_eq
+public import P2M.Sol.S_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top
+public import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

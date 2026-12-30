@@ -1,11 +1,14 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_PowerSeries_summable_and_norm_tsum_coeff_mul_pow_le
-public import Theorems.Thm_PowerSeries_tsum_coeff_mul_mul_pow_eq_of_norm_lt
-public import Theorems.Thm_PowerSeries_coeff_zero_taylorShift
-public import Theorems.Thm_PowerSeries_taylorShift_mul
-public import Theorems.Thm_PowerSeries_taylorShift_X_sub_C
-public import Theorems.Thm_PowerSeries_exists_eq_X_sub_C_mul_of_tsum_eq_zero
+public import P2M.Sol.S_PowerSeries_summable_and_norm_tsum_coeff_mul_pow_le
+public import P2M.Sol.S_PowerSeries_tsum_coeff_mul_mul_pow_eq_of_norm_lt
+public import P2M.Sol.S_PowerSeries_coeff_zero_taylorShift
+public import P2M.Sol.S_PowerSeries_taylorShift_mul
+public import P2M.Sol.S_PowerSeries_taylorShift_X_sub_C
+public import P2M.Sol.S_PowerSeries_exists_eq_X_sub_C_mul_of_tsum_eq_zero
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -129,3 +132,27 @@ theorem solution {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUl
       _ = M * (‖z - w‖ / ρ * (S.map fun w => ‖z - w‖ / ρ).prod) := by
           field_simp
 
+end S_PowerSeries_norm_tsum_coeff_mul_pow_le_mul_prod
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_norm_tsum_coeff_mul_pow_le_mul_prod.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open Classical in
+
+theorem PowerSeries.norm_tsum_coeff_mul_pow_le_mul_prod {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUltrametricDist L]
+    (F : PowerSeries L) {ρ M : ℝ} (hρ : 0 < ρ) (hF : ∀ n, ‖PowerSeries.coeff n F‖ * ρ ^ n ≤ M)
+    (S : Multiset L) (hS1 : ∀ w ∈ S, ‖w‖ < ρ)
+    (hS : ∀ w ∈ S, (S.count w : ℕ∞)
+      ≤ (PowerSeries.mk fun n => ∑' k : ℕ, PowerSeries.coeff (n + k) F * ((n + k).choose n : L) * w ^ k).order)
+    (z : L) (hz : ‖z‖ < ρ) :
+    ‖∑' n, PowerSeries.coeff n F * z ^ n‖ ≤ M * (S.map fun w => ‖z - w‖ / ρ).prod := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_norm_tsum_coeff_mul_pow_le_mul_prod.solution
+
+end

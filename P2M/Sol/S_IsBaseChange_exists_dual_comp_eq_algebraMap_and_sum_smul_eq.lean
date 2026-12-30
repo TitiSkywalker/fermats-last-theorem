@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -40,3 +42,33 @@ theorem solution
   | add m₁ m₂ ih₁ ih₂ =>
       conv_rhs => rw [← ih₁, ← ih₂]
       simp only [map_add, add_smul, Finset.sum_add_distrib]
+
+end S_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v w w'
+
+open scoped BigOperators
+
+theorem IsBaseChange.exists_dual_comp_eq_algebraMap_and_sum_smul_eq
+    {A : Type u} [CommRing A] {A' : Type v} [CommRing A'] [Algebra A A']
+    {M : Type w} [AddCommGroup M] [Module A M]
+    {M' : Type w'} [AddCommGroup M'] [Module A M'] [Module A' M'] [IsScalarTower A A' M']
+    (f : M →ₗ[A] M') (hf : IsBaseChange A' f)
+    {n : ℕ} (x : Fin n → M) (φ : Fin n → (M →ₗ[A] A)) (hxφ : ∀ m : M, ∑ i, φ i m • x i = m) :
+    ∃ φ' : Fin n → (M' →ₗ[A'] A'),
+      (∀ (i : Fin n) (m : M), φ' i (f m) = algebraMap A A' (φ i m)) ∧
+        ∀ m' : M', ∑ i, φ' i m' • f (x i) = m' := by p2m_exact_reverting @_root_.P2MW.S_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq.solution
+
+end

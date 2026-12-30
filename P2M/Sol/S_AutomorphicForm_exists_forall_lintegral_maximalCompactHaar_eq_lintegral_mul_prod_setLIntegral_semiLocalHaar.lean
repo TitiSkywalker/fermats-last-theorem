@@ -2,7 +2,7 @@ module
 public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
 public import Definitions.Def_AdelicDock_LocalEmbedding
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

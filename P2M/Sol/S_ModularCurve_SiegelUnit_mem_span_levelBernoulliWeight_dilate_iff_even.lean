@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.NumberTheory.ZetaValues
 public import Mathlib.Analysis.Fourier.ZMod
 public import Mathlib.NumberTheory.LSeries.Dirichlet
@@ -10,6 +11,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Data.ZMod.Units
 public import Mathlib.Tactic
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -498,3 +501,25 @@ theorem solution (N : ℕ) [NeZero N]
         ((6 * (((s * r).val : ℕ) : ℤ) ^ 2 - 6 * (N : ℤ) * (((s * r).val : ℕ) : ℤ) + (N : ℤ) ^ 2 : ℤ) : ℚ)) ↔
       ∀ r : ZMod N, φ (-r) = φ r :=
   Ws47.BSpan.mem_span_iff_even φ
+
+end S_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem ModularCurve.SiegelUnit.mem_span_levelBernoulliWeight_dilate_iff_even (N : ℕ) [NeZero N]
+    (φ : ZMod N → ℚ) :
+    φ ∈ Submodule.span ℚ (Set.range fun s : ZMod N => fun r : ZMod N =>
+        ((6 * (((s * r).val : ℕ) : ℤ) ^ 2 - 6 * (N : ℤ) * (((s * r).val : ℕ) : ℤ) + (N : ℤ) ^ 2 : ℤ) : ℚ)) ↔
+      ∀ r : ZMod N, φ (-r) = φ r := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even.solution
+
+end

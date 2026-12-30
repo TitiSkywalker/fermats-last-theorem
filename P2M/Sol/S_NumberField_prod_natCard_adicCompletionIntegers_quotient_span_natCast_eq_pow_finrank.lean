@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
 public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-public import Theorems.Thm_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
+public import P2M.Sol.S_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -127,3 +130,27 @@ theorem solution {K : Type*} [Field K]
       rw [Ideal.under_def, Ideal.mem_comap, map_natCast] at h1
       exact h1
     exact ⟨⟨P, hPprime, hPne⟩, Finset.mem_coe.2 (Finset.mem_filter.2 ⟨hS _ hpP, hpP⟩), rfl⟩
+
+end S_NumberField_prod_natCard_adicCompletionIntegers_quotient_span_natCast_eq_pow_finrank
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_prod_natCard_adicCompletionIntegers_quotient_span_natCast_eq_pow_finrank.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
+
+set_option autoImplicit false
+theorem NumberField.prod_natCard_adicCompletionIntegers_quotient_span_natCast_eq_pow_finrank {K : Type*} [Field K]
+    [NumberField K] {p : ℕ} (hp : p.Prime)
+    (S : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)))
+    (hS : ∀ v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K),
+      (p : NumberField.RingOfIntegers K) ∈ v.asIdeal → v ∈ S) :
+    ∏ v ∈ S, Nat.card (v.adicCompletionIntegers K ⧸ Ideal.span {(p : v.adicCompletionIntegers K)})
+      = p ^ Module.finrank ℚ K := by p2m_exact_reverting @_root_.P2MW.S_NumberField_prod_natCard_adicCompletionIntegers_quotient_span_natCast_eq_pow_finrank.solution
+
+end

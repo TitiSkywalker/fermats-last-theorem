@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_RegularProlongation
-public import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+public import P2M.Sol.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
 public import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_GaloisRep_Flat
 public import Definitions.Def_WeierstrassCurve_ProjModel
-public import Theorems.Thm_AlgebraicGeometry_exists_hopfAlgebra_of_grpObj_over_spec
+public import P2M.Sol.S_AlgebraicGeometry_exists_hopfAlgebra_of_grpObj_over_spec
 public import Theorems.Thm_WeierstrassProjModel_mul_comm_of_isPointsEval
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 set_option backward.proofsInPublic true

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_SemistableModel
-public import Theorems.Thm_Subalgebra_isMaximal_of_isPrime_of_ne_bot_of_isAlgebraic_adjoin_singleton
+public import P2M.Sol.S_Subalgebra_isMaximal_of_isPrime_of_ne_bot_of_isAlgebraic_adjoin_singleton
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

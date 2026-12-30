@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -120,3 +122,29 @@ theorem solution
     (y : Y) (hy : IsClosed ({y} : Set Y)) (hyR : πY y = IsLocalRing.closedPoint R) :
     Finite (IsLocalRing.ResidueField (Y.presheaf.stalk y)) :=
   P2M.FiniteResidue.main πY y hy hyR
+
+end S_AlgebraicGeometry_finite_residueField_stalk_of_isClosed_of_locallyOfFiniteType
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_finite_residueField_stalk_of_isClosed_of_locallyOfFiniteType.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.finite_residueField_stalk_of_isClosed_of_locallyOfFiniteType
+    {R : Type u} [CommRing R] [IsLocalRing R] [Finite (IsLocalRing.ResidueField R)]
+    {Y : Scheme.{u}} (πY : Y ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteType πY]
+    (y : Y) (hy : IsClosed ({y} : Set Y)) (hyR : πY y = IsLocalRing.closedPoint R) :
+    Finite (IsLocalRing.ResidueField (Y.presheaf.stalk y)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_finite_residueField_stalk_of_isClosed_of_locallyOfFiniteType.solution
+
+end

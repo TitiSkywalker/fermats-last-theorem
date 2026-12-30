@@ -1,8 +1,10 @@
 module
-public import Mathlib
 
+public import Mathlib
 public import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
-public import Theorems.Thm_Algebra_FormallySmooth_of_isRegularLocalRing_of_surjective_algebraMap_residueField
+public import P2M.Sol.S_Algebra_FormallySmooth_of_isRegularLocalRing_of_surjective_algebraMap_residueField
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -96,3 +98,31 @@ theorem solution
     (Algebra.FinitePresentation.of_finiteType).mp inferInstance
   exact Algebra.FormallySmooth.of_formallySmooth_residueField_tensor (R := R) (S := S)
     (P := Algebra.EssFiniteType.subalgebra R S) (Algebra.EssFiniteType.submonoid R S)
+
+end S_Algebra_FormallySmooth_of_isRegularLocalRing_of_algHom_of_maximalIdeal_eq_span
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_FormallySmooth_of_isRegularLocalRing_of_algHom_of_maximalIdeal_eq_span.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open IsLocalRing
+
+theorem Algebra.FormallySmooth.of_isRegularLocalRing_of_algHom_of_maximalIdeal_eq_span
+    (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
+    (ϖ : R) (hϖ : maximalIdeal R = Ideal.span {ϖ})
+    (S : Type u) [CommRing S] [IsRegularLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
+    [Algebra.EssFiniteType R S] [Module.Flat R S]
+    (ρ : S →ₐ[R] R) :
+    Algebra.FormallySmooth R S := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallySmooth_of_isRegularLocalRing_of_algHom_of_maximalIdeal_eq_span.solution
+
+end

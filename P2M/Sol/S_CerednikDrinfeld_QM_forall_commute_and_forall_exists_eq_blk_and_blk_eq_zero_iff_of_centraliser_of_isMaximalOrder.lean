@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_not_dvd
-public import Theorems.Thm_Matrix_exists_forall_existsUnique_eq_apply_of_squarefree_of_card_eq
+public import P2M.Sol.S_Matrix_exists_forall_existsUnique_eq_apply_of_squarefree_of_card_eq
 public import Definitions.Def_CerednikDrinfeld_QMIsogeny
 set_option backward.proofsInPublic true
 set_option Elab.async true

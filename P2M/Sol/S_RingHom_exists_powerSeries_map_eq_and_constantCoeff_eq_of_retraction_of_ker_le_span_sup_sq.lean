@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_PowerSeries_exists_map_algebraMap_eq_of_digits
+public import P2M.Sol.S_PowerSeries_exists_map_algebraMap_eq_of_digits
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

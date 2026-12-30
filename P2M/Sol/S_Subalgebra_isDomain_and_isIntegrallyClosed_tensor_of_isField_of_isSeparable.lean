@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isField_of_isSeparable
+public import P2M.Sol.S_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isField_of_isSeparable
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

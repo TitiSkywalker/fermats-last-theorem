@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-public import Theorems.Thm_NumberField_AdicCompletion_map_matrix_mulVec_pi_eq_smul_pi
+public import P2M.Sol.S_NumberField_AdicCompletion_map_matrix_mulVec_pi_eq_smul_pi
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

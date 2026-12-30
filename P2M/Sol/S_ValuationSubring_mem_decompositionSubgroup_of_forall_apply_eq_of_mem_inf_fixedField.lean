@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -59,3 +61,25 @@ theorem solution
     ⟨P.decompositionSubgroup K, Ws47.DFIX.isClosed_decompositionSubgroup P⟩
   rw [key] at hfix
   exact hfix
+
+end S_ValuationSubring_mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem ValuationSubring.mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField
+    {K L : Type*} [Field K] [Field L] [Algebra K L] [IsGalois K L]
+    (P : ValuationSubring L) (τ : L ≃ₐ[K] L)
+    (h : ∀ x : L, x ∈ P → x ∈ IntermediateField.fixedField (P.decompositionSubgroup K) → τ x = x) :
+    τ ∈ P.decompositionSubgroup K := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField.solution
+
+end

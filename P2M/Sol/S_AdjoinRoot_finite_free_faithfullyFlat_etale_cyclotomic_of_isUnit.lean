@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -88,3 +90,29 @@ theorem solution
       exact inferInstance
   refine ⟨hfin, hfree, hff, het, fun h𝒪 => ?_⟩
   rw [Module.finrank_eq_card_basis B.basis, Fintype.card_fin, hdim]
+
+end S_AdjoinRoot_finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit
+end P2MW
+end
+
+-- merged from Theorems/Thm_AdjoinRoot_finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Polynomial
+
+universe u
+
+theorem AdjoinRoot.finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit
+    (𝒪 : Type u) [CommRing 𝒪] (m : ℕ) (hm : IsUnit ((m : ℕ) : 𝒪)) :
+    Module.Finite 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) ∧ Module.Free 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) ∧
+      Module.FaithfullyFlat 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) ∧ Algebra.Etale 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) ∧
+      (Nontrivial 𝒪 → Module.finrank 𝒪 (AdjoinRoot (cyclotomic m 𝒪)) = Nat.totient m) := by p2m_exact_reverting @_root_.P2MW.S_AdjoinRoot_finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit.solution
+
+end

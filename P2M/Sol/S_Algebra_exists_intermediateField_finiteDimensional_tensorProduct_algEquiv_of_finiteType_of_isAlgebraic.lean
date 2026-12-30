@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -152,3 +154,30 @@ theorem solution
   choose q hq using hlift
 
   exact ⟨L, hLfd, exists_model_of_lifts L K A f hf s hs q hq⟩
+
+end S_Algebra_exists_intermediateField_finiteDimensional_tensorProduct_algEquiv_of_finiteType_of_isAlgebraic
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_exists_intermediateField_finiteDimensional_tensorProduct_algEquiv_of_finiteType_of_isAlgebraic.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u v w
+
+theorem Algebra.exists_intermediateField_finiteDimensional_tensorProduct_algEquiv_of_finiteType_of_isAlgebraic
+    (k : Type u) (K : Type v) [Field k] [Field K] [Algebra k K] [Algebra.IsAlgebraic k K]
+    (A : Type w) [CommRing A] [Algebra K A] [Algebra.FiniteType K A] :
+    ∃ (L : IntermediateField k K) (_ : FiniteDimensional k L)
+      (A₀ : Type v) (_ : CommRing A₀) (_ : Algebra L A₀) (_ : Algebra.FiniteType L A₀),
+      Nonempty ((K ⊗[L] A₀) ≃ₐ[K] A) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_intermediateField_finiteDimensional_tensorProduct_algEquiv_of_finiteType_of_isAlgebraic.solution
+
+end

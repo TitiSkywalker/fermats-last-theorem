@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -166,3 +168,19 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [Algebra (RatFu
   haveI : Module.Finite (RatFunc K) Kg :=
     Module.Finite.of_surjective (Algebra.linearMap (RatFunc K) Kg) hsurj
   exact Module.Finite.trans Kg F
+
+end S_AlgebraicCurve_FunctionField_finite_of_ratFuncAlgHom
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicCurve_FunctionField_finite_of_ratFuncAlgHom.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem AlgebraicCurve.FunctionField.finite_of_ratFuncAlgHom {K F : Type*} [Field K] [Field F] [Algebra K F] [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F] [FiniteDimensional (RatFunc K) F] (φ : RatFunc K →ₐ[K] F) : @Module.Finite (RatFunc K) F _ _ (φ.toRingHom.toAlgebra).toModule := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_FunctionField_finite_of_ratFuncAlgHom.solution
+
+end

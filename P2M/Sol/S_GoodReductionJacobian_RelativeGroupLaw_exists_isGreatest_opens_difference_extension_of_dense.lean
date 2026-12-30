@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-public import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -6,9 +6,9 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-public import Theorems.Thm_ModularForm_logEta_modular_S_smul
-public import Theorems.Thm_ModularForm_logEta_add_intCast
-public import Theorems.Thm_Complex_log_add_log_eq_log_sub_of_re_pos
+public import P2M.Sol.S_ModularForm_logEta_modular_S_smul
+public import P2M.Sol.S_ModularForm_logEta_add_intCast
+public import P2M.Sol.S_Complex_log_add_log_eq_log_sub_of_re_pos
 public import Theorems.Thm_rademacher_phi_step
 set_option backward.proofsInPublic true
 set_option Elab.async true

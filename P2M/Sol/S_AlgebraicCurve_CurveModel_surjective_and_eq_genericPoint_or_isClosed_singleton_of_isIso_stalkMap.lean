@@ -4,7 +4,7 @@ public import Definitions.Def_AlgebraicCurve_CurveModel
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
 public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-public import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+public import P2M.Sol.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

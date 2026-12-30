@@ -6,8 +6,8 @@ public import Definitions.Def_GaloisRep_Flat
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Length
 public import Mathlib.LinearAlgebra.BilinearMap
-public import Theorems.Thm_Module_length_quotient_le_of_ker_le
-public import Theorems.Thm_IsDiscreteValuationRing_length_ker_lsmul_quotient_maximalIdeal_pow_le
+public import P2M.Sol.S_Module_length_quotient_le_of_ker_le
+public import P2M.Sol.S_IsDiscreteValuationRing_length_ker_lsmul_quotient_maximalIdeal_pow_le
 public import Theorems.Thm_GaloisRep_DeformationRingData_exists_localInvariant_of_ordinaryLine
 set_option backward.proofsInPublic true
 set_option Elab.async true

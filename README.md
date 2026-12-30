@@ -1,4 +1,4 @@
-# Treant performance — 06-privatize
+# Treant performance — 07-merge
 
 This run uses modularization with `proofs_in_public = "all"`. Each row covers all measured modules after the stage passed its Lake build.
 
@@ -6,5 +6,6 @@ This run uses modularization with `proofs_in_public = "all"`. Each row covers al
 |---|---:|---:|---:|---:|---:|
 | 05-modularize | 60,475 | 2,929,040,514,064,019 | 3.840 | 6.111 | 419.51 |
 | 06-privatize | 60,475 | 2,928,867,976,605,020 | 3.842 | 6.133 | 405.16 |
+| 07-merge | 55,800 | 2,890,562,562,921,407 | 3.866 | 6.217 | 395.56 |
 
 Measurements use `det_cost --async`, one Lean thread per module, and `perf instructions:u`. RSS is the peak for each module. Disk includes the allocated Lean library and IR build directories, including linked artifacts.

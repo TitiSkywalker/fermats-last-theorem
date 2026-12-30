@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -36,3 +38,30 @@ theorem solution
     obtain ⟨G, rfl⟩ := hF
     rw [map_mul, map_pow, ← Polynomial.coe_X, PowerSeries.aeval_coe, Polynomial.aeval_X]
     exact Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow ht n)
+
+end S_IsLocalRing_exists_algHom_powerSeries_map_X_eq_of_mem_maximalIdeal
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_exists_algHom_powerSeries_map_X_eq_of_mem_maximalIdeal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open IsLocalRing
+
+theorem IsLocalRing.exists_algHom_powerSeries_map_X_eq_of_mem_maximalIdeal
+    {𝒪 R : Type u} [CommRing 𝒪] [CommRing R] [IsLocalRing R] [IsAdicComplete (maximalIdeal R) R] [Algebra 𝒪 R]
+    (t : R) (ht : t ∈ maximalIdeal R) :
+    ∃ ev : PowerSeries 𝒪 →ₐ[𝒪] R, ev PowerSeries.X = t ∧
+      (∀ p : Polynomial 𝒪, ev (p : PowerSeries 𝒪) = Polynomial.aeval t p) ∧
+      (∀ (n : ℕ) (F : PowerSeries 𝒪), PowerSeries.X ^ n ∣ F → ev F ∈ maximalIdeal R ^ n) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_algHom_powerSeries_map_X_eq_of_mem_maximalIdeal.solution
+
+end

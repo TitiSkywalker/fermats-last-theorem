@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_FLTPrelim_Ramification
-public import Theorems.Thm_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
+public import P2M.Sol.S_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

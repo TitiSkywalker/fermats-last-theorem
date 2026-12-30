@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Data.Int.GCD
 public import Mathlib.Data.Int.ModEq
 public import Mathlib.RingTheory.Coprime.Lemmas
@@ -7,6 +8,7 @@ public import Mathlib.Algebra.BigOperators.Associated
 public import Mathlib.Data.Nat.Prime.Int
 public import Mathlib.Tactic.LinearCombination
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -99,3 +101,21 @@ theorem solution {n c d : ℤ}
   first
     | exact M4aP1R.UnimodularLift.exists_modEq_and_modEq_and_isCoprime_impl h
     | (apply M4aP1R.UnimodularLift.exists_modEq_and_modEq_and_isCoprime_impl <;> assumption)
+
+end S_Int_exists_modEq_and_modEq_and_isCoprime
+end P2MW
+end
+
+-- merged from Theorems/Thm_Int_exists_modEq_and_modEq_and_isCoprime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Int.exists_modEq_and_modEq_and_isCoprime {n c d : ℤ}
+    (h : ∃ x y z : ℤ, x * c + y * d + z * n = 1) :
+    ∃ c' d' : ℤ, c' ≡ c [ZMOD n] ∧ d' ≡ d [ZMOD n] ∧ IsCoprime c' d' := by p2m_exact_reverting @_root_.P2MW.S_Int_exists_modEq_and_modEq_and_isCoprime.solution
+
+end

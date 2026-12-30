@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
+public import P2M.Sol.S_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -55,3 +58,29 @@ theorem solution
         (groupCohomology.coindIso B n).hom =
       (groupCohomology.coindIso A n).hom ≫ groupCohomology.map (MonoidHom.id S) φ n :=
   ShapiroResNat.naturality φ n
+
+end S_groupCohomology_map_coindFunctor_map_comp_coindIso_hom
+end P2MW
+end
+
+-- merged from Theorems/Thm_groupCohomology_map_coindFunctor_map_comp_coindIso_hom.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory
+
+theorem groupCohomology.map_coindFunctor_map_comp_coindIso_hom
+    {k G : Type u} [CommRing k] [Group G] {S : Subgroup G} {A B : Rep k S} (φ : A ⟶ B) (n : ℕ) :
+    groupCohomology.map (MonoidHom.id G) ((Rep.coindFunctor k S.subtype).map φ) n ≫
+        (groupCohomology.coindIso B n).hom =
+      (groupCohomology.coindIso A n).hom ≫ groupCohomology.map (MonoidHom.id S) φ n := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_map_coindFunctor_map_comp_coindIso_hom.solution
+
+end

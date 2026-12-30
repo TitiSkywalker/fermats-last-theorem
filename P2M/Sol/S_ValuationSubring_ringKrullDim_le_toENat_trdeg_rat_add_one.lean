@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_ringKrullDim_le_ringKrullDim_comap_add_trdeg
+public import P2M.Sol.S_ValuationSubring_ringKrullDim_le_ringKrullDim_comap_add_trdeg
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -78,3 +81,21 @@ theorem solution
         (Cardinal.toENat (Algebra.trdeg ℚ L) : WithBot ℕ∞) := h
     _ ≤ 1 + (Cardinal.toENat (Algebra.trdeg ℚ L) : WithBot ℕ∞) := add_le_add h0 le_rfl
     _ = _ := add_comm _ _
+
+end S_ValuationSubring_ringKrullDim_le_toENat_trdeg_rat_add_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_ringKrullDim_le_toENat_trdeg_rat_add_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationSubring.ringKrullDim_le_toENat_trdeg_rat_add_one
+    {L : Type*} [Field L] [Algebra ℚ L] (A : ValuationSubring L) :
+    ringKrullDim A ≤ (Cardinal.toENat (Algebra.trdeg ℚ L) : WithBot ℕ∞) + 1 := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_ringKrullDim_le_toENat_trdeg_rat_add_one.solution
+
+end

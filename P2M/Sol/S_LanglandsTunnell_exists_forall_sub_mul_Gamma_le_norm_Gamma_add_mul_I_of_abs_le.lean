@@ -1,6 +1,10 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -260,3 +264,26 @@ theorem solution
     rw [mul_add]; linarith
   linarith
 
+end S_LanglandsTunnell_exists_forall_sub_mul_Gamma_le_norm_Gamma_add_mul_I_of_abs_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_LanglandsTunnell_exists_forall_sub_mul_Gamma_le_norm_Gamma_add_mul_I_of_abs_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Complex
+
+theorem LanglandsTunnell.exists_forall_sub_mul_Gamma_le_norm_Gamma_add_mul_I_of_abs_le
+    (K ε : ℝ) (hK : 0 ≤ K) (hε : 0 < ε) :
+    ∃ R : ℝ, ∀ σ τ : ℝ, R ≤ σ → |τ| ≤ K →
+      (1 - ε) * Real.Gamma σ ≤ ‖Complex.Gamma ((σ : ℂ) + (τ : ℂ) * Complex.I)‖ ∧
+      ‖Complex.Gamma ((σ : ℂ) + (τ : ℂ) * Complex.I)‖ ≤ Real.Gamma σ := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_exists_forall_sub_mul_Gamma_le_norm_Gamma_add_mul_I_of_abs_le.solution
+
+end

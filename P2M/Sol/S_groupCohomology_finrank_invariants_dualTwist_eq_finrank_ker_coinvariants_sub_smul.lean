@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GroupCohomology_Selmer
-public import Theorems.Thm_LinearMap_finrank_ker_dualMap_eq_finrank_ker
+public import P2M.Sol.S_LinearMap_finrank_ker_dualMap_eq_finrank_ker
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -66,3 +68,23 @@ end P2MC26
 theorem solution {K : Type*} [Field K] (μ : AbsoluteValue K ℝ) (hμ : IsNonarchimedean μ)
     {x : K} (hx : IsIntegral ℤ x) : μ x ≤ 1 :=
   P2MC26.apply_le_one_of_isIntegral μ hμ hx
+
+end S_IsNonarchimedean_apply_le_one_of_isIntegral_int
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsNonarchimedean_apply_le_one_of_isIntegral_int.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsNonarchimedean.apply_le_one_of_isIntegral_int
+    {K : Type*} [Field K] (μ : AbsoluteValue K ℝ) (hμ : IsNonarchimedean μ)
+    {x : K} (hx : IsIntegral ℤ x) : μ x ≤ 1 := by p2m_exact_reverting @_root_.P2MW.S_IsNonarchimedean_apply_le_one_of_isIntegral_int.solution
+
+end

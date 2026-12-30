@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -37,3 +39,25 @@ theorem solution
     (A : Type*) [CommRing A] [Algebra Λ A] :
     Nonempty (k ⊗[Λ] A ≃ₐ[k] k ⊗[Λ ⧸ I] (A ⧸ I.map (algebraMap Λ A))) :=
   Algebra.TensorProduct.nonempty_algEquiv_tensor_quotient_of_isScalarTower Λ I k A
+
+end S_Algebra_TensorProduct_nonempty_algEquiv_tensor_quotient_of_isScalarTower
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_TensorProduct_nonempty_algEquiv_tensor_quotient_of_isScalarTower.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped TensorProduct
+
+theorem Algebra.TensorProduct.nonempty_algEquiv_tensor_quotient_of_isScalarTower
+    (Λ : Type*) [CommRing Λ] (I : Ideal Λ) (k : Type*) [CommRing k] [Algebra Λ k]
+    [Algebra (Λ ⧸ I) k] [IsScalarTower Λ (Λ ⧸ I) k]
+    (A : Type*) [CommRing A] [Algebra Λ A] :
+    Nonempty (k ⊗[Λ] A ≃ₐ[k] k ⊗[Λ ⧸ I] (A ⧸ I.map (algebraMap Λ A))) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_TensorProduct_nonempty_algEquiv_tensor_quotient_of_isScalarTower.solution
+
+end

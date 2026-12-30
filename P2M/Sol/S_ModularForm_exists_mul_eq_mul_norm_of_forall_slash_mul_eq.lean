@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -214,3 +216,30 @@ theorem solution
       (⇑Φ : UpperHalfPlane → ℂ) * (⇑G : UpperHalfPlane → ℂ) =
         (⇑F : UpperHalfPlane → ℂ) * (⇑(ModularForm.norm ℋ G) : UpperHalfPlane → ℂ) :=
   ⟨R4NormTrick.ΦMF F G hFG, R4NormTrick.ΦMF_mul F G hFG⟩
+
+end S_ModularForm_exists_mul_eq_mul_norm_of_forall_slash_mul_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_exists_mul_eq_mul_norm_of_forall_slash_mul_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped ModularForm
+
+theorem ModularForm.exists_mul_eq_mul_norm_of_forall_slash_mul_eq
+    (𝒢 ℋ : Subgroup (GL (Fin 2) ℝ)) [𝒢.IsFiniteRelIndex ℋ] [ℋ.HasDetPlusMinusOne] {k : ℤ}
+    (F G : ModularForm 𝒢 k)
+    (hFG : ∀ h ∈ ℋ, ((⇑F : UpperHalfPlane → ℂ) ∣[k] h) * (⇑G : UpperHalfPlane → ℂ) =
+      (⇑F : UpperHalfPlane → ℂ) * ((⇑G : UpperHalfPlane → ℂ) ∣[k] h)) :
+    ∃ Φ : ModularForm ℋ (k * Nat.card (ℋ ⧸ 𝒢.subgroupOf ℋ)),
+      (⇑Φ : UpperHalfPlane → ℂ) * (⇑G : UpperHalfPlane → ℂ) =
+        (⇑F : UpperHalfPlane → ℂ) * (⇑(ModularForm.norm ℋ G) : UpperHalfPlane → ℂ) := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_exists_mul_eq_mul_norm_of_forall_slash_mul_eq.solution
+
+end

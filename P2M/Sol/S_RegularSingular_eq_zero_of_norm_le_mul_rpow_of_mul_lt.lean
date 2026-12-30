@@ -1,10 +1,12 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Analysis.ODE.Gronwall
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -143,3 +145,30 @@ theorem solution
   rw [h0, Real.dist_eq, sub_zero] at this
   have := (le_abs_self _).trans_lt this
   exact absurd (hest _ hη) (not_le.2 this)
+
+end S_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_mul_lt
+end P2MW
+end
+
+-- merged from Theorems/Thm_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_mul_lt.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem RegularSingular.eq_zero_of_norm_le_mul_rpow_of_mul_lt
+    (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] (r d : ℕ)
+    (M : Matrix (Fin r) (Fin r) ℂ) (A : Fin d → ((Fin r → E) →L[ℂ] (Fin r → E))) (L : ℝ)
+    (hM : ∀ i j, ‖M i j‖ ≤ L) (hA : ∀ k, ‖A k‖ ≤ L)
+    (σ : ℝ) (hσ : (r + d) * L < σ)
+    (F F' : ℝ → (Fin r → E))
+    (hF : ∀ y ∈ Set.Ioc (0 : ℝ) 1, HasDerivAt F (F' y) y ∧
+      (y : ℂ) • F' y = (fun i => ∑ j, M i j • F y j) + ∑ k : Fin d, ((y : ℂ) ^ ((k : ℕ) + 1)) • A k (F y))
+    (B : ℝ) (hB : ∀ y ∈ Set.Ioc (0 : ℝ) 1, ‖F y‖ ≤ B * y ^ σ) :
+    ∀ y ∈ Set.Ioc (0 : ℝ) 1, F y = 0 := by p2m_exact_reverting @_root_.P2MW.S_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_mul_lt.solution
+
+end

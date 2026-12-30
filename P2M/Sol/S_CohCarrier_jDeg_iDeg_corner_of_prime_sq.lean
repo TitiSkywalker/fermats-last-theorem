@@ -7,7 +7,7 @@ public import Theorems.Thm_CohCarrier_iotaDeg_comp
 public import Theorems.Thm_CohCarrier_iDeg_comp
 public import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
 public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-public import Theorems.Thm_CohCarrier_transfer_transitive
+public import P2M.Sol.S_CohCarrier_transfer_transitive
 public import Theorems.Thm_CohCarrier_heckeSym_top_of_coprime
 public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower_of_coprime
 set_option backward.proofsInPublic true

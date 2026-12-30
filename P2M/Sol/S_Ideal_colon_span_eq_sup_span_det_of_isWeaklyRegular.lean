@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
@@ -17,7 +18,6 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.Algebra.FiveLemma
 public import Mathlib.Order.Hom.Set
-
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.LinearAlgebra.Quotient.Basic
@@ -29,6 +29,9 @@ public import Mathlib.RingTheory.Ideal.Defs
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Tactic.Ring
 public import P2M.Util
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -2804,3 +2807,27 @@ theorem solution
         Ideal.span (Set.range f) ⊔ Ideal.span {g.det} ∧
       (Ideal.span (Set.range f)).colon (Ideal.span {g.det}) = Ideal.span (Set.range x) :=
   Koszul.colon_span_eq_sup_span_det_of_isWeaklyRegular x f g hf hy
+
+end S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+theorem Ideal.colon_span_eq_sup_span_det_of_isWeaklyRegular
+    {P : Type u} [CommRing P] {n : ℕ} (x f : Fin n → P) (g : Matrix (Fin n) (Fin n) P)
+    (hf : ∀ i, f i = ∑ j, g i j * x j)
+    (hy : ∃ y : Fin n → P, RingTheory.Sequence.IsWeaklyRegular P (List.ofFn y) ∧
+      ∀ i, y i ∈ Ideal.span (Set.range f)) :
+    (Ideal.span (Set.range f)).colon (Ideal.span (Set.range x)) =
+        Ideal.span (Set.range f) ⊔ Ideal.span {g.det} ∧
+      (Ideal.span (Set.range f)).colon (Ideal.span {g.det}) = Ideal.span (Set.range x) := by p2m_exact_reverting @_root_.P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.solution
+
+end

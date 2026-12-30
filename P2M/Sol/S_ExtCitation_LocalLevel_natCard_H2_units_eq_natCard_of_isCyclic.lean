@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
 public import Definitions.Def_ExtCitation_LocalLevelResidues
 public import Theorems.Thm_ExtCitation_LocalLevel_exists_valuation_units_Kw
 public import Theorems.Thm_ExtCitation_LocalLevel_exists_subgroup_units_forall_isMulCocycle
-public import Theorems.Thm_groupCohomology_natCard_H2_ofMulDistribMulAction_eq_of_valuation
+public import P2M.Sol.S_groupCohomology_natCard_H2_ofMulDistribMulAction_eq_of_valuation
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -58,3 +61,29 @@ theorem solution (q : ℕ) [Fact q.Prime]
     rwa [hsmul, Function.comp_apply, MulEquiv.symm_apply_apply] at this
   exact groupCohomology.natCard_H2_ofMulDistribMulAction_eq_of_valuation v hvsurj hvG U V hU hVU hVG
     hV1 hV2 h90
+
+end S_ExtCitation_LocalLevel_natCard_H2_units_eq_natCard_of_isCyclic
+end P2MW
+end
+
+-- merged from Theorems/Thm_ExtCitation_LocalLevel_natCard_H2_units_eq_natCard_of_isCyclic.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] IsLocalRing.principalUnits_zero
+
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+open ExtCitation.LocalLevel IsLocalRing groupCohomology
+theorem ExtCitation.LocalLevel.natCard_H2_units_eq_natCard_of_isCyclic (q : ℕ) [Fact q.Prime]
+    (L : IntermediateField ℚ_[q] (PadicAlgCl q)) [FiniteDimensional ℚ_[q] L]
+    (G : Type) [Group G] [Finite G] [IsCyclic G] [MulSemiringAction G L] [FaithfulSMul G L]
+    (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] L x = algebraMap ℚ_[q] L x)
+    [MulDistribMulAction G (↥L)ˣ]
+    (hcompat : ∀ (g : G) (u : (↥L)ˣ), ((g • u : (↥L)ˣ) : L) = g • (u : L)) :
+    Nat.card (groupCohomology.H2 (Rep.ofMulDistribMulAction G (↥L)ˣ)) = Nat.card G := by p2m_exact_reverting @_root_.P2MW.S_ExtCitation_LocalLevel_natCard_H2_units_eq_natCard_of_isCyclic.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_HopfAlgebra_exists_signTwist_withConv_mulEquiv_padicInt_of_odd_of_not_isSquare
+public import P2M.Sol.S_HopfAlgebra_exists_signTwist_withConv_mulEquiv_padicInt_of_odd_of_not_isSquare
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

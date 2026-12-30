@@ -4,7 +4,7 @@ public import Definitions.Def_HopfAlgebra_CartierDual
 public import Definitions.Def_HopfAlgebra_CartierDualInstances
 public import Definitions.Def_Dieudonne_DatumAndHonda
 public import Definitions.Def_Dieudonne_ModpRealization
-public import Theorems.Thm_HopfAlgebra_finrank_eq_pow_finrank_cotangent_of_forall_pow_prime_eq_zero
+public import P2M.Sol.S_HopfAlgebra_finrank_eq_pow_finrank_cotangent_of_forall_pow_prime_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

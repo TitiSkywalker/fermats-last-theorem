@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -54,3 +56,21 @@ theorem solution {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
   have h1 : Ideal.Quotient.mk Q (s : A) = algebraMap (S ⧸ 𝔭) (A ⧸ Q) (Ideal.Quotient.mk 𝔭 s) := rfl
   rw [h1, AlgHom.commutes]
   rfl
+
+end S_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Subalgebra.exists_algHom_comp_val_eq_of_isAlgClosed {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
+    [Module.Finite R A] (S : Subalgebra R A) (k : Type*) [Field k] [IsAlgClosed k] [Algebra R k] (φ : ↥S →ₐ[R] k) :
+    ∃ ψ : A →ₐ[R] k, ψ.comp S.val = φ := by p2m_exact_reverting @_root_.P2MW.S_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed.solution
+
+end

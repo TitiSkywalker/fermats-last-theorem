@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -213,3 +215,33 @@ theorem solution
     exact mul_mem_nonunits P e.2 ((hcen i).mpr hi)
   ·
     exact hdvr.toIsPrincipalIdealRing
+
+end S_ValuationSubring_exists_unique_centred_of_isDiscreteValuationRing_of_isFractionRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_unique_centred_of_isDiscreteValuationRing_of_isFractionRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem ValuationSubring.exists_unique_centred_of_isDiscreteValuationRing_of_isFractionRing
+    {B : Type*} [CommRing B] {F : Type*} [Field F]
+    (ρ : B →+* F) (𝔶 : Ideal B) [𝔶.IsMaximal] (hker : RingHom.ker ρ ≤ 𝔶)
+    (R : Subring F)
+    (hR : ∀ x : F, x ∈ R ↔ ∃ s t : B, t ∉ 𝔶 ∧ x * ρ t = ρ s)
+    (hdvr : IsDiscreteValuationRing ↥R) (hfrac : IsFractionRing ↥R F) :
+    ∃ P : ValuationSubring F,
+      (∀ s : B, ρ s ∈ P) ∧
+      (∀ s : B, ρ s ∈ P.nonunits ↔ s ∈ 𝔶) ∧
+      (∀ P' : ValuationSubring F,
+        (∀ s : B, ρ s ∈ P') → (∀ s : B, ρ s ∈ P'.nonunits ↔ s ∈ 𝔶) → P' = P) ∧
+      (∀ e : ↥P, ∃ s : B, (e : F) - ρ s ∈ P.nonunits) ∧
+      IsPrincipalIdealRing ↥P := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_unique_centred_of_isDiscreteValuationRing_of_isFractionRing.solution
+
+end

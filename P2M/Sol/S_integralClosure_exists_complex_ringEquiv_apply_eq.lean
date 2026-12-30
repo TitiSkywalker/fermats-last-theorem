@@ -1,6 +1,10 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -281,3 +285,21 @@ theorem solution (k : Type*) [Field k]
     (φ ψ : integralClosure ℤ ℂ →+* k) :
     ∃ σ : ℂ ≃+* ℂ, ∀ x y : integralClosure ℤ ℂ, (y : ℂ) = σ (x : ℂ) → φ x = ψ y :=
   ZbarHomsConj.main k φ ψ
+
+end S_integralClosure_exists_complex_ringEquiv_apply_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_integralClosure_exists_complex_ringEquiv_apply_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem integralClosure.exists_complex_ringEquiv_apply_eq (k : Type*) [Field k]
+    (φ ψ : integralClosure ℤ ℂ →+* k) :
+    ∃ σ : ℂ ≃+* ℂ, ∀ x y : integralClosure ℤ ℂ, (y : ℂ) = σ (x : ℂ) → φ x = ψ y := by p2m_exact_reverting @_root_.P2MW.S_integralClosure_exists_complex_ringEquiv_apply_eq.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -145,3 +147,32 @@ theorem solution
     have hB := hne _ hb'
     have hbK : algebraMap (X.presheaf.stalk (xW : X)) X.functionField b ≠ 0 := fun h0 => hB (by rw [← e2, h0, zero_mul])
     field_simp
+
+end S_AlgebraicGeometry_Scheme_exists_opens_fromSpecStalk_mem_and_forall_exists_unit_mul_eq_of_not_mem_prime
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_exists_opens_fromSpecStalk_mem_and_forall_exists_unit_mul_eq_of_not_mem_prime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.exists_opens_fromSpecStalk_mem_and_forall_exists_unit_mul_eq_of_not_mem_prime
+    {X : Scheme.{u}} [IsIntegral X] (x : X) (P : Ideal (X.presheaf.stalk x)) [P.IsPrime]
+    (a b : X.presheaf.stalk x) (ha : a ∉ P) (hb : b ∉ P) :
+    ∃ U : X.Opens, (X.fromSpecStalk x).base ⟨P, inferInstance⟩ ∈ U ∧
+      ∀ y : X, y ∈ U → ∃ u : (X.presheaf.stalk y)ˣ,
+        algebraMap (X.presheaf.stalk y) X.functionField (u : X.presheaf.stalk y) *
+            algebraMap (X.presheaf.stalk x) X.functionField b =
+          algebraMap (X.presheaf.stalk x) X.functionField a := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_exists_opens_fromSpecStalk_mem_and_forall_exists_unit_mul_eq_of_not_mem_prime.solution
+
+end

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Matrix_det_eq_zero_of_isIdempotentElem_of_trace_eq_one
+public import P2M.Sol.S_Matrix_det_eq_zero_of_isIdempotentElem_of_trace_eq_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

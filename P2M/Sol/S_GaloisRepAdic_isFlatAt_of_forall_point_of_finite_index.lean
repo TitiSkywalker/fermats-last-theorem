@@ -7,7 +7,7 @@ public import Mathlib.RingTheory.Ideal.Quotient.Index
 public import Definitions.Def_GaloisRep_Flat
 public import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
 public import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-public import Theorems.Thm_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
+public import P2M.Sol.S_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

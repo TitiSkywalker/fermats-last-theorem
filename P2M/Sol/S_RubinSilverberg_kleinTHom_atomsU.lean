@@ -4,9 +4,9 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-public import Theorems.Thm_RubinSilverberg_icoU_THom_slots_p1
-public import Theorems.Thm_RubinSilverberg_icoU_THom_slots_p2
-public import Theorems.Thm_RubinSilverberg_icoU_THom_slots_p3
+public import P2M.Sol.S_RubinSilverberg_icoU_THom_slots_p1
+public import P2M.Sol.S_RubinSilverberg_icoU_THom_slots_p2
+public import P2M.Sol.S_RubinSilverberg_icoU_THom_slots_p3
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

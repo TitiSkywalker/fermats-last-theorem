@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -44,3 +46,28 @@ theorem solution {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerPro
     show ⟪e, S v⟫_𝕜 = 0
     rw [← ContinuousLinearMap.adjoint_inner_left]
     exact (Submodule.mem_orthogonal _ _).mp hv _ (hpres _ hST' e he)
+
+end S_ContinuousLinearMap_map_eigenspace_orthogonal_le_of_commute
+end P2MW
+end
+
+-- merged from Theorems/Thm_ContinuousLinearMap_map_eigenspace_orthogonal_le_of_commute.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Module.End
+open scoped InnerProductSpace
+
+theorem ContinuousLinearMap.map_eigenspace_orthogonal_le_of_commute {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
+    {T : E →L[𝕜] E} (hT : IsCompactOperator T) (hT' : (T : E →ₗ[𝕜] E).IsSymmetric)
+    (S : E →L[𝕜] E) (hST : S.comp T = T.comp S) (μ : 𝕜) (hμ : μ ≠ 0) :
+    (eigenspace (T : Module.End 𝕜 E) μ).map (S : Module.End 𝕜 E) ≤ eigenspace (T : Module.End 𝕜 E) μ ∧
+    ((eigenspace (T : Module.End 𝕜 E) μ)ᗮ).map (S : Module.End 𝕜 E) ≤ (eigenspace (T : Module.End 𝕜 E) μ)ᗮ := by p2m_exact_reverting @_root_.P2MW.S_ContinuousLinearMap_map_eigenspace_orthogonal_le_of_commute.solution
+
+end

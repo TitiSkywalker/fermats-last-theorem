@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_ModularCurve_ArithmeticGalois
 public import Mathlib.Algebra.Ring.Action.Submonoid
-public import Theorems.Thm_AddSubgroup_addGroup_fg_of_le_of_addGroup_fg
+public import P2M.Sol.S_AddSubgroup_addGroup_fg_of_le_of_addGroup_fg
 public import Theorems.Thm_ModularCurve_JZero_addGroup_fg_invariants_of_prime_of_five_le
 set_option backward.proofsInPublic true
 set_option Elab.async true

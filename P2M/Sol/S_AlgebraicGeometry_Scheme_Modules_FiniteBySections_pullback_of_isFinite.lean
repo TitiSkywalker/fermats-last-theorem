@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_ProjSpace
 public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

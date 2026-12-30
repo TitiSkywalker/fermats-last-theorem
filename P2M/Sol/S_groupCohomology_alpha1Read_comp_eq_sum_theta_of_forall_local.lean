@@ -3,8 +3,8 @@ public import Mathlib
 public import Definitions.Def_GroupCohomology_RepPi
 public import Definitions.Def_GroupCohomology_RelationModule
 public import Definitions.Def_GroupCohomology_ContinuousUnramified
-public import Theorems.Thm_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
-public import Theorems.Thm_groupCohomology_map_delta_eq_delta_map
+public import P2M.Sol.S_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
+public import P2M.Sol.S_groupCohomology_map_delta_eq_delta_map
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

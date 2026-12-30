@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -33,3 +35,28 @@ theorem solution
   · intro b c
     apply hinj
     rw [hN, map_mul, map_mul, map_mul, hN, hN]
+
+end S_Algebra_exists_monoidHom_algebraMap_eq_norm_of_isIntegrallyClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_exists_monoidHom_algebraMap_eq_norm_of_isIntegrallyClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v w w'
+
+theorem Algebra.exists_monoidHom_algebraMap_eq_norm_of_isIntegrallyClosed
+    {A : Type u} {B : Type v} [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [CommRing B] [Algebra A B]
+    [Algebra.IsIntegral A B]
+    (K : Type w) (L : Type w') [Field K] [Field L] [Algebra A K] [IsFractionRing A K]
+    [Algebra B L] [Algebra K L] [Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L] :
+    ∃ N : B →* A, ∀ b : B, algebraMap A K (N b) = Algebra.norm K (algebraMap B L b) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_monoidHom_algebraMap_eq_norm_of_isIntegrallyClosed.solution
+
+end

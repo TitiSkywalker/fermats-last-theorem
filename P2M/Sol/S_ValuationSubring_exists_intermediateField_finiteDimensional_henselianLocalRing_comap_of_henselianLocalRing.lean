@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_HenselianLocalRing_of_isIntegral_of_isLocalRing
-public import Theorems.Thm_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
-public import Theorems.Thm_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
-public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
+public import P2M.Sol.S_HenselianLocalRing_of_isIntegral_of_isLocalRing
+public import P2M.Sol.S_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
+public import P2M.Sol.S_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
+public import P2M.Sol.S_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -376,3 +379,42 @@ theorem solution
           (HensLevelAux.isIntegral_of_mem_valuationSubring (K₀ := ↥K₀) A₁ hA₁A₀ hA₁ne (y : K₁) y.2)⟩
       exact HenselianLocalRing.of_isIntegral_of_isLocalRing (R := A₀)
     exact ⟨hnoeth, hhens, j, ι₁, hlocj, hloc₁, hι₁_inj, hcomp, hres₁, hι₁, fun _ => hdvr'⟩
+
+end S_ValuationSubring_exists_intermediateField_finiteDimensional_henselianLocalRing_comap_of_henselianLocalRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_intermediateField_finiteDimensional_henselianLocalRing_comap_of_henselianLocalRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem ValuationSubring.exists_intermediateField_finiteDimensional_henselianLocalRing_comap_of_henselianLocalRing
+    {L : Type u} [Field L] [IsAlgClosed L] (A : ValuationSubring L)
+    (A₀ : Type u) [CommRing A₀] [IsNoetherianRing A₀] [HenselianLocalRing A₀] [IsDomain A₀]
+    (hdim : Ring.KrullDimLE 1 A₀)
+    (ι : A₀ →+* A) [IsLocalHom ι] (hι : Function.Injective ι)
+    (K₀ : Subfield L)
+    (hrange : Set.range (fun a : A₀ => ((ι a : A) : L)) = (A : Set L) ∩ (K₀ : Set L))
+    [Algebra.IsAlgebraic K₀ L]
+    (hres : Function.Surjective ((IsLocalRing.residue A).comp ι))
+    (Λ : Finset L) :
+    ∃ (K₁ : IntermediateField K₀ L) (_ : FiniteDimensional K₀ K₁),
+      (↑Λ : Set L) ⊆ (K₁ : Set L) ∧
+      ∃ (_ : IsNoetherianRing ↥(A.comap (algebraMap K₁ L)))
+        (_ : HenselianLocalRing ↥(A.comap (algebraMap K₁ L)))
+        (j : A₀ →+* ↥(A.comap (algebraMap K₁ L))) (ι₁ : ↥(A.comap (algebraMap K₁ L)) →+* A)
+        (_ : IsLocalHom j) (_ : IsLocalHom ι₁),
+        Function.Injective ι₁ ∧ ι₁.comp j = ι ∧
+        Function.Surjective ((IsLocalRing.residue A).comp ι₁) ∧
+        (∀ x : ↥(A.comap (algebraMap K₁ L)), ((ι₁ x : A) : L) = algebraMap K₁ L (x : K₁)) ∧
+        (A ≠ ⊤ → IsDiscreteValuationRing ↥(A.comap (algebraMap K₁ L))) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_intermediateField_finiteDimensional_henselianLocalRing_comap_of_henselianLocalRing.solution
+
+end

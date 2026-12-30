@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -127,3 +130,30 @@ theorem solution
     rw [IsDomain.minimalPrimes_eq_singleton_bot]; exact hP0
   exact IsLocalRing.eq_maximalIdeal
     (((Ring.krullDimLE_one_iff.mp inferInstance) P hPp).resolve_left hnotmin)
+
+end S_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry Topology
+
+theorem AlgebraicGeometry.Smooth.isDiscreteValuationRing_stalk_of_forall_specializes
+    (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) [Smooth t]
+    (η : T) (hηs : t.base η = IsLocalRing.closedPoint R)
+    (hgen : ∀ y : T, y ⤳ η → t.base y = IsLocalRing.closedPoint R → y = η) :
+    ∃ _ : IsDomain (T.presheaf.stalk η), IsDiscreteValuationRing (T.presheaf.stalk η) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes.solution
+
+end

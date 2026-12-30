@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.RingTheory.AdicCompletion.Exactness
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
@@ -8,6 +9,8 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.Ideal.Over
 public import P2M.Util
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -153,3 +156,20 @@ theorem solution {𝒪 : Type u} {T : Type v} [CommRing 𝒪]
     [CommRing T] [Algebra 𝒪 T] [Module.Finite 𝒪 T] [IsLocalRing T] [IsLocalHom (algebraMap 𝒪 T)] :
     IsAdicComplete (IsLocalRing.maximalIdeal T) T :=
   M4cP1X1.isAdicComplete_maximalIdeal_of_module_finite (𝒪 := 𝒪) (T := T)
+
+end S_IsLocalRing_isAdicComplete_of_module_finite
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_isAdicComplete_of_module_finite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w
+theorem IsLocalRing.isAdicComplete_of_module_finite {𝒪 : Type u} {T : Type v} [CommRing 𝒪] [IsNoetherianRing 𝒪] [IsLocalRing 𝒪] [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪] [CommRing T] [Algebra 𝒪 T] [Module.Finite 𝒪 T] [IsLocalRing T] [IsLocalHom (algebraMap 𝒪 T)] : IsAdicComplete (IsLocalRing.maximalIdeal T) T := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isAdicComplete_of_module_finite.solution
+
+end

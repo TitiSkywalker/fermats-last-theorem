@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -89,3 +91,22 @@ theorem solution (M q : ℕ) [NeZero M] (hq : q ∣ M) :
     exact ⟨fun h => h.2, fun h => ⟨γ.2, h⟩⟩
   rw [Subgroup.relIndex, hker, Subgroup.index_ker, MonoidHom.range_eq_top.mpr (cHom_surjective M q hq),
     Subgroup.card_top, Nat.card_congr Multiplicative.toAdd, Nat.card_zmod]
+
+end S_CongruenceSubgroup_relIndex_gamma1_inf_gamma0_mul_of_dvd
+end P2MW
+end
+
+-- merged from Theorems/Thm_CongruenceSubgroup_relIndex_gamma1_inf_gamma0_mul_of_dvd.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem CongruenceSubgroup.relIndex_gamma1_inf_gamma0_mul_of_dvd (M q : ℕ) [NeZero M] (hq : q ∣ M) :
+    (CongruenceSubgroup.Gamma1 M ⊓ CongruenceSubgroup.Gamma0 (M * q)).relIndex (CongruenceSubgroup.Gamma1 M) = q := by p2m_exact_reverting @_root_.P2MW.S_CongruenceSubgroup_relIndex_gamma1_inf_gamma0_mul_of_dvd.solution
+
+end

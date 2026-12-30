@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
@@ -8,6 +9,7 @@ public import Mathlib.RingTheory.TensorProduct.Free
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -224,3 +226,24 @@ theorem solution {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
   refine ⟨(geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms
     (P := fun Y : Scheme.{u} => IrreducibleSpace Y)).mpr fun K _ _ => ?_⟩
   exact IsAlgClosed.BaseChangeIrreducible.irreducibleSpace_pullback f K
+
+end S_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+theorem AlgebraicGeometry.GeometricallyIrreducible.of_irreducibleSpace_of_isAlgClosed
+    {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (CommRingCat.of k)) [IrreducibleSpace X] :
+    GeometricallyIrreducible f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed.solution
+
+end

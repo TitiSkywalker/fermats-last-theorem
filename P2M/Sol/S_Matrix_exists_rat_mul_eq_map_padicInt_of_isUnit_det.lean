@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Matrix_isUnit_det_padicInt_of_norm_sub_one_lt_one
+public import P2M.Sol.S_Matrix_isUnit_det_padicInt_of_norm_sub_one_lt_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

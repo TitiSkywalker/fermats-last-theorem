@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_zero_of_c4_eq_zero_of_c6_eq_zero
-public import Theorems.Thm_WeierstrassCurve_nonempty_addEquiv_affine_point_zero_of_charZero
-public import Theorems.Thm_WeierstrassCurve_VariableChange_nonempty_addEquiv_affine_point
+public import P2M.Sol.S_WeierstrassCurve_exists_variableChange_smul_eq_zero_of_c4_eq_zero_of_c6_eq_zero
+public import P2M.Sol.S_WeierstrassCurve_nonempty_addEquiv_affine_point_zero_of_charZero
+public import P2M.Sol.S_WeierstrassCurve_VariableChange_nonempty_addEquiv_affine_point
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -65,3 +68,26 @@ theorem solution
     exact_mod_cast hn
   rw [zsmul_eq_mul] at heP
   exact (mul_eq_zero.mp heP).resolve_left hn'
+
+end S_WeierstrassCurve_subsingleton_torsionBy_algClosure_point_of_not_isElliptic_of_charZero_of_c4_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_subsingleton_torsionBy_algClosure_point_of_not_isElliptic_of_charZero_of_c4_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero
+
+open scoped WeierstrassCurve.Affine in
+open WeierstrassCurve WeierstrassCurve.Affine.Point in
+theorem WeierstrassCurve.subsingleton_torsionBy_algClosure_point_of_not_isElliptic_of_charZero_of_c4_eq_zero
+    (K : Type) [Field K] [CharZero K] (W : WeierstrassCurve K) (hW : ¬ W.IsElliptic)
+    (hc4 : W.c₄ = 0) (n : ℕ) (hn : n ≠ 0) :
+    letI : DecidableEq (AlgebraicClosure K) := Classical.decEq _
+    Subsingleton (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure K)).Point (n:ℤ)) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_subsingleton_torsionBy_algClosure_point_of_not_isElliptic_of_charZero_of_c4_eq_zero.solution
+
+end

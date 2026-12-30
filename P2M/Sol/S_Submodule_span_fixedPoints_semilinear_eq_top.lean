@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -62,3 +64,28 @@ theorem solution
           simp only [hc, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, if_true, hρ_one]
   rw [← key]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span (hT (b i • v)))
+
+end S_Submodule_span_fixedPoints_semilinear_eq_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_span_fixedPoints_semilinear_eq_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Submodule.span_fixedPoints_semilinear_eq_top
+    (K L : Type*) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
+    (V : Type*) [AddCommGroup V] [Module L V] [Module K V] [IsScalarTower K L V]
+    (ρ : (L ≃ₐ[K] L) → V →+ V)
+    (hρ_smul : ∀ (σ : L ≃ₐ[K] L) (a : L) (v : V), ρ σ (a • v) = σ a • ρ σ v)
+    (hρ_one : ∀ v : V, ρ 1 v = v)
+    (hρ_mul : ∀ (σ τ : L ≃ₐ[K] L) (v : V), ρ (σ * τ) v = ρ σ (ρ τ v)) :
+    Submodule.span L {v : V | ∀ σ : L ≃ₐ[K] L, ρ σ v = v} = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_Submodule_span_fixedPoints_semilinear_eq_top.solution
+
+end

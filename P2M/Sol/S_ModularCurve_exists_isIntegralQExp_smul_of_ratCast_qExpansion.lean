@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_X1
 public import Definitions.Def_ModularForm_EisensteinChiNegThree
 public import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
-public import Theorems.Thm_ModularCurve_exists_ne_zero_forall_intCast_mul_qExpansion_coeff_of_gamma_invariant
+public import P2M.Sol.S_ModularCurve_exists_ne_zero_forall_intCast_mul_qExpansion_coeff_of_gamma_invariant
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

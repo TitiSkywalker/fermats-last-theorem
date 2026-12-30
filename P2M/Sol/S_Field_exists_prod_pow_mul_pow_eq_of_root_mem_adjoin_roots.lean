@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -224,3 +226,28 @@ theorem solution
       _ = x := by
           rw [← pow_add, WEK1.add_pred_mul hp.pos, pow_mul', mul_assoc,
             mul_inv_cancel₀ (pow_ne_zero _ hunj), mul_one]
+
+end S_Field_exists_prod_pow_mul_pow_eq_of_root_mem_adjoin_roots
+end P2MW
+end
+
+-- merged from Theorems/Thm_Field_exists_prod_pow_mul_pow_eq_of_root_mem_adjoin_roots.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Field.exists_prod_pow_mul_pow_eq_of_root_mem_adjoin_roots
+    {K L : Type*} [Field K] [Field L] [Algebra K L] (p : ℕ) (hp : p.Prime)
+    (ζ : K) (hζ : IsPrimitiveRoot ζ p) {n : ℕ}
+    (u : Fin n → K) (hu : ∀ i, u i ≠ 0) (β : Fin n → L)
+    (hβ : ∀ i, β i ^ p = algebraMap K L (u i))
+    (x : K) (hx : x ≠ 0) (γ : L) (hγ : γ ^ p = algebraMap K L x)
+    (hmem : γ ∈ IntermediateField.adjoin K (Set.range β)) :
+    ∃ (a : Fin n → ℕ) (w : K), x = (∏ i, u i ^ a i) * w ^ p := by p2m_exact_reverting @_root_.P2MW.S_Field_exists_prod_pow_mul_pow_eq_of_root_mem_adjoin_roots.solution
+
+end

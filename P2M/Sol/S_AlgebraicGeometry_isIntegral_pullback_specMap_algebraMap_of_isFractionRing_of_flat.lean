@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -101,3 +103,28 @@ theorem solution
     rw [hd.closure_range] at h2
     exact (irreducibleSpace_def _).mpr h2
   exact isIntegral_of_irreducibleSpace_of_isReduced _
+
+end S_AlgebraicGeometry_isIntegral_pullback_specMap_algebraMap_of_isFractionRing_of_flat
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIntegral_pullback_specMap_algebraMap_of_isFractionRing_of_flat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.isIntegral_pullback_specMap_algebraMap_of_isFractionRing_of_flat
+    {R : Type u} [CommRing R] [IsDomain R] (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
+    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [IsIntegral X] [Flat f] :
+    IsIntegral (pullback f (Spec.map (CommRingCat.ofHom (algebraMap R K)))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIntegral_pullback_specMap_algebraMap_of_isFractionRing_of_flat.solution
+
+end

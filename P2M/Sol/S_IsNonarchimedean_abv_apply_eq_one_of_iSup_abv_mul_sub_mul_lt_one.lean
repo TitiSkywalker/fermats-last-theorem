@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_ChordalProximity
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -58,3 +60,27 @@ theorem solution {K : Type*} [Field K] (μ : AbsoluteValue K ℝ) (hμ : IsNonar
     (hlt : (⨆ p : Fin r × Fin r, μ (x p.1 * v p.2 - x p.2 * v p.1)) < 1)
     (i : Fin r) (hi : μ (x i) = 1) : μ (v i) = 1 :=
   P2MCH.CH3 μ hμ x v hx hv hv1 hlt i hi
+
+end S_IsNonarchimedean_abv_apply_eq_one_of_iSup_abv_mul_sub_mul_lt_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsNonarchimedean_abv_apply_eq_one_of_iSup_abv_mul_sub_mul_lt_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open AlgebraicCurve
+
+theorem IsNonarchimedean.abv_apply_eq_one_of_iSup_abv_mul_sub_mul_lt_one
+    {K : Type*} [Field K] (μ : AbsoluteValue K ℝ) (hμ : IsNonarchimedean μ) {r : ℕ}
+    (x v : Fin r → K) (hx : ∀ l, μ (x l) ≤ 1) (hv : ∀ l, μ (v l) ≤ 1) (hv1 : ∃ j, μ (v j) = 1)
+    (hlt : (⨆ p : Fin r × Fin r, μ (x p.1 * v p.2 - x p.2 * v p.1)) < 1)
+    (i : Fin r) (hi : μ (x i) = 1) : μ (v i) = 1 := by p2m_exact_reverting @_root_.P2MW.S_IsNonarchimedean_abv_apply_eq_one_of_iSup_abv_mul_sub_mul_lt_one.solution
+
+end

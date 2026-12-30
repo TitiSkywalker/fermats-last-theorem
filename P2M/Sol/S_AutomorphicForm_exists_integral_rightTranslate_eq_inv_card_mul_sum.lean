@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_CuspidalConstituent
-public import Theorems.Thm_MeasureTheory_exists_integral_eq_inv_card_mul_sum_of_isOpen_subgroup
+public import P2M.Sol.S_MeasureTheory_exists_integral_eq_inv_card_mul_sum_of_isOpen_subgroup
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

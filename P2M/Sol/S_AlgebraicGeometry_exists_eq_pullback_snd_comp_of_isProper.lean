@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -306,3 +308,34 @@ theorem solution
     infer_instance
   exact ext_of_apply_eq z ((pullback.snd x y).base ⁻¹' (V : Set Y))
     (V.isOpen.preimage (pullback.snd x y).base.hom.2).isLocallyClosed hSdense2 hagree hover
+
+end S_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_eq_pullback_snd_comp_of_isProper
+    {K : Type u} [Field K] [IsAlgClosed K] {X Y Z : Scheme.{u}}
+    (x : X ⟶ Spec (CommRingCat.of K)) (y : Y ⟶ Spec (CommRingCat.of K))
+    (z : Z ⟶ Spec (CommRingCat.of K))
+    [IsProper x] [IsIntegral X] [IsIntegral Y] [IsSeparated z]
+    [LocallyOfFiniteType y] [LocallyOfFiniteType z] [IsReduced (pullback x y)]
+    (f : pullback x y ⟶ Z) (hf : f ≫ z = pullback.fst x y ≫ x)
+    (y₀ : Spec (CommRingCat.of K) ⟶ Y) (hy₀ : y₀ ≫ y = 𝟙 _)
+    (z₀ : Spec (CommRingCat.of K) ⟶ Z)
+    (h : pullback.lift (𝟙 X) (x ≫ y₀) (by rw [Category.id_comp, Category.assoc, hy₀,
+      Category.comp_id]) ≫ f = x ≫ z₀) :
+    ∃ g : Y ⟶ Z, f = pullback.snd x y ≫ g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper.solution
+
+end

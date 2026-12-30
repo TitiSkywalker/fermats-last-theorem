@@ -1,7 +1,17 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap
-public import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_and_setIntegral_longitudinal_compl_window_le_mul_integral
+public import P2M.Sol.S_MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap
+public import P2M.Sol.S_LanglandsTunnell_exists_forall_integrable_and_setIntegral_longitudinal_compl_window_le_mul_integral
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -769,3 +779,34 @@ theorem solution
                         (1/4 : ℝ) * Real.log ((1 + Real.exp (2 * ((1/3 : ℝ) * Real.log (y / (Real.pi * |a|))))) / a ^ 2)) + δ)),
           (1 + ((w * r) ^ 2)⁻¹) ^ (-y) * w ^ α * r ^ β * Real.exp (-(Real.pi * (r ^ 2 + (w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) :=
   D1Conc.final a ha α β η δ hη hδ
+
+end S_LanglandsTunnell_exists_forall_mul_setIntegral_le_setIntegral_logBox_tiltKernel
+end P2MW
+end
+
+-- merged from Theorems/Thm_LanglandsTunnell_exists_forall_mul_setIntegral_le_setIntegral_logBox_tiltKernel.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory Set
+
+theorem LanglandsTunnell.exists_forall_mul_setIntegral_le_setIntegral_logBox_tiltKernel
+    (a : ℝ) (ha : a ≠ 0) (α β : ℝ) (η δ : ℝ) (hη : 0 < η) (hδ : 0 < δ) :
+    ∃ R : ℝ, ∀ y : ℝ, R ≤ y →
+      (1 - η) * ∫ w in Ioi (0:ℝ), ∫ r in Ioi (0:ℝ),
+          (1 + ((w * r) ^ 2)⁻¹) ^ (-y) * w ^ α * r ^ β * Real.exp (-(Real.pi * (r ^ 2 + (w ^ 2)⁻¹ + a ^ 2 * w ^ 2)))
+        ≤ ∫ w in Icc (Real.exp ((1/4 : ℝ) * Real.log ((1 + Real.exp (2 * ((1/3 : ℝ) * Real.log (y / (Real.pi * |a|))))) / a ^ 2) - δ))
+                   (Real.exp ((1/4 : ℝ) * Real.log ((1 + Real.exp (2 * ((1/3 : ℝ) * Real.log (y / (Real.pi * |a|))))) / a ^ 2) + δ)),
+          ∫ r in Icc (Real.exp (((1/3 : ℝ) * Real.log (y / (Real.pi * |a|)) -
+                        (1/4 : ℝ) * Real.log ((1 + Real.exp (2 * ((1/3 : ℝ) * Real.log (y / (Real.pi * |a|))))) / a ^ 2)) - δ))
+                     (Real.exp (((1/3 : ℝ) * Real.log (y / (Real.pi * |a|)) -
+                        (1/4 : ℝ) * Real.log ((1 + Real.exp (2 * ((1/3 : ℝ) * Real.log (y / (Real.pi * |a|))))) / a ^ 2)) + δ)),
+          (1 + ((w * r) ^ 2)⁻¹) ^ (-y) * w ^ α * r ^ β * Real.exp (-(Real.pi * (r ^ 2 + (w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_exists_forall_mul_setIntegral_le_setIntegral_logBox_tiltKernel.solution
+
+end

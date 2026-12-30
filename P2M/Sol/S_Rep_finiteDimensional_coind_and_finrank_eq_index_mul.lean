@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -88,3 +90,28 @@ theorem solution
     smul_eq_mul, Subgroup.index,
     ← Nat.card_congr (QuotientGroup.quotientRightRelEquivQuotientLeftRel H),
     Nat.card_eq_fintype_card]
+
+end S_Rep_finiteDimensional_coind_and_finrank_eq_index_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_Rep_finiteDimensional_coind_and_finrank_eq_index_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory Module
+open scoped Classical TensorProduct
+
+theorem Rep.finiteDimensional_coind_and_finrank_eq_index_mul
+    {k : Type} [Field k] {G : Type} [Group G] (H : Subgroup G) [H.FiniteIndex]
+    (N : Rep.{0} k H) [FiniteDimensional k N] :
+    FiniteDimensional k (Rep.coind H.subtype N) ∧
+      Module.finrank k (Rep.coind H.subtype N) = H.index * Module.finrank k N := by p2m_exact_reverting @_root_.P2MW.S_Rep_finiteDimensional_coind_and_finrank_eq_index_mul.solution
+
+end

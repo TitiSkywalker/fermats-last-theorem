@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -321,3 +323,22 @@ theorem solution
     (hR : ∀ i j, R i ≤ R j → i = j) (a : ι → K) (ha : ∀ i, a i ∈ R i) :
     ∃ z : K, ∀ i, z ∈ R i ∧ z - a i ∈ (R i).nonunits :=
   exists_forall_mem_and_sub_mem_nonunits' R hR a ha
+
+end S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationSubring.exists_forall_mem_and_sub_mem_nonunits
+    {K : Type*} [Field K] {ι : Type*} [Finite ι] (R : ι → ValuationSubring K)
+    (hR : ∀ i j, R i ≤ R j → i = j) (a : ι → K) (ha : ∀ i, a i ∈ R i) :
+    ∃ z : K, ∀ i, z ∈ R i ∧ z - a i ∈ (R i).nonunits := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits.solution
+
+end

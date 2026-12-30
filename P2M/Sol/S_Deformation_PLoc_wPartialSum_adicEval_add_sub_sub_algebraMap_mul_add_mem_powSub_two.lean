@@ -4,7 +4,7 @@ public import Definitions.Def_MvFormalGroup_BasicV2
 public import Definitions.Def_MvFormalGroup_PointsV2
 public import Definitions.Def_Dieudonne_FontaineFunctor
 public import Theorems.Thm_MvFormalGroup_adicEval_add_sub_adicEval_sub_sum_mul_mem_span_sq
-public import Theorems.Thm_add_two_mul_pow_two_pow_eq
+public import P2M.Sol.S_add_two_mul_pow_two_pow_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

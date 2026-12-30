@@ -1,8 +1,10 @@
 module
+
 public import Mathlib
 public import Definitions.Def_HopfAlgebra_HopfIdealQuotient
 public import Definitions.Def_HopfAlgebra_HopfTower
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -316,3 +318,28 @@ theorem solution
   exact ⟨Fintype.card (MaximalSpectrum B), B ⧸ K₀, inferInstance, inferInstance, inferInstance,
     HopfAlgebra.quotientBialgHom k K₀, hn, inferInstance, HopfAlgebra.quotientBialgHom_surjective k K₀,
     ⟨eB.trans eFin⟩⟩
+
+end S_HopfAlgebra_exists_hopfAlgebra_isLocalRing_algEquiv_pi_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_hopfAlgebra_isLocalRing_algEquiv_pi_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] HopfAlgebra.HopfIdealQuotient.instIsCocomm HopfAlgebra.HopfIdealQuotient.instBialgebra HopfAlgebra.HopfIdealQuotient.instHopfAlgebra Ideal.isHopfIdeal_bot HopfAlgebra.flat_quotient_bot HopfAlgebra.finiteType_quotient HopfAlgebra.IsHopfTower.refl HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
+attribute [-simp] HopfAlgebra.HopfIdealQuotient.comul_mk HopfAlgebra.antipodeAlgHom_apply HopfAlgebra.quotientFactorBialgHom_apply_mk HopfAlgebra.quotientBialgHom_apply HopfAlgebra.quotientLiftPoint_mk HopfAlgebra.convCompMonoidHom_apply HopfAlgebra.HopfIdealQuotient.antipode_mk HopfAlgebra.HopfIdealQuotient.counit_mk HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
+
+set_option autoImplicit false
+
+universe u
+
+theorem HopfAlgebra.exists_hopfAlgebra_isLocalRing_algEquiv_pi_of_isAlgClosed
+    (k : Type u) [Field k] [IsAlgClosed k] (B : Type u) [CommRing B] [HopfAlgebra k B] [Module.Finite k B] :
+    ∃ (n : ℕ) (B₀ : Type u) (_ : CommRing B₀) (_ : HopfAlgebra k B₀) (_ : Module.Finite k B₀) (π : B →ₐc[k] B₀),
+      0 < n ∧ IsLocalRing B₀ ∧ Function.Surjective π ∧ Nonempty (B ≃ₐ[k] (Fin n → B₀)) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_hopfAlgebra_isLocalRing_algEquiv_pi_of_isAlgClosed.solution
+
+end

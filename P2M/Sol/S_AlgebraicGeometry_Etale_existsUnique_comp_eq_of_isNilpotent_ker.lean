@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -213,3 +215,25 @@ theorem solution
     (t : T ⟶ X) (s₀ : T₀ ⟶ Y) (hs₀ : s₀ ≫ q = k ≫ t) :
     ∃! s : T ⟶ Y, s ≫ q = t ∧ k ≫ s = s₀ :=
   S2SECT.existsUnique_comp_eq_of_isNilpotent_ker q k hk t s₀ hs₀
+
+end S_AlgebraicGeometry_Etale_existsUnique_comp_eq_of_isNilpotent_ker
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Etale_existsUnique_comp_eq_of_isNilpotent_ker.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Etale.existsUnique_comp_eq_of_isNilpotent_ker
+    {X Y T T₀ : Scheme.{0}} (q : Y ⟶ X) [Etale q] (k : T₀ ⟶ T) [IsClosedImmersion k] (hk : IsNilpotent k.ker)
+    (t : T ⟶ X) (s₀ : T₀ ⟶ Y) (hs₀ : s₀ ≫ q = k ≫ t) :
+    ∃! s : T ⟶ Y, s ≫ q = t ∧ k ≫ s = s₀ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Etale_existsUnique_comp_eq_of_isNilpotent_ker.solution
+
+end

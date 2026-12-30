@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
 public import Definitions.Def_PadicComplex_GaloisAction
-public import Theorems.Thm_PadicAlgCl_exists_mem_intermediateField_norm_sub_le_mul_of_forall_norm_algEquiv_sub_le
+public import P2M.Sol.S_PadicAlgCl_exists_mem_intermediateField_norm_sub_le_mul_of_forall_norm_algEquiv_sub_le
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -84,3 +87,24 @@ theorem solution
       x ∈ closure (Set.range fun k : K => ((k : PadicAlgCl p) : ℂ_[p])) :=
   ⟨AST.mem_closure_of_forall_smul_eq_self p K x,
     fun hx σ hσ => AST.smul_eq_self_of_mem_closure p K x hx σ hσ⟩
+
+end S_PadicComplex_forall_smul_eq_self_iff_mem_closure
+end P2MW
+end
+
+-- merged from Theorems/Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem PadicComplex.forall_smul_eq_self_iff_mem_closure
+    (p : ℕ) [Fact p.Prime] (K : IntermediateField ℚ_[p] (PadicAlgCl p)) (x : ℂ_[p]) :
+    (∀ σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p, σ ∈ K.fixingSubgroup → σ • x = x) ↔
+      x ∈ closure (Set.range fun k : K => ((k : PadicAlgCl p) : ℂ_[p])) := by p2m_exact_reverting @_root_.P2MW.S_PadicComplex_forall_smul_eq_self_iff_mem_closure.solution
+
+end

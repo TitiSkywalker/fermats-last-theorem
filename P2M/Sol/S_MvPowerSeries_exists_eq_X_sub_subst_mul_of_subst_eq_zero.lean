@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
+public import P2M.Sol.S_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -62,3 +65,30 @@ theorem solution
   have hrem : MvPowerSeries.subst ![(X 0 : MvPowerSeries (Fin 2) R), φX] f = 0 := by
     rw [hcomp, hroot, ← coe_substAlgHom hb, map_zero]
   exact ⟨Q, by rw [hQ, hrem, add_zero]⟩
+
+end S_MvPowerSeries_exists_eq_X_sub_subst_mul_of_subst_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPowerSeries_exists_eq_X_sub_subst_mul_of_subst_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open MvPowerSeries
+
+theorem MvPowerSeries.exists_eq_X_sub_subst_mul_of_subst_eq_zero
+    {R : Type u} [CommRing R] (f : MvPowerSeries (Fin 2) R)
+    (φ : PowerSeries R) (hφ0 : PowerSeries.constantCoeff φ = 0)
+    (hroot : MvPowerSeries.subst ![(PowerSeries.X : PowerSeries R), φ] f = 0) :
+    ∃ M : MvPowerSeries (Fin 2) R,
+      f = (X 1 - PowerSeries.subst (X 0 : MvPowerSeries (Fin 2) R) φ) * M := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_exists_eq_X_sub_subst_mul_of_subst_eq_zero.solution
+
+end

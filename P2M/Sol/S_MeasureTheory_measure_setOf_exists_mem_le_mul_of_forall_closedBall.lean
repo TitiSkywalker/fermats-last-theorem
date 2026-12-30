@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -41,3 +43,28 @@ theorem solution
     _ ≤ K * (ν S + η) := by gcongr
     _ = K * ν S + η * K := by rw [mul_add, mul_comm K (η : ℝ≥0∞)]
     _ ≤ K * ν S + ε := by gcongr
+
+end S_MeasureTheory_measure_setOf_exists_mem_le_mul_of_forall_closedBall
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_measure_setOf_exists_mem_le_mul_of_forall_closedBall.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open MeasureTheory Metric Set
+open scoped ENNReal NNReal
+
+theorem MeasureTheory.measure_setOf_exists_mem_le_mul_of_forall_closedBall
+    {α β : Type*} [MetricSpace α] [SecondCountableTopology α] [MeasurableSpace α] [OpensMeasurableSpace α]
+    [HasBesicovitchCovering α] {_ : MeasurableSpace β} (μ : Measure β) (ν : Measure α) [SFinite ν]
+    [ν.OuterRegular] (P : β → α → Prop) (S : Set α) (K : ℝ≥0∞) (hK : K ≠ ⊤)
+    (h : ∀ x ∈ S, ∃ δ > 0, ∀ ρ ∈ Set.Ioo 0 δ,
+      μ {b | ∃ y ∈ Metric.closedBall x ρ, P b y} ≤ K * ν (Metric.closedBall x ρ)) :
+    μ {b | ∃ x ∈ S, P b x} ≤ K * ν S := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_measure_setOf_exists_mem_le_mul_of_forall_closedBall.solution
+
+end

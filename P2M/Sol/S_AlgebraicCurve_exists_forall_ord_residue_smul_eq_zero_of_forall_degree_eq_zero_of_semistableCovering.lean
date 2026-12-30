@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_SemistableCharts
-public import Theorems.Thm_WeightedMultigraph_slope_eq_zero_of_gradient_of_harmonic
+public import P2M.Sol.S_WeightedMultigraph_slope_eq_zero_of_gradient_of_harmonic
 public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
 public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
 public import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero

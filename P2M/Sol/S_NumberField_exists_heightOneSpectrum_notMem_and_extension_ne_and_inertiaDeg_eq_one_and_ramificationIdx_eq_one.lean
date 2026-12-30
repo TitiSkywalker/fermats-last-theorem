@@ -1,6 +1,6 @@
 module
-public import Definitions.Def_DedekindDomain_IntegralClosure
-public import Theorems.Thm_CommRing_infinite_setOf_prime_nonempty_ringHom_zmod_of_moduleFinite_int
+public import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
+public import P2M.Sol.S_CommRing_infinite_setOf_prime_nonempty_ringHom_zmod_of_moduleFinite_int
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

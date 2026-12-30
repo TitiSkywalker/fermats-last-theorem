@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_exists_aeval_div_eq_aeval_div_add_aeval_inv_div
+public import P2M.Sol.S_ValuationSubring_exists_aeval_div_eq_aeval_div_add_aeval_inv_div
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_exists_weilRestriction_points_equiv
+public import P2M.Sol.S_Algebra_exists_weilRestriction_points_equiv
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -71,3 +74,31 @@ theorem solution
     rw [← Subalgebra.range_val W₀]
     exact (AlgHom.range_eq_top ι).mpr hsurj
   exact ⟨⟨G, htop⟩⟩
+
+end S_Algebra_exists_weilRestriction_points_equiv_finiteType
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_exists_weilRestriction_points_equiv_finiteType.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u
+
+theorem Algebra.exists_weilRestriction_points_equiv_finiteType
+    (A : Type u) [CommRing A] (B : Type u) [CommRing B] [Algebra A B] [Module.Finite A B] [Module.Free A B]
+    (H : Type u) [CommRing H] [Algebra B H] [Algebra.FiniteType B H] :
+    ∃ (W : Type u) (_ : CommRing W) (_ : Algebra A W), Algebra.FiniteType A W ∧
+      ∃ e : ∀ (T : Type u) [CommRing T] [Algebra A T], (W →ₐ[A] T) ≃ (H →ₐ[B] (B ⊗[A] T)),
+        ∀ (T T' : Type u) [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (u : T →ₐ[A] T')
+          (f : W →ₐ[A] T), e T' (u.comp f) = (Algebra.TensorProduct.map (AlgHom.id B B) u).comp (e T f) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_weilRestriction_points_equiv_finiteType.solution
+
+end

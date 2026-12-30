@@ -8,8 +8,8 @@ public import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
 public import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
 public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
 public import Definitions.Def_AlgebraicCurve_RelCartier
-public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-public import Theorems.Thm_AlgebraicGeometry_isReduced_of_etale
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import P2M.Sol.S_AlgebraicGeometry_isReduced_of_etale
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -6,8 +6,8 @@ public import Mathlib.Algebra.CharP.IntermediateField
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-public import Theorems.Thm_WeierstrassCurve_psiSq_ne_zero_of_nodal
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import P2M.Sol.S_WeierstrassCurve_psiSq_ne_zero_of_nodal
 public import Definitions.Def_FLTPrelim_GaloisRep
 public import Definitions.Def_FLTPrelim_Ramification
 public import Definitions.Def_EllipticCurve_ZeroComponentAt

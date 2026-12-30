@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -73,3 +75,28 @@ theorem solution
       rw [← map_one (f.app V).hom, Subsingleton.elim (1 : Γ(X, V)) 0, map_zero]
     refine ⟨0, ?_⟩
     rw [map_zero, ← mul_one t, h1, mul_zero]
+
+end S_AlgebraicGeometry_Scheme_Hom_isIso_app_of_isIso_morphismRestrict_of_bijective_presheaf_map
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Hom_isIso_app_of_isIso_morphismRestrict_of_bijective_presheaf_map.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Hom.isIso_app_of_isIso_morphismRestrict_of_bijective_presheaf_map
+    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsIntegral Y] (U : X.Opens) (hU : IsIso (f ∣_ U))
+    (V : X.Opens) (hV : Function.Bijective (X.presheaf.map (homOfLE (inf_le_left : V ⊓ U ≤ V)).op)) :
+    IsIso (f.app V) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Hom_isIso_app_of_isIso_morphismRestrict_of_bijective_presheaf_map.solution
+
+end

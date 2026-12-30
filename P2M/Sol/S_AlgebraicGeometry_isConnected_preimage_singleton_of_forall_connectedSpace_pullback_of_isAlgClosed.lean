@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -56,3 +58,28 @@ theorem solution
     · rintro ⟨x, rfl⟩; exact ((f.fiberHomeo y) x).2
     · intro hz; exact ⟨(f.fiberHomeo y).symm ⟨z, hz⟩, by simp⟩
   rwa [hrange] at himg
+
+end S_AlgebraicGeometry_isConnected_preimage_singleton_of_forall_connectedSpace_pullback_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isConnected_preimage_singleton_of_forall_connectedSpace_pullback_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.isConnected_preimage_singleton_of_forall_connectedSpace_pullback_of_isAlgClosed
+    {X Y : Scheme.{u}} (f : X ⟶ Y)
+    (h : ∀ (k : Type u) [Field k] [IsAlgClosed k] (s : Spec (CommRingCat.of k) ⟶ Y), ConnectedSpace ↥(Limits.pullback f s))
+    (y : ↥Y) : _root_.IsConnected (f.base ⁻¹' {y}) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isConnected_preimage_singleton_of_forall_connectedSpace_pullback_of_isAlgClosed.solution
+
+end

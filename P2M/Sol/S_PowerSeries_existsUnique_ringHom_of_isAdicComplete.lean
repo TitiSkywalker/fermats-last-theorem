@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -133,3 +135,23 @@ theorem solution {A S : Type*} [CommRing A] [CommRing S]
     · intro i _ hi
       rw [PowerSeries.coeff_X, if_neg hi, map_zero, zero_mul]
     · intro h1; exfalso; apply h1; simp
+
+end S_PowerSeries_existsUnique_ringHom_of_isAdicComplete
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_existsUnique_ringHom_of_isAdicComplete.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem PowerSeries.existsUnique_ringHom_of_isAdicComplete {A S : Type*} [CommRing A] [CommRing S]
+    (J : Ideal S) [IsAdicComplete J S] (θ : A →+* S) (x : S) (hx : x ∈ J) :
+    ∃! φ : PowerSeries A →+* S,
+      ∀ (F : PowerSeries A) (n : ℕ),
+        φ F - (Finset.range n).sum (fun i => θ (PowerSeries.coeff i F) * x ^ i) ∈ J ^ n := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_existsUnique_ringHom_of_isAdicComplete.solution
+
+end

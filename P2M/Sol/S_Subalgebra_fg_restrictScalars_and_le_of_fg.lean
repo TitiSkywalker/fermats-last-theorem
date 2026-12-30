@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -26,3 +28,26 @@ theorem solution
   · rw [key, Finset.coe_union]
   · rw [key]
     exact Algebra.adjoin_mono Set.subset_union_left
+
+end S_Subalgebra_fg_restrictScalars_and_le_of_fg
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subalgebra_fg_restrictScalars_and_le_of_fg.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem Subalgebra.fg_restrictScalars_and_le_of_fg
+    {A₀ A : Type u} [CommRing A₀] [CommRing A] [Algebra A₀ A]
+    (T : Subalgebra A₀ A) (hT : T.FG) (T' : Subalgebra ↥T A) (hT' : T'.FG) :
+    (T'.restrictScalars A₀).FG ∧ (T : Set A) ⊆ (T'.restrictScalars A₀ : Set A) := by p2m_exact_reverting @_root_.P2MW.S_Subalgebra_fg_restrictScalars_and_le_of_fg.solution
+
+end

@@ -2,7 +2,7 @@ module
 public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
-public import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_map_continuousMulEquiv_eq_prod
+public import P2M.Sol.S_MeasureTheory_Measure_exists_isHaarMeasure_map_continuousMulEquiv_eq_prod
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

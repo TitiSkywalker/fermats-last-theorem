@@ -9,11 +9,11 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Definitions.Def_Algebra_PatchingDatum
-public import Theorems.Thm_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
-public import Theorems.Thm_MvPowerSeries_isRegular_C_cons_X
-public import Theorems.Thm_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
-public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import P2M.Sol.S_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
+public import P2M.Sol.S_MvPowerSeries_isRegular_C_cons_X
+public import P2M.Sol.S_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
+public import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
+public import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

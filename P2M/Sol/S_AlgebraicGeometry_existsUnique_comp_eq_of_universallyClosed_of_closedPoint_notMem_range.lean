@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -42,3 +44,32 @@ theorem solution
     exact hempty ⟨x', by rw [Scheme.Hom.comp_apply, hx', ← Scheme.Hom.comp_apply, hzc]⟩
   refine ⟨IsOpenImmersion.lift i f hrange, IsOpenImmersion.lift_fac i f hrange, fun f' hf' ↦ ?_⟩
   rw [← cancel_mono i, hf', IsOpenImmersion.lift_fac]
+
+end S_AlgebraicGeometry_existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits
+
+theorem AlgebraicGeometry.existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range
+    {R : Type u} [CommRing R] [IsLocalRing R]
+    {X Xf X' T : Scheme.{u}} (g : X ⟶ Spec (.of R))
+    (i : Xf ⟶ X) [IsOpenImmersion i] (j : X' ⟶ X)
+    (hcover : Set.range i ∪ Set.range j = Set.univ)
+    (hempty : IsLocalRing.closedPoint R ∉ Set.range (j ≫ g))
+    (f : T ⟶ X) [UniversallyClosed (f ≫ g)] :
+    ∃! f' : T ⟶ Xf, f' ≫ i = f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range.solution
+
+end

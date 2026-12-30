@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
@@ -12,7 +13,9 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Theorems.Thm_LanglandsTunnell_exists_logBox_mul_setIntegral_le_setIntegral_tiltKernel
-public import Theorems.Thm_LanglandsTunnell_exists_unit_forall_mem_logBox_cos_mul_norm_tiltKernel_le_re
+public import P2M.Sol.S_LanglandsTunnell_exists_unit_forall_mem_logBox_cos_mul_norm_tiltKernel_le_re
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -349,3 +352,31 @@ theorem solution
   have hcoef : 1 - ε ≤ cΔ * (1 - η) - η := by nlinarith [hcΔ_ge, hηε, hη0, hε]
   calc (1 - ε) * ∫ p, ‖F p‖ ∂μ2 ≤ (cΔ * (1 - η) - η) * ∫ p, ‖F p‖ ∂μ2 := mul_le_mul_of_nonneg_right hcoef htot0
     _ ≤ ‖∫ p, F p ∂μ2‖ := key
+
+end S_LanglandsTunnell_exists_forall_mul_integral_norm_tiltKernel_le_norm_integral
+end P2MW
+end
+
+-- merged from Theorems/Thm_LanglandsTunnell_exists_forall_mul_integral_norm_tiltKernel_le_norm_integral.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory Set
+
+theorem LanglandsTunnell.exists_forall_mul_integral_norm_tiltKernel_le_norm_integral
+    (a : ℝ) (ha : a ≠ 0) (A B : ℂ) (τ : ℝ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ R : ℝ, ∀ y : ℝ, R ≤ y →
+      (1 - ε) * ∫ w in Ioi (0:ℝ), ∫ r in Ioi (0:ℝ),
+          ‖((1 + ((w * r) ^ 2)⁻¹ : ℝ) : ℂ) ^ (-((y : ℂ) + (τ : ℂ) * Complex.I)) * ((w : ℝ) : ℂ) ^ A * ((r : ℝ) : ℂ) ^ B *
+            (Real.exp (-(Real.pi * (r ^ 2 + (w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) : ℂ)‖
+        ≤ ‖∫ w in Ioi (0:ℝ), ∫ r in Ioi (0:ℝ),
+          ((1 + ((w * r) ^ 2)⁻¹ : ℝ) : ℂ) ^ (-((y : ℂ) + (τ : ℂ) * Complex.I)) * ((w : ℝ) : ℂ) ^ A * ((r : ℝ) : ℂ) ^ B *
+            (Real.exp (-(Real.pi * (r ^ 2 + (w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) : ℂ)‖ := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_exists_forall_mul_integral_norm_tiltKernel_le_norm_integral.solution
+
+end

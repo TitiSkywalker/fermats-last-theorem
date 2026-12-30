@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 public import Mathlib.RingTheory.Filtration
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
@@ -10,8 +11,11 @@ public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.Quotient.Pi
 public import Mathlib.Data.ZMod.QuotientRing
-public import Theorems.Thm_Ideal_card_quotient_pow_hilbertSamuel_linear_of_moduleFinite
-public import Theorems.Thm_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
+public import P2M.Sol.S_Ideal_card_quotient_pow_hilbertSamuel_linear_of_moduleFinite
+public import P2M.Sol.S_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
+public import Mathlib
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -1354,3 +1358,24 @@ theorem solution
     _ ≤ D * (Nat.card (R ⧸ I ^ m) * q ^ C) := Nat.mul_le_mul_left _ (hC m)
     _ ≤ q ^ D * (Nat.card (R ⧸ I ^ m) * q ^ C) := Nat.mul_le_mul_right _ (Nat.lt_pow_self hq1).le
     _ = Nat.card (R ⧸ I ^ m) * q ^ (D + C) := by rw [pow_add]; ring
+
+end S_Ideal_exists_natCard_torsionBySet_quotient_span_natCast_pow_le_natCard_quotient_pow_mul_pow_of_moduleFinite
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_exists_natCard_torsionBySet_quotient_span_natCast_pow_le_natCard_quotient_pow_mul_pow_of_moduleFinite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Ideal.exists_natCard_torsionBySet_quotient_span_natCast_pow_le_natCard_quotient_pow_mul_pow_of_moduleFinite
+    (R : Type*) [CommRing R] [Module.Finite ℤ R]
+    (I : Ideal R) (q : ℕ) [Fact q.Prime] (hqI : (q : R) ∈ I) :
+    ∃ C : ℕ, ∀ m : ℕ,
+      Nat.card ↥(Submodule.torsionBySet R (R ⧸ Ideal.span {(q : R) ^ m}) (↑(I ^ m) : Set R)) ≤
+        Nat.card (R ⧸ I ^ m) * q ^ C := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_natCard_torsionBySet_quotient_span_natCast_pow_le_natCard_quotient_pow_mul_pow_of_moduleFinite.solution
+
+end

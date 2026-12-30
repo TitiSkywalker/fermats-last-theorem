@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_TateSlots
 public import Definitions.Def_ModularCurve_KatzLevelP
 public import Definitions.Def_ModularCurve_KatzLevelPCusps
-public import Theorems.Thm_WeierstrassCurve_Phi_nodalCubic_eq_X_pow
+public import P2M.Sol.S_WeierstrassCurve_Phi_nodalCubic_eq_X_pow
 public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
 set_option backward.proofsInPublic true
 set_option Elab.async true

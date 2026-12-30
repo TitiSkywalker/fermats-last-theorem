@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Bialgebra_counit_comp_algEquiv_of_comul_compat
+public import P2M.Sol.S_Bialgebra_counit_comp_algEquiv_of_comul_compat
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -164,3 +167,27 @@ theorem solution
   simp only [S', S₁, S₂, LinearMap.comp_apply, AlgEquiv.toLinearMap_apply] at hx
   calc φ (HopfAlgebra.antipode K x) = φ (φ.symm (HopfAlgebra.antipode K (φ x))) := by rw [hx]
     _ = HopfAlgebra.antipode K (φ x) := φ.apply_symm_apply _
+
+end S_HopfAlgebra_antipode_comp_algEquiv_of_comul_compat
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_antipode_comp_algEquiv_of_comul_compat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped TensorProduct in
+theorem HopfAlgebra.antipode_comp_algEquiv_of_comul_compat
+    (K : Type*) [CommRing K]
+    (H₁ : Type*) [CommRing H₁] [HopfAlgebra K H₁]
+    (H₂ : Type*) [CommRing H₂] [HopfAlgebra K H₂]
+    (φ : H₁ ≃ₐ[K] H₂)
+    (hφcomul : ∀ x, Coalgebra.comul (R := K) (φ x) =
+        (TensorProduct.map φ.toLinearMap φ.toLinearMap) (Coalgebra.comul (R := K) x)) :
+    ∀ x, φ (HopfAlgebra.antipode K x) = HopfAlgebra.antipode K (φ x) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_antipode_comp_algEquiv_of_comul_compat.solution
+
+end

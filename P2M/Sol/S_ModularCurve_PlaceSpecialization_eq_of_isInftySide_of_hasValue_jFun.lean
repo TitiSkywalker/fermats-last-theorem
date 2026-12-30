@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_LevelOneProlongationPair
-public import Theorems.Thm_Polynomial_roots_filter_valuation_eq_singleton_of_kroneckerShape
+public import P2M.Sol.S_Polynomial_roots_filter_valuation_eq_singleton_of_kroneckerShape
 public import Theorems.Thm_ModularCurve_existsUnique_kroneckerRemainder
 public import Theorems.Thm_ModularCurve_natDegree_kroneckerRemainder_le
 set_option backward.proofsInPublic true

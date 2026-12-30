@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -131,3 +133,25 @@ theorem solution
     {R : Type*} [CommRing R] [IsReduced R] (t n : R) (h : IsUnit (t ^ 2 - 4 * n)) :
     IsReduced (AdjoinRoot (X ^ 2 - C t * X + C n : R[X])) :=
   ReducedQuadratic.isReduced_of_isReduced t n h
+
+end S_AdjoinRoot_isReduced_of_isReduced_of_isUnit_sq_sub_four_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_AdjoinRoot_isReduced_of_isReduced_of_isUnit_sq_sub_four_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Polynomial
+
+theorem AdjoinRoot.isReduced_of_isReduced_of_isUnit_sq_sub_four_mul
+    {R : Type*} [CommRing R] [IsReduced R] (t n : R) (h : IsUnit (t ^ 2 - 4 * n)) :
+    IsReduced (AdjoinRoot (X ^ 2 - C t * X + C n : R[X])) := by p2m_exact_reverting @_root_.P2MW.S_AdjoinRoot_isReduced_of_isReduced_of_isUnit_sq_sub_four_mul.solution
+
+end

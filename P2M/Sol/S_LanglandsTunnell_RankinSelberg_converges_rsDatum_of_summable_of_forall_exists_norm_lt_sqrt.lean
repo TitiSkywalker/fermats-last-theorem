@@ -9,7 +9,7 @@ public import Mathlib.NumberTheory.RamificationInertia.Basic
 public import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsEulerPoly_induced_eq_finprod_twist_formalBaseChange
 public import Theorems.Thm_AutomorphicForm_satakePow_add_pow
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+public import P2M.Sol.S_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

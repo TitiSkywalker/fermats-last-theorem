@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Algebra_isSmoothAt_of_mem_minimalPrimes_of_dense_of_formallySmooth_residueField
+public import P2M.Sol.S_Algebra_isSmoothAt_of_mem_minimalPrimes_of_dense_of_formallySmooth_residueField
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

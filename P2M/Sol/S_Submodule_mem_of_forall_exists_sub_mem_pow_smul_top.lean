@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Submodule_iInf_sup_pow_smul_top_eq_of_le_jacobson
+public import P2M.Sol.S_Submodule_iInf_sup_pow_smul_top_eq_of_le_jacobson
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

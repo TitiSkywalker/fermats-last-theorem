@@ -1,6 +1,6 @@
 module
 public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-public import Theorems.Thm_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq
+public import P2M.Sol.S_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

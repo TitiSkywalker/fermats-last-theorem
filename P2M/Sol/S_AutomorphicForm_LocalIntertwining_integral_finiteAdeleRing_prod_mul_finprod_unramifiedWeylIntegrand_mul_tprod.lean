@@ -2,7 +2,7 @@ module
 public import Definitions.Def_NumberField_AdelicBox
 public import Definitions.Def_LanglandsTunnell_TateLocalZeta
 public import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_unramifiedWeylIntegrand_adicCompletion
-public import Theorems.Thm_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
+public import P2M.Sol.S_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.Analysis.SpecialFunctions.Log.Summable

@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_LanglandsTunnell_ConverseData
-public import Theorems.Thm_ZLattice_exists_forall_ncard_add_mem_closedBall_le
+public import P2M.Sol.S_ZLattice_exists_forall_ncard_add_mem_closedBall_le
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

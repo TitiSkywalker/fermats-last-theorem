@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -173,3 +175,29 @@ theorem solution
       _ = n := by rw [hε_sum, one_smul]
   · rw [Submodule.span_singleton_le_iff_mem]
     exact N.sum_mem fun i _ => hgN i
+
+end S_Submodule_exists_eq_span_singleton_of_forall_bilin_eq_zero_of_isReduced
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_exists_eq_span_singleton_of_forall_bilin_eq_zero_of_isReduced.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Submodule.exists_eq_span_singleton_of_forall_bilin_eq_zero_of_isReduced
+    {K : Type*} [Field K] {T : Type*} [CommRing T] [Algebra K T] [FiniteDimensional K T] [IsReduced T]
+    {V : Type*} [AddCommGroup V] [Module K V] [Module T V] [IsScalarTower K T V]
+    (e : V ≃ₗ[T] (Fin 2 → T))
+    (B : V →ₗ[K] V →ₗ[K] K)
+    (hBl : ∀ x, (∀ y, B x y = 0) → x = 0)
+    (hBt : ∀ (t : T) (x y : V), B (t • x) y = B x (t • y))
+    (N : Submodule T V) (hN : ∀ x ∈ N, ∀ y ∈ N, B x y = 0) :
+    ∃ g : V, N = Submodule.span T {g} := by p2m_exact_reverting @_root_.P2MW.S_Submodule_exists_eq_span_singleton_of_forall_bilin_eq_zero_of_isReduced.solution
+
+end

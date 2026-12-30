@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -83,3 +85,25 @@ theorem solution {L : Type*} [Field L] {V : Type*}
     (((T.charpoly).map (algebraMap L E)).roots.map (fun z => z ^ n)).sum =
       algebraMap L E (LinearMap.trace L V (T ^ n)) :=
   P2mC2H1.sum_roots_charpoly_map_pow_eq_trace_pow E T n
+
+end S_LinearMap_sum_roots_charpoly_map_pow_eq_trace_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_LinearMap_sum_roots_charpoly_map_pow_eq_trace_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem LinearMap.sum_roots_charpoly_map_pow_eq_trace_pow {L : Type*} [Field L] {V : Type*}
+    [AddCommGroup V] [Module L V] [FiniteDimensional L V] (E : Type*) [Field E] [Algebra L E]
+    [IsAlgClosed E] (T : V →ₗ[L] V) (n : ℕ) :
+    (((T.charpoly).map (algebraMap L E)).roots.map (fun z => z ^ n)).sum =
+      algebraMap L E (LinearMap.trace L V (T ^ n)) := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_sum_roots_charpoly_map_pow_eq_trace_pow.solution
+
+end

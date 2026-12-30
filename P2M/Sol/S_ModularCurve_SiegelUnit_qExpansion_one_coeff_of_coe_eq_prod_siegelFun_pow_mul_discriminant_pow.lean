@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_SiegelFunction
 public import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_prod_siegelFun_pow
-public import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_mul_width
+public import P2M.Sol.S_UpperHalfPlane_qExpansion_coeff_mul_width
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

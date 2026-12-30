@@ -4,7 +4,7 @@ public import Definitions.Def_GroupCohomology_TateCohomology
 public import Definitions.Def_GroupCohomology_TateDimensionShift
 public import Definitions.Def_GroupCohomology_TateSeam
 public import Theorems.Thm_Rep_nonempty_tateCohomology_iso_of_shortExact_of_isZero
-public import Theorems.Thm_Rep_shortExact_map_resFunctor
+public import P2M.Sol.S_Rep_shortExact_map_resFunctor
 public import Theorems.Thm_Rep_dimShiftUp_shortExact
 public import Theorems.Thm_Rep_isZero_tateCohomology_res_indBot
 set_option backward.proofsInPublic true

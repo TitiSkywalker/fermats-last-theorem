@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-public import Theorems.Thm_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
+public import P2M.Sol.S_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
 public import Mathlib.Topology.Algebra.Group.OpenMapping
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 set_option backward.proofsInPublic true

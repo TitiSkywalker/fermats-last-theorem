@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
-public import Theorems.Thm_IsRegularLocalRing_isDomain
+public import P2M.Sol.S_IsRegularLocalRing_isDomain
 public import Definitions.Def_AlgebraicGeometry_RegularLocalRingRegularSequenceAscent
 set_option backward.proofsInPublic true
 set_option Elab.async true

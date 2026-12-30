@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -333,3 +335,29 @@ theorem solution
     ⟨pW, hpirr, fun {x} hx => by
       obtain ⟨n, v, hv, hxv⟩ := hfac x hx
       exact ⟨n, hv.unit, by rw [IsUnit.unit_spec, hxv]⟩⟩
+
+end S_ValuationSubring_isDiscreteValuationRing_of_forall_mem_iff_gaussPresentation
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_isDiscreteValuationRing_of_forall_mem_iff_gaussPresentation.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem ValuationSubring.isDiscreteValuationRing_of_forall_mem_iff_gaussPresentation
+    {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    {L : Type} [Field L] [Algebra A L] [IsFractionRing A L]
+    {E : Type} [Field E] (ι : E →+* LaurentSeries L)
+    (W : ValuationSubring E)
+    (hW : ∀ f : E, f ∈ W ↔ ∃ x y : PowerSeries A, y.map (IsLocalRing.residue A) ≠ 0 ∧
+      ι f * HahnSeries.ofPowerSeries ℤ L (y.map (algebraMap A L)) = HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap A L)))
+    (hne : W ≠ ⊤) :
+    IsDiscreteValuationRing ↥W := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_isDiscreteValuationRing_of_forall_mem_iff_gaussPresentation.solution
+
+end

@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.FieldTheory.Galois.Infinite
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
@@ -7,6 +8,8 @@ public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 public import Mathlib.RingTheory.Polynomial.RationalRoot
 public import Mathlib.RingTheory.Polynomial.Tower
 public import P2M.Util
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -155,3 +158,21 @@ theorem solution {F E : Type*} [Field F] [Field E]
     [Algebra F E] [IsAlgClosed E] [CharZero F] {c : E} (hc : c ∉ Set.range (algebraMap F E)) :
     ∃ σ : E ≃ₐ[F] E, σ c ≠ c :=
   WLightR11g.exists_algEquiv_apply_ne fun h => hc (IntermediateField.mem_bot.mp h)
+
+end S_IsAlgClosed_exists_algEquiv_apply_ne_of_notMem_range
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsAlgClosed_exists_algEquiv_apply_ne_of_notMem_range.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem IsAlgClosed.exists_algEquiv_apply_ne_of_notMem_range {F E : Type*} [Field F] [Field E]
+    [Algebra F E] [IsAlgClosed E] [CharZero F] {c : E} (hc : c ∉ Set.range (algebraMap F E)) :
+    ∃ σ : E ≃ₐ[F] E, σ c ≠ c := by p2m_exact_reverting @_root_.P2MW.S_IsAlgClosed_exists_algEquiv_apply_ne_of_notMem_range.solution
+
+end

@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_exists_adjoin_ne_zero_mul_forall_valuationSubring_mem
-public import Theorems.Thm_ValuationSubring_exists_map_subtype_eq_C_inv_mul_and_map_residue_ne_zero
+public import P2M.Sol.S_Algebra_exists_adjoin_ne_zero_mul_forall_valuationSubring_mem
+public import P2M.Sol.S_ValuationSubring_exists_map_subtype_eq_C_inv_mul_and_map_residue_ne_zero
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -45,3 +48,26 @@ theorem solution
     exact congrArg _ hq₁
   rw [heval, mul_assoc]
   exact mul_mem (hL c⁻¹) (hq₀T V hL hfV)
+
+end S_ValuationSubring_exists_polynomial_map_residue_ne_zero_eval_mul_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_polynomial_map_residue_ne_zero_eval_mul_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationSubring.exists_polynomial_map_residue_ne_zero_eval_mul_mem
+    {L : Type*} [Field L] (A : ValuationSubring L)
+    {F : Type*} [Field F] [Algebra L F]
+    (f : F) [FiniteDimensional (IntermediateField.adjoin L ({f} : Set F)) F]
+    (z : F) :
+    ∃ q : Polynomial A, (q.map (IsLocalRing.residue A)) ≠ 0 ∧
+      ∀ V : ValuationSubring F, (∀ a : L, algebraMap L F a ∈ V) → f ∈ V →
+        (Polynomial.eval₂ ((algebraMap L F).comp A.subtype) f q) * z ∈ V := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_polynomial_map_residue_ne_zero_eval_mul_mem.solution
+
+end

@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 public import Mathlib.NumberTheory.ModularForms.QExpansion
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
@@ -11,6 +12,8 @@ public import Mathlib.Geometry.Manifold.Notation
 public import Mathlib.FieldTheory.IntermediateField.Basic
 public import Mathlib.RingTheory.PowerSeries.Order
 public import P2M.Util
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -789,3 +792,45 @@ theorem solution (N : ℕ) [NeZero N]
   · exact (hT' _ _).mpr (trans_aeval hφK (fun i => (hT' _ _).mp (hg i)) R)
   · have h' := (hT' g g').mp h
     exact ⟨fun h0 => h'.eq_zero_fwd h0, fun h0 => h'.eq_zero_rev h0⟩
+
+end
+end S_WLight_qExpansion_sigmaTransport_package
+end P2MW
+end
+
+-- merged from Theorems/Thm_WLight_qExpansion_sigmaTransport_package.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open Complex Real UpperHalfPlane
+open scoped Manifold MatrixGroups ModularForm
+
+theorem WLight.qExpansion_sigmaTransport_package (N : ℕ) [NeZero N]
+    (K : IntermediateField ℚ ℂ) (φ : ↥K →+* ℂ) (hφK : ∀ z : ↥K, φ z ∈ K)
+    (T : (ℍ → ℂ) → (ℍ → ℂ) → Prop)
+    (hT : ∀ g g' : ℍ → ℂ, T g g' ↔
+        (MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g ∧ MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g' ∧
+          ∃ m : ℕ,
+            (Function.Periodic ((g * ModularForm.discriminant ^ m) ∘ UpperHalfPlane.ofComplex) N ∧
+              IsBoundedAtImInfty (g * ModularForm.discriminant ^ m) ∧
+              ∀ n : ℕ,
+                (UpperHalfPlane.qExpansion N (g * ModularForm.discriminant ^ m)).coeff n ∈ K) ∧
+            (Function.Periodic ((g' * ModularForm.discriminant ^ m) ∘ UpperHalfPlane.ofComplex) N ∧
+              IsBoundedAtImInfty (g' * ModularForm.discriminant ^ m) ∧
+              ∀ n : ℕ,
+                (UpperHalfPlane.qExpansion N (g' * ModularForm.discriminant ^ m)).coeff n ∈ K) ∧
+            ∀ (n : ℕ) (z : ↥K),
+              (z : ℂ) = (UpperHalfPlane.qExpansion N (g * ModularForm.discriminant ^ m)).coeff n →
+              (UpperHalfPlane.qExpansion N (g' * ModularForm.discriminant ^ m)).coeff n = φ z)) :
+    (∀ {ι : Type} (g g' : ι → ℍ → ℂ), (∀ i : ι, T (g i) (g' i)) → ∀ R : MvPolynomial ι ↥K,
+        T (MvPolynomial.aeval g (MvPolynomial.map (algebraMap ↥K ℂ) R))
+          (MvPolynomial.aeval g' (MvPolynomial.map φ R))) ∧
+    (∀ g g' : ℍ → ℂ, T g g' → (g = 0 ↔ g' = 0)) ∧
+    ∀ jf : ℍ → ℂ, (∀ τ : ℍ, jf τ = ModularForm.E₄ τ ^ 3 / ModularForm.discriminant τ) → T jf jf := by p2m_exact_reverting @_root_.P2MW.S_WLight_qExpansion_sigmaTransport_package.solution
+
+end

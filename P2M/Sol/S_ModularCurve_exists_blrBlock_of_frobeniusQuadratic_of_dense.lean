@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_HeckeGalois_EichlerShimura
 public import Definitions.Def_GaloisRep_FrobeniusPowerDense
-public import Theorems.Thm_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
+public import P2M.Sol.S_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
 public import Theorems.Thm_ModularCurve_cayleyHamilton_forall_of_frobeniusQuadratic_of_dense
 set_option backward.proofsInPublic true
 set_option Elab.async true

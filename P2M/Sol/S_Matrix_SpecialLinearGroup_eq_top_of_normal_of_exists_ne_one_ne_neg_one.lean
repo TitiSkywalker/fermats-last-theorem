@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -378,3 +380,27 @@ theorem solution
     (hN : ∃ g ∈ N, g ≠ 1 ∧ g ≠ -1) :
     N = ⊤ :=
   SL2NormalCC.main hK N hN
+
+end S_Matrix_SpecialLinearGroup_eq_top_of_normal_of_exists_ne_one_ne_neg_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_SpecialLinearGroup_eq_top_of_normal_of_exists_ne_one_ne_neg_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped MatrixGroups
+
+theorem Matrix.SpecialLinearGroup.eq_top_of_normal_of_exists_ne_one_ne_neg_one
+    {K : Type*} [Field K] (hK : 4 ≤ Cardinal.mk K)
+    (N : Subgroup SL(2, K)) [N.Normal]
+    (hN : ∃ g ∈ N, g ≠ 1 ∧ g ≠ -1) :
+    N = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_Matrix_SpecialLinearGroup_eq_top_of_normal_of_exists_ne_one_ne_neg_one.solution
+
+end

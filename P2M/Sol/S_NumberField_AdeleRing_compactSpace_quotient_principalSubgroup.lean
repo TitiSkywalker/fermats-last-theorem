@@ -1,6 +1,8 @@
 module
+
 public import Definitions.Def_NumberField_AdelicBox
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -37,3 +39,22 @@ theorem solution (F : Type) [Field F] [NumberField F] :
     abel
   rw [← hsurj]
   exact hC.image hcont
+
+end S_NumberField_AdeleRing_compactSpace_quotient_principalSubgroup
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_AdeleRing_compactSpace_quotient_principalSubgroup.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open NumberField
+theorem NumberField.AdeleRing.compactSpace_quotient_principalSubgroup
+    (F : Type) [Field F] [NumberField F] :
+    CompactSpace (AdeleRing (𝓞 F) F ⧸ AdeleRing.principalSubgroup (𝓞 F) F) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_AdeleRing_compactSpace_quotient_principalSubgroup.solution
+
+end

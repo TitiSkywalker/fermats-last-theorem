@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_CupPairing
-public import Theorems.Thm_ModularGroup_exists_apply_eq_sub_of_apply_neg_eq
+public import P2M.Sol.S_ModularGroup_exists_apply_eq_sub_of_apply_neg_eq
 public import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
 set_option backward.proofsInPublic true
 set_option Elab.async true

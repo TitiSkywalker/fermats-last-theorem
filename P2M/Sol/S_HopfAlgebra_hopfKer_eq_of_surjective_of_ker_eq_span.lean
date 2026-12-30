@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_HopfAlgebra_HopfKer
-public import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
+public import P2M.Sol.S_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

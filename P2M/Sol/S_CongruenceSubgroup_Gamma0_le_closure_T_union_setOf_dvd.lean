@@ -1,9 +1,11 @@
 module
+
 public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 public import Mathlib.Data.ZMod.Units
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.Tactic.Group
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -104,3 +106,22 @@ theorem solution (M : ℕ) {q : ℕ} (hq : q ≠ 0) :
       * ModularGroup.T ^ (-j') := by group
   rw [hγeq]
   exact H.mul_mem (H.mul_mem (H.zpow_mem hT _) hmem) (H.zpow_mem hT _)
+
+end S_CongruenceSubgroup_Gamma0_le_closure_T_union_setOf_dvd
+end P2MW
+end
+
+-- merged from Theorems/Thm_CongruenceSubgroup_Gamma0_le_closure_T_union_setOf_dvd.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem CongruenceSubgroup.Gamma0_le_closure_T_union_setOf_dvd (M : ℕ) {q : ℕ} (hq : q ≠ 0) :
+    CongruenceSubgroup.Gamma0 M ≤ Subgroup.closure
+      ({ModularGroup.T} ∪ {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ |
+        (M : ℤ) ∣ (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 ∧ (q : ℤ) ∣ (γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1}) := by p2m_exact_reverting @_root_.P2MW.S_CongruenceSubgroup_Gamma0_le_closure_T_union_setOf_dvd.solution
+
+end

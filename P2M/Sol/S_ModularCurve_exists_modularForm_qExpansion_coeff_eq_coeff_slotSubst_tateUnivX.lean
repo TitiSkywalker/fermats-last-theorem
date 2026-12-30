@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularForm_HeckeOperator
 public import Definitions.Def_ModularCurve_X1
 public import Definitions.Def_ModularCurve_TateSlots
-public import Theorems.Thm_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
+public import P2M.Sol.S_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
 public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
 set_option backward.proofsInPublic true
 set_option Elab.async true

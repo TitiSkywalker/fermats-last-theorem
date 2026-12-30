@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-public import Theorems.Thm_AlgebraicGeometry_surjective_app_and_ker_eq_map_of_isPullback_specMap_of_surjective
+public import P2M.Sol.S_AlgebraicGeometry_surjective_app_and_ker_eq_map_of_isPullback_specMap_of_surjective
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -3,8 +3,8 @@ public import Mathlib
 public import Definitions.Def_GroupCohomology_ContinuousUnramified
 public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
 public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-public import Theorems.Thm_Rep_finrank_invariants_res_coind_eq_finsum
-public import Theorems.Thm_Rep_invariants_res_eq_invariants_res_range
+public import P2M.Sol.S_Rep_finrank_invariants_res_coind_eq_finsum
+public import P2M.Sol.S_Rep_invariants_res_eq_invariants_res_range
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

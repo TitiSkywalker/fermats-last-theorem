@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -20,3 +22,26 @@ theorem solution
   rw [← (PrimeSpectrum.isClosedMap_comap_of_isIntegral f hf).isClosed_range.closure_eq,
     PrimeSpectrum.closure_range_comap]
 
+end S_PrimeSpectrum_range_comap_eq_zeroLocus_ker_of_isIntegral
+end P2MW
+end
+
+-- merged from Theorems/Thm_PrimeSpectrum_range_comap_eq_zeroLocus_ker_of_isIntegral.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+open PrimeSpectrum
+
+theorem PrimeSpectrum.range_comap_eq_zeroLocus_ker_of_isIntegral
+    {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S) (hf : f.IsIntegral) :
+    Set.range (PrimeSpectrum.comap f) = PrimeSpectrum.zeroLocus (RingHom.ker f) := by p2m_exact_reverting @_root_.P2MW.S_PrimeSpectrum_range_comap_eq_zeroLocus_ker_of_isIntegral.solution
+
+end

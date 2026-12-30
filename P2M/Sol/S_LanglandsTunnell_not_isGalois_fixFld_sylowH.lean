@@ -1,5 +1,5 @@
 module
-public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_SylowH
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

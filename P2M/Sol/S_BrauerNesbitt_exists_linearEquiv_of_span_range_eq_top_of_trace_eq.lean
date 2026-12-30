@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Trace
@@ -11,6 +12,8 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Algebra.Rat
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -417,3 +420,25 @@ theorem solution {k : Type*} {G : Type*}
   (htr : ∀ (g : G), (LinearMap.trace k V₁) (ρ₁ g) = (LinearMap.trace k V₂) (ρ₂ g)) :
   ∃ e : V₁ ≃ₗ[k] V₂, ∀ (g : G) (v : V₁), e ((ρ₁ g) v) = (ρ₂ g) (e v) :=
   BrauerNesbitt.exists_linearEquiv_of_span_range_eq_top_of_trace_eq ρ₁ ρ₂ hspan₁ hspan₂ htr
+
+end S_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem BrauerNesbitt.exists_linearEquiv_of_span_range_eq_top_of_trace_eq {k : Type*} {G : Type*}
+  {V₁ : Type*} {V₂ : Type*} [Field k] [Monoid G] [AddCommGroup V₁] [Module k V₁] [FiniteDimensional k V₁]
+  [AddCommGroup V₂] [Module k V₂] [FiniteDimensional k V₂] (ρ₁ : Representation k G V₁)
+  (ρ₂ : Representation k G V₂) [Nontrivial V₁] (hspan₁ : Submodule.span k (Set.range ⇑ρ₁) = ⊤)
+  (hspan₂ : Submodule.span k (Set.range ⇑ρ₂) = ⊤)
+  (htr : ∀ (g : G), (LinearMap.trace k V₁) (ρ₁ g) = (LinearMap.trace k V₂) (ρ₂ g)) :
+  ∃ e : V₁ ≃ₗ[k] V₂, ∀ (g : G) (v : V₁), e ((ρ₁ g) v) = (ρ₂ g) (e v) := by p2m_exact_reverting @_root_.P2MW.S_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -309,3 +311,20 @@ p2m_reactivate "P2MW.S_Nat_exists_squarefree_sq_add.K2Seam3 P2MW.S_Nat_exists_sq
 theorem solution (D : ℕ) (hD : 1 ≤ D) :
     ∃ c : ℕ, 1 ≤ c ∧ Squarefree (c ^ 2 + D) :=
   K2Seam3.SqfreeSieve.kw_existsSqfreeSqAdd_proved D hD
+
+end S_Nat_exists_squarefree_sq_add
+end P2MW
+end
+
+-- merged from Theorems/Thm_Nat_exists_squarefree_sq_add.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Nat.exists_squarefree_sq_add (D : ℕ) (hD : 1 ≤ D) :
+    ∃ c : ℕ, 1 ≤ c ∧ Squarefree (c ^ 2 + D) := by p2m_exact_reverting @_root_.P2MW.S_Nat_exists_squarefree_sq_add.solution
+
+end

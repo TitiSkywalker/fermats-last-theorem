@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
@@ -20,13 +21,19 @@ public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Theorems.Thm_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
-public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-public import Theorems.Thm_MvPowerSeries_algHom_surjective_of_apply_X_eq
-public import Theorems.Thm_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
-public import Theorems.Thm_Algebra_exists_presentation_of_residueField
+public import P2M.Sol.S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
+public import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
+public import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
+public import P2M.Sol.S_MvPowerSeries_algHom_surjective_of_apply_X_eq
+public import P2M.Sol.S_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
+public import P2M.Sol.S_Algebra_exists_presentation_of_residueField
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -1153,3 +1160,31 @@ theorem solution
       ∃ (n : ℕ) (f : Fin n → MvPowerSeries (Fin n) 𝒪),
         Nonempty ((MvPowerSeries (Fin n) 𝒪 ⧸ Ideal.span (Set.range f)) ≃ₐ[𝒪] T) :=
   FrobDictCRIT.main φ hφ πR πT hπ hη hle
+
+end S_AlgHom_bijective_and_exists_presentation_of_length_cotangent_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgHom_bijective_and_exists_presentation_of_length_cotangent_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w x
+theorem AlgHom.bijective_and_exists_presentation_of_length_cotangent_le
+    {𝒪 : Type u} {R : Type v} {T : Type w}
+    [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪]
+    [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [Algebra 𝒪 R]
+    [CommRing T] [IsLocalRing T] [Algebra 𝒪 T] [Module.Finite 𝒪 T] [Module.Free 𝒪 T]
+    (φ : R →ₐ[𝒪] T) (hφ : Function.Surjective φ) (πR : R →ₐ[𝒪] 𝒪) (πT : T →ₐ[𝒪] 𝒪)
+    (hπ : πT.comp φ = πR) (hη : (RingHom.ker πT).annihilator.map πT ≠ ⊥)
+    (hle : Module.length 𝒪 (RingHom.ker πR).Cotangent ≤
+      Module.length 𝒪 (𝒪 ⧸ (RingHom.ker πT).annihilator.map πT)) :
+    Function.Bijective φ ∧
+      ∃ (n : ℕ) (f : Fin n → MvPowerSeries (Fin n) 𝒪),
+        Nonempty ((MvPowerSeries (Fin n) 𝒪 ⧸ Ideal.span (Set.range f)) ≃ₐ[𝒪] T) := by p2m_exact_reverting @_root_.P2MW.S_AlgHom_bijective_and_exists_presentation_of_length_cotangent_le.solution
+
+end

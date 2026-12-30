@@ -1,6 +1,12 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.RingTheory.Polynomial.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -118,3 +124,31 @@ theorem solution
     (∃ R : Polynomial 𝒪, R.Monic ∧ Polynomial.aeval (φ x) R = 0 ∧
         R.map (IsLocalRing.residue 𝒪) = (Polynomial.X - Polynomial.C c) ^ R.natDegree) :=
   Ws50RT.exists_monic_aeval_eq_zero_map_residue_eq_pow φ x c hx
+
+end S_IsLocalRing_exists_monic_aeval_eq_zero_map_residue_eq_pow_of_residue_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_exists_monic_aeval_eq_zero_map_residue_eq_pow_of_residue_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Polynomial IsLocalRing
+
+theorem IsLocalRing.exists_monic_aeval_eq_zero_map_residue_eq_pow_of_residue_eq
+    {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪]
+    {A : Type} [CommRing A] [IsLocalRing A] [Algebra 𝒪 A] [Module.Finite 𝒪 A] [Module.Free 𝒪 A]
+    [IsLocalHom (algebraMap 𝒪 A)]
+    {F : Type} [CommRing F] [Algebra 𝒪 F]
+    (φ : A →ₐ[𝒪] F) (x : A) (c : IsLocalRing.ResidueField 𝒪)
+    (hx : IsLocalRing.residue A x = IsLocalRing.ResidueField.map (algebraMap 𝒪 A) c) :
+    (∃ R : Polynomial 𝒪, R.Monic ∧ Polynomial.aeval (φ x) R = 0 ∧
+        R.map (IsLocalRing.residue 𝒪) = (Polynomial.X - Polynomial.C c) ^ R.natDegree) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_monic_aeval_eq_zero_map_residue_eq_pow_of_residue_eq.solution
+
+end

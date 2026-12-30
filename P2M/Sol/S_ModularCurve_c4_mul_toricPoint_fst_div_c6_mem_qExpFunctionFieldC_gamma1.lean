@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_X1
 public import Definitions.Def_ModularCurve_TateSlots
 public import Theorems.Thm_ModularCurve_exists_gamma1_isIntegralQExp_fourier_and_toricPoint_eq_sum
-public import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
+public import P2M.Sol.S_ModularCurve_qExpansion_E6_eq_map_mk
 public import Theorems.Thm_ModularCurve_c4_tatePowerSeries
 public import Theorems.Thm_ModularCurve_c6_tatePowerSeries
 set_option backward.proofsInPublic true

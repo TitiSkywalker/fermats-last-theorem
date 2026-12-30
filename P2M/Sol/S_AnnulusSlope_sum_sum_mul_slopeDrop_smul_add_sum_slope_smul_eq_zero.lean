@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -55,3 +57,32 @@ theorem solution
         (d : ℤ) * ((g s d - g s (d - 1)) - (g s (d + 1) - g s d))) • coord s +
       (∑ s, (g s (e s) - g s (e s - 1))) • v = 0 :=
   AnnulusSlope.lattice_identity coord v e he hv hsum g δ hδ
+
+end S_AnnulusSlope_sum_sum_mul_slopeDrop_smul_add_sum_slope_smul_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_AnnulusSlope_sum_sum_mul_slopeDrop_smul_add_sum_slope_smul_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+open Finset BigOperators
+
+theorem AnnulusSlope.sum_sum_mul_slopeDrop_smul_add_sum_slope_smul_eq_zero
+    {S : Type u} [Fintype S] {M : Type v} [AddCommGroup M]
+    (coord : S → M) (v : M) (e : S → ℕ) (he : ∀ s, 1 ≤ e s)
+    (hv : ∀ s, (e s : ℤ) • coord s = v) (hsum : ∑ s, coord s = 0)
+    (g : S → ℕ → ℤ) (δ : ℤ) (hδ : ∀ s, g s (e s) - g s 0 = δ) :
+    ∑ s, (∑ d ∈ Finset.Ico 1 (e s),
+        (d : ℤ) * ((g s d - g s (d - 1)) - (g s (d + 1) - g s d))) • coord s +
+      (∑ s, (g s (e s) - g s (e s - 1))) • v = 0 := by p2m_exact_reverting @_root_.P2MW.S_AnnulusSlope_sum_sum_mul_slopeDrop_smul_add_sum_slope_smul_eq_zero.solution
+
+end

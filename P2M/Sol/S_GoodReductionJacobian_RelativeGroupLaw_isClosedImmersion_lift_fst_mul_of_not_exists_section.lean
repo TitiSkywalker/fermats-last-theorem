@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-public import Theorems.Thm_AlgebraicGeometry_Scheme_isClosed_range_of_not_exists_section_comp_eq
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_isClosed_range_of_not_exists_section_comp_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

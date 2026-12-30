@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
+public import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -119,3 +122,28 @@ theorem solution
   haveI hcomplete : IsAdicComplete (maximalIdeal R₁) R₁ :=
     HeightOneSpectrum.isAdicComplete_adicCompletionIntegers K v
   exact ⟨R₁, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, hff, hcomplete, hirr₁⟩
+
+end S_IsDiscreteValuationRing_exists_faithfullyFlat_isAdicComplete_irreducible
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_exists_faithfullyFlat_isAdicComplete_irreducible.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem IsDiscreteValuationRing.exists_faithfullyFlat_isAdicComplete_irreducible
+    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    (p : ℕ) (hunif : Irreducible (p : R)) :
+    ∃ (R₁ : Type u) (_ : CommRing R₁) (_ : IsDomain R₁) (_ : IsDiscreteValuationRing R₁) (_ : CharZero R₁)
+      (_ : Algebra R R₁) (_ : Module.FaithfullyFlat R R₁),
+      IsAdicComplete (IsLocalRing.maximalIdeal R₁) R₁ ∧ Irreducible (p : R₁) := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_exists_faithfullyFlat_isAdicComplete_irreducible.solution
+
+end

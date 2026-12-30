@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_ModularCurve_exists_smul_eq_of_E4_cube_div_discriminant_eq
+public import P2M.Sol.S_ModularCurve_exists_smul_eq_of_E4_cube_div_discriminant_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

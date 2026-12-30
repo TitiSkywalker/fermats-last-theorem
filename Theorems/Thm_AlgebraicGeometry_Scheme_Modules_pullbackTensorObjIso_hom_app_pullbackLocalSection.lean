@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_PresheafOfModules_InternalHom
-public import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
+public import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 public import Definitions.Def_SheafOfModules_Monoidal
 public import Definitions.Def_PresheafOfModules_PullbackMonoidal
 public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal

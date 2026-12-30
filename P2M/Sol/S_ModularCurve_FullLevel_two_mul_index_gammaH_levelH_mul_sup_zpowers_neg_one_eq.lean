@@ -1,7 +1,7 @@
 module
 public import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
 public import Theorems.Thm_ModularCurve_Gamma0_index
-public import Theorems.Thm_Matrix_SpecialLinearGroup_mem_sup_zpowers_neg_one_iff
+public import P2M.Sol.S_Matrix_SpecialLinearGroup_mem_sup_zpowers_neg_one_iff
 public import Definitions.Def_ModularCurve_FullLevelJacobian
 set_option backward.proofsInPublic true
 set_option Elab.async true

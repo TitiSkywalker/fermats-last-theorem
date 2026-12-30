@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq
+public import P2M.Sol.S_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

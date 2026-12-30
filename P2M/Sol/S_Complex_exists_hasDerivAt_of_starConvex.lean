@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -154,3 +156,21 @@ theorem solution {U : Set ℂ} (hU : IsOpen U) {q : ℂ} (hq : q ∈ U)
 
   have _hq := hq
   exact RadialPrimitive.main hU hstar hf
+
+end S_Complex_exists_hasDerivAt_of_starConvex
+end P2MW
+end
+
+-- merged from Theorems/Thm_Complex_exists_hasDerivAt_of_starConvex.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Complex.exists_hasDerivAt_of_starConvex {U : Set ℂ} (hU : IsOpen U) {q : ℂ} (hq : q ∈ U)
+    (hstar : StarConvex ℝ q U) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) :
+    ∃ g : ℂ → ℂ, g q = 0 ∧ ∀ z ∈ U, HasDerivAt g (f z) z := by p2m_exact_reverting @_root_.P2MW.S_Complex_exists_hasDerivAt_of_starConvex.solution
+
+end

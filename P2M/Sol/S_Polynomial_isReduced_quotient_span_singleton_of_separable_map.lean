@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -45,3 +47,24 @@ theorem solution
     (hsep : (g.map (algebraMap D (FractionRing D))).Separable) :
     IsReduced (D[X] ⧸ Ideal.span {g}) :=
   Polynomial.isReduced_quotient_span_singleton_of_separable_map hg hsep
+
+end S_Polynomial_isReduced_quotient_span_singleton_of_separable_map
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_isReduced_quotient_span_singleton_of_separable_map.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open Polynomial
+
+theorem Polynomial.isReduced_quotient_span_singleton_of_separable_map
+    {D : Type*} [CommRing D] [IsDomain D] {g : D[X]} (hg : g.Monic)
+    (hsep : (g.map (algebraMap D (FractionRing D))).Separable) :
+    IsReduced (D[X] ⧸ Ideal.span {g}) := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_isReduced_quotient_span_singleton_of_separable_map.solution
+
+end

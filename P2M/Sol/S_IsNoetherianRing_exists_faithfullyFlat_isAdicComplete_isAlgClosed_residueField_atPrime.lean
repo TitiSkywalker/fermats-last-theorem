@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsLocalRing_exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic
-public import Theorems.Thm_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
+public import P2M.Sol.S_IsLocalRing_exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic
+public import P2M.Sol.S_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -59,3 +62,28 @@ theorem solution
     IsAlgClosed.of_ringEquiv (k := ResidueField B) _ (e2.trans e1)
   exact ⟨AdicCompletion (maximalIdeal B) B, inferInstance, hloc, hnoeth, hcompl, hRac,
     inferInstance, inferInstance, hstSA, hffAR⟩
+
+end S_IsNoetherianRing_exists_faithfullyFlat_isAdicComplete_isAlgClosed_residueField_atPrime
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsNoetherianRing_exists_faithfullyFlat_isAdicComplete_isAlgClosed_residueField_atPrime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+theorem IsNoetherianRing.exists_faithfullyFlat_isAdicComplete_isAlgClosed_residueField_atPrime
+    (S : Type) [CommRing S] [IsNoetherianRing S] (𝔭 : PrimeSpectrum S) :
+    ∃ (R : Type) (_ : CommRing R) (_ : IsLocalRing R) (_ : IsNoetherianRing R)
+      (_ : IsAdicComplete (IsLocalRing.maximalIdeal R) R) (_ : IsAlgClosed (IsLocalRing.ResidueField R))
+      (_ : Algebra S R) (_ : Algebra (Localization.AtPrime 𝔭.asIdeal) R)
+      (_ : IsScalarTower S (Localization.AtPrime 𝔭.asIdeal) R),
+      Module.FaithfullyFlat (Localization.AtPrime 𝔭.asIdeal) R := by p2m_exact_reverting @_root_.P2MW.S_IsNoetherianRing_exists_faithfullyFlat_isAdicComplete_isAlgClosed_residueField_atPrime.solution
+
+end

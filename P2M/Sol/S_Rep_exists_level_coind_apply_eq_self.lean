@@ -1,8 +1,10 @@
 module
+
 public import Mathlib
 public import Definitions.Def_GroupCohomology_ContinuousH2
 public import Definitions.Def_GroupCohomology_LevelSubgroup
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -122,3 +124,32 @@ theorem solution {k G : Type u} [CommRing k] [Group G]
     simp only [Subgroup.coe_mul]
     group
   rw [e1, e2, ← Module.End.mul_apply, ← map_mul, e4, map_mul, Module.End.mul_apply, e3]
+
+end S_Rep_exists_level_coind_apply_eq_self
+end P2MW
+end
+
+-- merged from Theorems/Thm_Rep_exists_level_coind_apply_eq_self.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory
+theorem Rep.exists_level_coind_apply_eq_self {k G : Type u} [CommRing k] [Group G]
+    (r : G →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (S : Subgroup G) [S.FiniteIndex]
+    (hS : ∃ F₀ : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F₀ ∧ F₀.fixingSubgroup.comap r ≤ S)
+    (N : Rep.{u} k S)
+    (hsm : ∀ n : N, ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
+      ∀ s : S, r s ∈ F.fixingSubgroup → N.ρ s n = n)
+    (f : Rep.coind S.subtype N) :
+    ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
+      ∀ u : G, r u ∈ F.fixingSubgroup → (Rep.coind S.subtype N).ρ u f = f := by p2m_exact_reverting @_root_.P2MW.S_Rep_exists_level_coind_apply_eq_self.solution
+
+end

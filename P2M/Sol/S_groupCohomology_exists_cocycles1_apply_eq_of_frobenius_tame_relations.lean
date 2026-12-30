@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -188,3 +190,33 @@ theorem solution {k G : Type u} [CommRing k] [Group G] (A : Rep k G)
   rw [this]
   change Nf 0 + A.ρ (φ ^ 0) (Nt 1) = v
   rw [Nf_zero, zero_add, pow_zero, map_one, Module.End.one_apply, Nt_one]
+
+end S_groupCohomology_exists_cocycles1_apply_eq_of_frobenius_tame_relations
+end P2MW
+end
+
+-- merged from Theorems/Thm_groupCohomology_exists_cocycles1_apply_eq_of_frobenius_tame_relations.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open CategoryTheory Module groupCohomology
+
+universe u
+theorem groupCohomology.exists_cocycles1_apply_eq_of_frobenius_tame_relations {k G : Type u} [CommRing k] [Group G] (A : Rep k G)
+    (t φ : G) (m fo jo : ℕ)
+    (hm : φ⁻¹ * t * φ = t ^ m)
+    (hrel : φ ^ fo = t ^ jo) (hmin : ∀ d : ℕ, φ ^ d ∈ Subgroup.zpowers t → fo ∣ d)
+    (hgen : ∀ x : G, ∃ a b : ℕ, x = φ ^ a * t ^ b)
+    (hNφ : ∑ i ∈ Finset.range fo, A.ρ (φ ^ i) = 0)
+    (v w : A)
+    (hNe : ∑ i ∈ Finset.range (orderOf t), A.ρ (t ^ i) v = 0)
+    (hNj : ∑ i ∈ Finset.range jo, A.ρ (t ^ i) v = 0)
+    (hw : A.ρ t w - w = A.ρ φ (∑ i ∈ Finset.range m, A.ρ (t ^ i) v) - v) :
+    ∃ c : cocycles₁ A, c t = v := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_exists_cocycles1_apply_eq_of_frobenius_tame_relations.solution
+
+end

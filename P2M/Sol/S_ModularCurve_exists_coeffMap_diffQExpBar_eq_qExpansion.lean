@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_HeckeDifferential
 public import Definitions.Def_FLTPrelim_Modularity
 public import Definitions.Def_ModularCurve_JqCoeff
-public import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
+public import P2M.Sol.S_ModularForm_exists_rankinCohen_one_qExpansion_eq
 public import Theorems.Thm_ModularCurve_mem_laurentBaseChange_of_coeffMap_eq_qExpansion_div
 set_option backward.proofsInPublic true
 set_option Elab.async true

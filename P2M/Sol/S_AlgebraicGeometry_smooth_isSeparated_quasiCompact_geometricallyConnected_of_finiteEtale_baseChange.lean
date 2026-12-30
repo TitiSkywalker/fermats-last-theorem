@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_Smooth_descendsAlong_surjective_inf_flat_inf_quasiCompact
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_descendsAlong_surjective_inf_flat_inf_quasiCompact
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -119,3 +122,33 @@ theorem solution
       (Spec.map (CommRingCat.ofHom (algebraMap R R')))
   · exact AlgebraicGeometry.FiniteEtaleBaseChangeDescent'.geometricallyConnected_of_pullback_snd f
       (Spec.map (CommRingCat.ofHom (algebraMap R R')))
+
+end S_AlgebraicGeometry_smooth_isSeparated_quasiCompact_geometricallyConnected_of_finiteEtale_baseChange
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_smooth_isSeparated_quasiCompact_geometricallyConnected_of_finiteEtale_baseChange.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.smooth_isSeparated_quasiCompact_geometricallyConnected_of_finiteEtale_baseChange
+    (R : Type u) [CommRing R] (R' : Type u) [CommRing R'] [Algebra R R'] [Module.Finite R R']
+    [Algebra.Etale R R'] [Module.FaithfullyFlat R R']
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
+    {X' : AlgebraicGeometry.Scheme.{u}} (x' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of R'))
+    (hsm : AlgebraicGeometry.Smooth x') (hsep : AlgebraicGeometry.IsSeparated x') (hqc : AlgebraicGeometry.QuasiCompact x')
+    (hgc : AlgebraicGeometry.GeometricallyConnected x')
+    (e : CategoryTheory.Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R'))) ≅ X')
+    (he : e.hom ≫ x' = CategoryTheory.Limits.pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')))) :
+    AlgebraicGeometry.Smooth f ∧ AlgebraicGeometry.IsSeparated f ∧ AlgebraicGeometry.QuasiCompact f ∧
+      AlgebraicGeometry.GeometricallyConnected f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_smooth_isSeparated_quasiCompact_geometricallyConnected_of_finiteEtale_baseChange.solution
+
+end

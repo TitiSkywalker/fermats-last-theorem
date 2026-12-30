@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_HeckeModule
 public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

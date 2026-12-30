@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -393,3 +395,21 @@ open IsLocalRing
 theorem solution (R : Type*) [CommRing R] [IsRegularLocalRing R] :
     IsDomain R :=
   W2RLR.No4PatchingCore.isDomain_of_isRegularLocalRing R
+
+end S_IsRegularLocalRing_isDomain
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsRegularLocalRing_isDomain.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open IsLocalRing
+theorem IsRegularLocalRing.isDomain (R : Type*) [CommRing R] [IsRegularLocalRing R] :
+    IsDomain R := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_isDomain.solution
+
+end

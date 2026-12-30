@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -116,3 +118,25 @@ theorem solution
     (ℓ : ℕ) [Fact ℓ.Prime] (V : Type) [AddCommGroup V] [Module (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) V] [Finite V] :
     ∃ k : ℕ, Nat.card V = ℓ ^ (2 * k) := by
   exact ASM21.M2A.main V
+
+end S_Matrix_exists_natCard_eq_pow_two_mul_of_module_zmod
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_exists_natCard_eq_pow_two_mul_of_module_zmod.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Quaternion
+
+theorem Matrix.exists_natCard_eq_pow_two_mul_of_module_zmod
+    (ℓ : ℕ) [Fact ℓ.Prime] (V : Type) [AddCommGroup V] [Module (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) V] [Finite V] :
+    ∃ k : ℕ, Nat.card V = ℓ ^ (2 * k) := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_natCard_eq_pow_two_mul_of_module_zmod.solution
+
+end

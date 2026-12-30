@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Ideal_exists_mem_and_map_eq_span_singleton_and_mem_nonZeroDivisors_of_map_eq_span_singleton
+public import P2M.Sol.S_Ideal_exists_mem_and_map_eq_span_singleton_and_mem_nonZeroDivisors_of_map_eq_span_singleton
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

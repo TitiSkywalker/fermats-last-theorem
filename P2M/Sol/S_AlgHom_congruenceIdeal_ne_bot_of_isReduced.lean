@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.Nilpotent.Defs
@@ -7,6 +8,7 @@ public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -86,3 +88,25 @@ theorem solution
   have hmem : πT t ∈ (RingHom.ker πT).annihilator.map πT := Ideal.mem_map_of_mem _ (hI_ann htI)
   rw [hbot, Ideal.mem_bot] at hmem
   exact ht𝔭 (by rw [h𝔭def, RingHom.mem_ker]; exact hmem)
+
+end S_AlgHom_congruenceIdeal_ne_bot_of_isReduced
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgHom_congruenceIdeal_ne_bot_of_isReduced.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+
+theorem AlgHom.congruenceIdeal_ne_bot_of_isReduced
+    {𝒪 : Type u} {T : Type v} [CommRing 𝒪] [IsDomain 𝒪]
+    [CommRing T] [Algebra 𝒪 T] [Module.Finite 𝒪 T] [IsNoetherianRing T] [IsReduced T]
+    (πT : T →ₐ[𝒪] 𝒪) :
+    (RingHom.ker πT).annihilator.map πT ≠ ⊥ := by p2m_exact_reverting @_root_.P2MW.S_AlgHom_congruenceIdeal_ne_bot_of_isReduced.solution
+
+end

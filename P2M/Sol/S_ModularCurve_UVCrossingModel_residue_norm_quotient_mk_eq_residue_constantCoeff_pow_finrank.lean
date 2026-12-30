@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_UVCrossingModel
 public import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
-public import Theorems.Thm_Algebra_norm_eq_pow_finrank_of_isNilpotent_sub_algebraMap
+public import P2M.Sol.S_Algebra_norm_eq_pow_finrank_of_isNilpotent_sub_algebraMap
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

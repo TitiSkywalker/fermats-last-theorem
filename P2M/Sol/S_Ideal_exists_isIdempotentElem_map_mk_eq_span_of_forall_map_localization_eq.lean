@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -65,3 +67,27 @@ theorem solution
   have hidem : IsIdempotentElem Jb := le_antisymm Ideal.mul_le_left hle
   obtain ⟨e, he, hJe⟩ := (Ideal.isIdempotentElem_iff_of_fg Jb hfg).1 hidem
   exact ⟨e, he, hJe⟩
+
+end S_Ideal_exists_isIdempotentElem_map_mk_eq_span_of_forall_map_localization_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_exists_isIdempotentElem_map_mk_eq_span_of_forall_map_localization_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem Ideal.exists_isIdempotentElem_map_mk_eq_span_of_forall_map_localization_eq
+    (P : Type u) [CommRing P] [IsNoetherianRing P] (I J : Ideal P) (hIJ : I ≤ J)
+    (hloc : ∀ (𝔫 : Ideal P) [𝔫.IsMaximal], J ≤ 𝔫 →
+      Ideal.map (algebraMap P (Localization.AtPrime 𝔫)) J = Ideal.map (algebraMap P (Localization.AtPrime 𝔫)) I) :
+    ∃ e : P ⧸ I, IsIdempotentElem e ∧ Ideal.map (Ideal.Quotient.mk I) J = Ideal.span {e} := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_isIdempotentElem_map_mk_eq_span_of_forall_map_localization_eq.solution
+
+end

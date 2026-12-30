@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
+public import P2M.Sol.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
 public import Definitions.Def_AlgebraicCurve_Correspondence
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 set_option backward.proofsInPublic true

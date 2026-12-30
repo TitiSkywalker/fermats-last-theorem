@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -537,3 +539,26 @@ theorem solution
     (hgen : Ideal.map (algebraMap R (Localization.Away (1 - e))) (IsLocalRing.maximalIdeal R) = ⊤) :
     Coalgebra.comul (R := R) e * (e ⊗ₜ[R] 1) = e ⊗ₜ[R] e ∧ Coalgebra.comul (R := R) e * (1 ⊗ₜ[R] e) = e ⊗ₜ[R] e :=
   FinitePart.comul_mul_tmul_of_finitePart he hfin hgen
+
+end S_HopfAlgebra_comul_finitePartIdempotent_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_comul_finitePartIdempotent_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped TensorProduct
+
+theorem HopfAlgebra.comul_finitePartIdempotent_mul
+    (R : Type*) [CommRing R] [IsLocalRing R] (H : Type*) [CommRing H] [HopfAlgebra R H]
+    (e : H) (he : IsIdempotentElem e)
+    (hfin : Module.Finite R (Localization.Away e))
+    (hgen : Ideal.map (algebraMap R (Localization.Away (1 - e))) (IsLocalRing.maximalIdeal R) = ⊤) :
+    Coalgebra.comul (R := R) e * (e ⊗ₜ[R] 1) = e ⊗ₜ[R] e ∧ Coalgebra.comul (R := R) e * (1 ⊗ₜ[R] e) = e ⊗ₜ[R] e := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_comul_finitePartIdempotent_mul.solution
+
+end

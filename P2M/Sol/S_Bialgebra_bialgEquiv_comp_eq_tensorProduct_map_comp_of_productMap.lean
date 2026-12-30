@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -39,3 +41,32 @@ theorem solution
   obtain ⟨z, rfl⟩ := κ'.symm.surjective y
   show κ (tC (κ'.symm z)) = Bialgebra.TensorProduct.map tA tA (κ' (κ'.symm z))
   rw [← key, BialgEquiv.apply_symm_apply, BialgEquiv.apply_symm_apply]
+
+end S_Bialgebra_bialgEquiv_comp_eq_tensorProduct_map_comp_of_productMap
+end P2MW
+end
+
+-- merged from Theorems/Thm_Bialgebra_bialgEquiv_comp_eq_tensorProduct_map_comp_of_productMap.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem Bialgebra.bialgEquiv_comp_eq_tensorProduct_map_comp_of_productMap
+    (k : Type*) [Field k] {A C A' C' : Type*} [CommRing A] [CommRing C] [CommRing A'] [CommRing C']
+    [Bialgebra k A] [Bialgebra k C] [Bialgebra k A'] [Bialgebra k C']
+    (ρ₀ ρ₁ : A →ₐc[k] C) (ρ₀' ρ₁' : A' →ₐc[k] C')
+    (κ : C ≃ₐc[k] A ⊗[k] A) (κ' : C' ≃ₐc[k] A' ⊗[k] A')
+    (hκ : ∀ x : A ⊗[k] A, κ.symm x = Algebra.TensorProduct.productMap (ρ₀ : A →ₐ[k] C) (ρ₁ : A →ₐ[k] C) x)
+    (hκ' : ∀ x : A' ⊗[k] A', κ'.symm x = Algebra.TensorProduct.productMap (ρ₀' : A' →ₐ[k] C') (ρ₁' : A' →ₐ[k] C') x)
+    (tA : A' →ₐc[k] A) (tC : C' →ₐc[k] C)
+    (h₀ : ∀ a : A', tC (ρ₀' a) = ρ₀ (tA a)) (h₁ : ∀ a : A', tC (ρ₁' a) = ρ₁ (tA a)) :
+    (κ : C →ₐc[k] A ⊗[k] A).comp tC = (Bialgebra.TensorProduct.map tA tA).comp (κ' : C' →ₐc[k] A' ⊗[k] A') := by p2m_exact_reverting @_root_.P2MW.S_Bialgebra_bialgEquiv_comp_eq_tensorProduct_map_comp_of_productMap.solution
+
+end

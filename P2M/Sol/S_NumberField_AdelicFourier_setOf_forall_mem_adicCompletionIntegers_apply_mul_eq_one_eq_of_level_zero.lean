@@ -1,6 +1,8 @@
 module
+
 public import Definitions.Def_NumberField_AdelicFourier
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -48,3 +50,30 @@ theorem solution
     exact hψx this
   · intro hy z hz
     exact h0 _ (mul_mem hz hy)
+
+end S_NumberField_AdelicFourier_setOf_forall_mem_adicCompletionIntegers_apply_mul_eq_one_eq_of_level_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_AdelicFourier_setOf_forall_mem_adicCompletionIntegers_apply_mul_eq_one_eq_of_level_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open NumberField IsDedekindDomain
+
+theorem NumberField.AdelicFourier.setOf_forall_mem_adicCompletionIntegers_apply_mul_eq_one_eq_of_level_zero
+    (F : Type) [Field F] [NumberField F]
+    (v : HeightOneSpectrum (𝓞 F))
+    (ψ : AddChar (v.adicCompletion F) ℂ)
+    (h0 : ∀ z : v.adicCompletion F, z ∈ v.adicCompletionIntegers F → ψ z = 1)
+    (h1 : ∃ x : v.adicCompletion F, Valued.v x ≤ WithZero.exp (1 : ℤ) ∧ ψ x ≠ 1) :
+    {y : v.adicCompletion F | ∀ z : v.adicCompletion F, z ∈ v.adicCompletionIntegers F → ψ (z * y) = 1} =
+      (v.adicCompletionIntegers F : Set (v.adicCompletion F)) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_AdelicFourier_setOf_forall_mem_adicCompletionIntegers_apply_mul_eq_one_eq_of_level_zero.solution
+
+end

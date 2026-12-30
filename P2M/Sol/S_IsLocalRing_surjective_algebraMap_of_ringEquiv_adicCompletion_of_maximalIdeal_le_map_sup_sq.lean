@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
 public import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -78,3 +81,30 @@ theorem solution
   intro s
   obtain ⟨r, hr⟩ := htop (Submodule.mem_top : s ∈ (⊤ : Submodule R S))
   exact ⟨r, hr⟩
+
+end S_IsLocalRing_surjective_algebraMap_of_ringEquiv_adicCompletion_of_maximalIdeal_le_map_sup_sq
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_surjective_algebraMap_of_ringEquiv_adicCompletion_of_maximalIdeal_le_map_sup_sq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsLocalRing.surjective_algebraMap_of_ringEquiv_adicCompletion_of_maximalIdeal_le_map_sup_sq
+    {R S M : Type*} [CommRing R] [CommRing S] [CommRing M]
+    [IsLocalRing R] [IsNoetherianRing R] [IsLocalRing S] [IsNoetherianRing S] [IsLocalRing M] [IsNoetherianRing M]
+    [Algebra R S] [Module.Finite R S] [IsLocalHom (algebraMap R S)]
+    (hres : ∀ s : S, ∃ r : R, s - algebraMap R S r ∈ IsLocalRing.maximalIdeal S)
+    (ι : AdicCompletion (IsLocalRing.maximalIdeal S) S ≃+* M)
+    (hcot : IsLocalRing.maximalIdeal M ≤
+      (IsLocalRing.maximalIdeal R).map (ι.toRingHom.comp ((algebraMap S (AdicCompletion (IsLocalRing.maximalIdeal S) S)).comp
+        (algebraMap R S))) ⊔ IsLocalRing.maximalIdeal M ^ 2) :
+    Function.Surjective (algebraMap R S) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_surjective_algebraMap_of_ringEquiv_adicCompletion_of_maximalIdeal_le_map_sup_sq.solution
+
+end

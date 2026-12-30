@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -133,3 +135,28 @@ theorem solution (Γ : Subgroup (GL (Fin 2) ℝ))
   refine ⟨hfin, ?_⟩
   exact isCyclic_of_subgroup_isDomain ((Units.coeHom ℂ).comp χ)
     (Units.coeHom_injective.comp hχinj)
+
+end S_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Filter UpperHalfPlane
+open scoped MatrixGroups Topology
+
+theorem UpperHalfPlane.finite_stabilizer_and_isCyclic_of_det_eq_one
+    (Γ : Subgroup (GL (Fin 2) ℝ))
+    (hdet : ∀ γ ∈ Γ, Matrix.GeneralLinearGroup.det γ = 1)
+    [hdisc : DiscreteTopology ↥Γ] (τ : ℍ) :
+    Finite ↥(MulAction.stabilizer ↥Γ τ) ∧ IsCyclic ↥(MulAction.stabilizer ↥Γ τ) := by p2m_exact_reverting @_root_.P2MW.S_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one.solution
+
+end

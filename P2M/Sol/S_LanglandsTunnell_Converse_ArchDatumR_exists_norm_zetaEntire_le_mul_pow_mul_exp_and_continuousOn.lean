@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_JLConverse
-public import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+public import P2M.Sol.S_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
 public import Mathlib.Analysis.Complex.AbsMax
 public import Mathlib.Analysis.Complex.ReImTopology
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals

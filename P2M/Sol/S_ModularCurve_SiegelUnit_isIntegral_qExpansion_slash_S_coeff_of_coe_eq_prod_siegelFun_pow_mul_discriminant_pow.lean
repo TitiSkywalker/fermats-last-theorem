@@ -4,7 +4,7 @@ public import Definitions.Def_ModularCurve_SiegelFunction
 public import Definitions.Def_ModularCurve_X0
 public import Theorems.Thm_ModularCurve_SiegelUnit_prod_siegelFun_pow_specialLinearGroup_smul
 public import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_prod_siegelFun_pow
-public import Theorems.Thm_ModularCurve_qParam_coeff_unique
+public import P2M.Sol.S_ModularCurve_qParam_coeff_unique
 public import Theorems.Thm_ModularCurve_hasSum_coeff_etaProd_pow
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_MvPowerSeries_exists_eq_mul_of_sub_mul_prod_linear_mem_pow_of_det_ne_zero
+public import P2M.Sol.S_MvPowerSeries_exists_eq_mul_of_sub_mul_prod_linear_mem_pow_of_det_ne_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_ExtEndgame_ProductionDatum
 public import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
-public import Theorems.Thm_Representation_exists_isGalois_level_forall_apply_eq_self
+public import P2M.Sol.S_Representation_exists_isGalois_level_forall_apply_eq_self
 public import Theorems.Thm_groupCohomology_exists_level_ofChar_cycloChar_comp
 set_option backward.proofsInPublic true
 set_option Elab.async true

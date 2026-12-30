@@ -1,7 +1,13 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_MeasureTheory_integral_normSq_det_div_mul_comp_moebius_complex
-public import Theorems.Thm_AutomorphicForm_LocalIntertwining_tendsto_integral_normSq_rpow_sub_one_mul_complexAtom_nhdsGT_one_half
+public import P2M.Sol.S_MeasureTheory_integral_normSq_det_div_mul_comp_moebius_complex
+public import P2M.Sol.S_AutomorphicForm_LocalIntertwining_tendsto_integral_normSq_rpow_sub_one_mul_complexAtom_nhdsGT_one_half
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -208,3 +214,32 @@ theorem solution
             * atom σ ((b + z * d) / (a + z * c)))
           - ∫ z : ℂ, atom σ z)
       (𝓝[>] (1 / 2 : ℝ)) (𝓝 0) := ARCHW3C.main a b c d _hdet a₀ b₀ m _habm
+
+end S_AutomorphicForm_LocalIntertwining_bounded_and_tendsto_integral_moebiusShift_sub_integral_complexAtom
+end P2MW
+end
+
+-- merged from Theorems/Thm_AutomorphicForm_LocalIntertwining_bounded_and_tendsto_integral_moebiusShift_sub_integral_complexAtom.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory Filter Topology
+
+theorem AutomorphicForm.LocalIntertwining.bounded_and_tendsto_integral_moebiusShift_sub_integral_complexAtom
+    (a b c d : ℂ) (_hdet : a * d - b * c ≠ 0) (a₀ b₀ m : ℕ) (_habm : a₀ + b₀ ≤ m) :
+    let atom : ℝ → ℂ → ℂ := fun σ z =>
+      z ^ a₀ * (starRingEnd ℂ) z ^ b₀ * (((1 + ‖z‖ ^ 2 : ℝ) : ℂ)) ^ (-(2 * (σ : ℂ) + 1) - ((m : ℂ)) / 2)
+    (∃ C : ℝ, ∀ σ : ℝ, 1 / 2 < σ → σ ≤ 1 → ‖∫ z, atom σ z‖ ≤ C) ∧
+    Tendsto (fun σ : ℝ =>
+        (∫ z : ℂ, (((‖a * d - b * c‖ ^ 2 : ℝ) : ℂ) ^ ((σ : ℂ) + 1 / 2) * ((‖a + z * c‖ ^ 2 : ℝ) : ℂ) ^ (-(2 * (σ : ℂ) + 1)))
+            * atom σ ((b + z * d) / (a + z * c)))
+          - ∫ z : ℂ, atom σ z)
+      (𝓝[>] (1 / 2 : ℝ)) (𝓝 0) := by p2m_exact_reverting @_root_.P2MW.S_AutomorphicForm_LocalIntertwining_bounded_and_tendsto_integral_moebiusShift_sub_integral_complexAtom.solution
+
+end

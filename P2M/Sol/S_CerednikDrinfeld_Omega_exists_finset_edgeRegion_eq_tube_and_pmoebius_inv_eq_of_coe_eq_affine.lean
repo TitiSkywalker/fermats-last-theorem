@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
 public import Theorems.Thm_CerednikDrinfeld_Omega_vertexTube_eq_and_edgeTube_eq_of_coe_eq_affine
-public import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_residueSystem_of_finite_quotient
+public import P2M.Sol.S_CerednikDrinfeld_Omega_exists_finset_residueSystem_of_finite_quotient
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

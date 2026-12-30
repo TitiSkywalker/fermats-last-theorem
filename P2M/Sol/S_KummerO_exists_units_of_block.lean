@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
 public import Theorems.Thm_HopfAlgebra_blockPieces_torsor_core
-public import Theorems.Thm_HopfAlgebra_exists_unit_pow_of_torsor_grading_nsmul
+public import P2M.Sol.S_HopfAlgebra_exists_unit_pow_of_torsor_grading_nsmul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

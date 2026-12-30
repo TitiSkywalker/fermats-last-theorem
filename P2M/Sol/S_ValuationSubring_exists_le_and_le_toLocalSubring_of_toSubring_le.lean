@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -184,3 +186,28 @@ theorem solution
     rw [← neg_sub]; exact (maximalIdeal R.toSubring).neg_mem hnu
   have habu : IsUnit (a * b) := isUnit_of_mem_nonunits_one_sub_self _ hmR
   exact isUnit_of_mul_isUnit_left habu
+
+end S_ValuationSubring_exists_le_and_le_toLocalSubring_of_toSubring_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_le_and_le_toLocalSubring_of_toSubring_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open IsLocalRing
+
+theorem ValuationSubring.exists_le_and_le_toLocalSubring_of_toSubring_le
+    {K : Type u} [Field K] (O : ValuationSubring K) (R : LocalSubring K)
+    (hRO : R.toSubring ≤ O.toSubring) :
+    ∃ V : ValuationSubring K, V ≤ O ∧ R ≤ V.toLocalSubring := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_le_and_le_toLocalSubring_of_toSubring_le.solution
+
+end

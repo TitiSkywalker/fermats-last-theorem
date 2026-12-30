@@ -1,10 +1,12 @@
 module
+
 public import Mathlib.Data.ZMod.Units
 public import Mathlib.GroupTheory.Index
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -44,3 +46,28 @@ theorem solution
   apply (maximalIdeal.isMaximal 𝒪).ne_top
   rw [Ideal.eq_top_iff_one, ← hab]
   exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hp𝒪) (Ideal.mul_mem_left _ _ hmem)
+
+end S_CohCarrier_isUnit_index_of_forall_mem_iff_castHom_eq_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_CohCarrier_isUnit_index_of_forall_mem_iff_castHom_eq_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem CohCarrier.isUnit_index_of_forall_mem_iff_castHom_eq_one
+    {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪] (p : ℕ) [Fact p.Prime] (hp𝒪 : (p : 𝒪) ∈ maximalIdeal 𝒪)
+    (N r : ℕ) [NeZero N] (hr : r.Prime) (hr1 : ¬ p ∣ r - 1) [NeZero (N * r)]
+    (H₀ : Subgroup (ZMod (N * r))ˣ)
+    (hH₀ : ∀ v : (ZMod (N * r))ˣ, v ∈ H₀ ↔ ZMod.castHom (dvd_mul_left r N) (ZMod r) (v : ZMod (N * r)) = 1) :
+    IsUnit ((H₀.index : ℕ) : 𝒪) := by p2m_exact_reverting @_root_.P2MW.S_CohCarrier_isUnit_index_of_forall_mem_iff_castHom_eq_one.solution
+
+end

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
+public import P2M.Sol.S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -39,3 +42,29 @@ theorem solution
   exact IsRegularLocalRing.of_ringEquiv
     (IsLocalization.algEquiv (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl
       (Localization.AtPrime (hV.primeIdealOf ⟨x, hxV⟩).asIdeal) (X.presheaf.stalk x)).toRingEquiv
+
+end S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Smooth.isRegularLocalRing_stalk
+    {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of k)}
+    [Smooth f] (x : X) :
+    IsRegularLocalRing (X.presheaf.stalk x) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib.Analysis.Fourier.FourierTransform
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-public import Theorems.Thm_VectorFourier_ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero
+public import P2M.Sol.S_VectorFourier_ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

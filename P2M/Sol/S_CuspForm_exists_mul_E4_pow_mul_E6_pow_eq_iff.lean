@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
 public import Theorems.Thm_WLight_exists_mdifferentiable_div_of_monicRel
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -425,3 +428,35 @@ theorem solution (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
           ((F ∘ (A • ·)) * ModularForm.discriminant ^ m)) ∧
         ∀ γ ∈ Γ, ∀ τ : UpperHalfPlane, F (γ • τ) = F τ) :=
   WeightLoweringCriterion.main Γ k a b m hk F hF
+
+end S_CuspForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
+end P2MW
+end
+
+-- merged from Theorems/Thm_CuspForm_exists_mul_E4_pow_mul_E6_pow_eq_iff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Manifold MatrixGroups ModularForm
+
+theorem CuspForm.exists_mul_E4_pow_mul_E6_pow_eq_iff (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
+    (k : ℤ) (a b m : ℕ) (hk : k + 4 * a + 6 * b = 12 * m)
+    (F : UpperHalfPlane → ℂ) (hF : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) F) :
+    (∃ f : CuspForm (Γ : Subgroup (GL (Fin 2) ℝ)) k, ∀ τ : UpperHalfPlane,
+        f τ * (ModularForm.E₄ τ ^ a * ModularForm.E₆ τ ^ b) =
+          F τ * ModularForm.discriminant τ ^ m) ↔
+      ((∃ G : UpperHalfPlane → ℂ, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G ∧ ∀ τ : UpperHalfPlane,
+          (F τ * ModularForm.discriminant τ ^ m) ^ 3 = ModularForm.E₄ τ ^ (3 * a) * G τ) ∧
+        (∃ G : UpperHalfPlane → ℂ, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G ∧ ∀ τ : UpperHalfPlane,
+          (F τ * ModularForm.discriminant τ ^ m) ^ 2 = ModularForm.E₆ τ ^ (2 * b) * G τ) ∧
+        (∀ A : SL(2, ℤ), UpperHalfPlane.IsZeroAtImInfty
+          ((F ∘ (A • ·)) * ModularForm.discriminant ^ m)) ∧
+        ∀ γ ∈ Γ, ∀ τ : UpperHalfPlane, F (γ • τ) = F τ) := by p2m_exact_reverting @_root_.P2MW.S_CuspForm_exists_mul_E4_pow_mul_E6_pow_eq_iff.solution
+
+end

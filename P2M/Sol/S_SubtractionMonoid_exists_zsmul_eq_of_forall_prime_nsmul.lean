@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_SubtractionMonoid_exists_zsmul_eq_of_forall_prime
+public import P2M.Sol.S_SubtractionMonoid_exists_zsmul_eq_of_forall_prime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

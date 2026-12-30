@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_X1
 public import Definitions.Def_AlgebraicCurve_RegularProlongation
-public import Theorems.Thm_PowerSeries_exists_eq_C_mul_map_of_mem_span_of_saturated
+public import P2M.Sol.S_PowerSeries_exists_eq_C_mul_map_of_mem_span_of_saturated
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

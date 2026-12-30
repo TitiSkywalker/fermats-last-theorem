@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ofIdealTop_mul
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_ofIdealTop_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

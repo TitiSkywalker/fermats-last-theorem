@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Span.Defs
@@ -17,6 +18,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Push
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -1044,3 +1046,28 @@ theorem solution
   · change (FiniteDescent.rmap 𝕜 ψ (P⁻¹ * ρM x * P)).map e₀ = P⁻¹ * (ρ x).val * P
     exact FiniteDescent.map_rmap 𝕜 ψ e₀ hψ (hrat' x)
   · exact FiniteDescent.span_transRep_eq_top 𝕜 ρM ψ hP hrat' hunits
+
+end S_Representation_exists_map_eq_conj_and_span_range_eq_top_of_charpoly_coeff_mem_range_of_finite_fin_two
+end P2MW
+end
+
+-- merged from Theorems/Thm_Representation_exists_map_eq_conj_and_span_range_eq_top_of_charpoly_coeff_mem_range_of_finite_fin_two.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+
+theorem Representation.exists_map_eq_conj_and_span_range_eq_top_of_charpoly_coeff_mem_range_of_finite_fin_two
+    {G : Type} [Group G] {k₀ : Type} [Field k₀] [Finite k₀] {F : Type} [Field F] (e₀ : k₀ →+* F)
+    (ρ : G →* GL (Fin 2) F)
+    (hcoeff : ∀ (x : G) (i : ℕ), ((ρ x).val.charpoly).coeff i ∈ e₀.range)
+    (habs : ∀ {F' : Type} [Field F'] (e : F →+* F') (u : Fin 2 → F'), u ≠ 0 →
+      ∃ x : G, Matrix.mulVec ((ρ x).val.map e) u ∉ F' ∙ u) :
+    ∃ (ρ₀ : G →* GL (Fin 2) k₀) (g : GL (Fin 2) F),
+      (∀ x : G, (ρ₀ x).val.map e₀ = g.val * (ρ x).val * (g⁻¹).val) ∧
+      Submodule.span k₀ (Set.range (fun x : G => (ρ₀ x).val)) = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_Representation_exists_map_eq_conj_and_span_range_eq_top_of_charpoly_coeff_mem_range_of_finite_fin_two.solution
+
+end

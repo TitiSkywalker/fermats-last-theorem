@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -88,3 +90,23 @@ theorem solution {K : Type u} {R : Type v} [Field K] [CommRing R] [IsDomain R] [
   rw [hm] at h ⊢
   norm_cast at h ⊢
   omega
+
+end S_Algebra_trdeg_quotient_lt
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_trdeg_quotient_lt.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+
+theorem Algebra.trdeg_quotient_lt {K : Type u} {R : Type v} [Field K] [CommRing R] [IsDomain R]
+    [Algebra K R] [Algebra.FiniteType K R] (I : Ideal R) (hI : I ≠ ⊥) (hI' : I ≠ ⊤) :
+    Algebra.trdeg K (R ⧸ I) < Algebra.trdeg K R := by p2m_exact_reverting @_root_.P2MW.S_Algebra_trdeg_quotient_lt.solution
+
+end

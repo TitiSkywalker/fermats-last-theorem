@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 public import Mathlib.NumberTheory.ModularForms.QExpansion
@@ -6,7 +7,9 @@ public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-public import Theorems.Thm_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
+public import P2M.Sol.S_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -455,3 +458,21 @@ theorem solution {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic] [𝒢.Ha
       rw [← pow_add, ← two_mul, pow_mul]
       norm_num
     linear_combination ((-1 : LaurentSeries ℂ) ^ (Nat.card (𝒮ℒ ⧸ (𝒢 ⊓ 𝒮ℒ).subgroupOf 𝒮ℒ))) * hsum1 - (FL ^ (Nat.card (𝒮ℒ ⧸ (𝒢 ⊓ 𝒮ℒ).subgroupOf 𝒮ℒ))) * h11
+
+end S_ModularForm_isIntegral_adjoin_qExpansion_div_discriminant_pow_of_isArithmetic
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_isIntegral_adjoin_qExpansion_div_discriminant_pow_of_isArithmetic.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open UpperHalfPlane
+open scoped MatrixGroups
+theorem ModularForm.isIntegral_adjoin_qExpansion_div_discriminant_pow_of_isArithmetic {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic] [𝒢.HasDetOne] (h1 : (1 : ℝ) ∈ 𝒢.strictPeriods) (m : ℕ) {k : ℤ} (hk : k = 12 * m) (g : ModularForm 𝒢 k) : IsIntegral (Algebra.adjoin ℂ ({(((qExpansion 1 (ModularForm.E₄ : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ) ^ 3 / ((qExpansion 1 (ModularForm.discriminant : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ))} : Set (LaurentSeries ℂ))) (((qExpansion 1 (g : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ) / ((qExpansion 1 (ModularForm.discriminant : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ) ^ m) := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_isIntegral_adjoin_qExpansion_div_discriminant_pow_of_isArithmetic.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -25,3 +27,26 @@ theorem solution
     rfl
   rw [← hrange]
   exact isAffineOpen_opensRange φ
+
+end S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+universe u
+
+theorem AlgebraicGeometry.isAffineOpen_pullback_fst_preimage_inf_snd_preimage
+    {X Y S : Scheme.{u}} [IsAffine S] (f : X ⟶ S) (g : Y ⟶ S)
+    {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) :
+    IsAffineOpen (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage.solution
+
+end

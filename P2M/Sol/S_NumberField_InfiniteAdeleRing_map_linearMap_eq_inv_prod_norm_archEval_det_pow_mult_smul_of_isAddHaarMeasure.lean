@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
-public import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
+public import P2M.Sol.S_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

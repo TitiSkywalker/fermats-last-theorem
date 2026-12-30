@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
-public import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-public import Theorems.Thm_EulerProduct_norm_tprod_inv_one_sub_mul_natCast_cpow_neg_le_exp
+public import P2M.Sol.S_NumberField_exists_completedDedekindZeta_package
+public import P2M.Sol.S_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
+public import P2M.Sol.S_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+public import P2M.Sol.S_EulerProduct_norm_tprod_inv_one_sub_mul_natCast_cpow_neg_le_exp
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -356,3 +359,26 @@ theorem solution
         (∀ s : ℂ, 1 < s.re → R s = (s - 1) * NumberField.dedekindZeta K s) →
       ∀ s : ℂ, s.re = -1 / 2 → ‖R s‖ ≤ C * (2 + |s.im|) ^ A :=
   R4Z2b.main K
+
+end S_NumberField_exists_forall_norm_sub_one_mul_dedekindZeta_continuation_le_rpow_on_re_eq_neg_half
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_exists_forall_norm_sub_one_mul_dedekindZeta_continuation_le_rpow_on_re_eq_neg_half.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem NumberField.exists_forall_norm_sub_one_mul_dedekindZeta_continuation_le_rpow_on_re_eq_neg_half
+    (K : Type) [Field K] [NumberField K] :
+    ∃ C A : ℝ, 0 < C ∧ 0 < A ∧
+      ∀ (R : ℂ → ℂ), Differentiable ℂ R →
+        (∀ s : ℂ, 1 < s.re → R s = (s - 1) * NumberField.dedekindZeta K s) →
+      ∀ s : ℂ, s.re = -1 / 2 → ‖R s‖ ≤ C * (2 + |s.im|) ^ A := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_forall_norm_sub_one_mul_dedekindZeta_continuation_le_rpow_on_re_eq_neg_half.solution
+
+end

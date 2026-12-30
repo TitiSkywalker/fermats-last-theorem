@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_IsAdicComplete_of_module_finite_free_map
+public import P2M.Sol.S_IsAdicComplete_of_module_finite_free_map
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

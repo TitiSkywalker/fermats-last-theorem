@@ -1,10 +1,12 @@
 module
+
 public import Definitions.Def_CuspForm_ModPForms
 public import Mathlib.NumberTheory.ModularForms.Derivative
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -400,3 +402,22 @@ theorem solution (N' : ℕ) [NeZero N'] (k : ℤ) (f : ModularForm (CongruenceSu
     ∃ g : ModularForm (CongruenceSubgroup.Gamma0 N') (k + 2),
       ⇑g = Derivative.serreDerivative (k : ℂ) ⇑f :=
   E34S.S_M3a_serreDerivative N' k f
+
+end S_ModularForm_exists_gamma0_coe_eq_serreDerivative
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_exists_gamma0_coe_eq_serreDerivative.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+
+theorem ModularForm.exists_gamma0_coe_eq_serreDerivative (N' : ℕ) [NeZero N'] (k : ℤ) (f : ModularForm (CongruenceSubgroup.Gamma0 N') k) :
+    ∃ g : ModularForm (CongruenceSubgroup.Gamma0 N') (k + 2),
+      ⇑g = Derivative.serreDerivative (k : ℂ) ⇑f := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_exists_gamma0_coe_eq_serreDerivative.solution
+
+end

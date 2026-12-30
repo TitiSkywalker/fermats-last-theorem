@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
@@ -9,6 +10,7 @@ public import Mathlib.Algebra.Category.Ring.Constructions
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.IsTensorProduct
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -146,3 +148,26 @@ theorem solution
     (V : Y.affineOpens) (hVU : (V : Y.Opens) ≤ f ⁻¹ᵁ (U : X.Opens)) :
     (I.comap f).ideal V = (I.ideal U).map (f.appLE U V hVU).hom :=
   AlgebraicGeometry.Scheme.IdealSheafData.ComapLocal.ideal_comap_of_le I f U V hVU
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_le
+    {X Y : Scheme.{u}} (I : X.IdealSheafData) (f : Y ⟶ X) (U : X.affineOpens)
+    (V : Y.affineOpens) (hVU : (V : Y.Opens) ≤ f ⁻¹ᵁ (U : X.Opens)) :
+    (I.comap f).ideal V = (I.ideal U).map (f.appLE U V hVU).hom := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le.solution
+
+end

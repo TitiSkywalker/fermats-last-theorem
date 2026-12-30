@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -37,3 +39,27 @@ theorem solution
     rcases hx with hx | hx
     · exact Or.inl (hs' hx fun y hy => hgen y (Or.inl hy))
     · exact Or.inr (ht' hx fun y hy => hgen y (Or.inr hy))
+
+end S_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes
+end P2MW
+end
+
+-- merged from Theorems/Thm_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Topology
+
+universe u
+
+theorem Topology.IsConstructible.mem_of_mem_closure_of_forall_specializes
+    {X : Type u} [TopologicalSpace X] {s : Set X} (hs : Topology.IsConstructible s)
+    {x : X} (hx : x ∈ closure s) (hgen : ∀ y ∈ s, x ⤳ y) : x ∈ s := by p2m_exact_reverting @_root_.P2MW.S_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes.solution
+
+end

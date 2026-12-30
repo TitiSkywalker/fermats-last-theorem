@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularForm_HeckeOperator
 public import Definitions.Def_ModularCurve_X1
 public import Definitions.Def_ModularCurve_KatzLevelPCusps
-public import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
+public import P2M.Sol.S_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

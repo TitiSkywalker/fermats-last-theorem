@@ -2,10 +2,10 @@ module
 public import Mathlib
 public import Definitions.Def_HopfAlgebra_HopfOrderData
 public import Definitions.Def_HopfAlgebra_FVectStructure
-public import Theorems.Thm_HopfOrder_exists_isGreatest
-public import Theorems.Thm_HopfOrder_exists_isLeast
-public import Theorems.Thm_HopfOrder_map_eq_of_forall_le
-public import Theorems.Thm_HopfOrder_map_eq_of_forall_ge
+public import P2M.Sol.S_HopfOrder_exists_isGreatest
+public import P2M.Sol.S_HopfOrder_exists_isLeast
+public import P2M.Sol.S_HopfOrder_map_eq_of_forall_le
+public import P2M.Sol.S_HopfOrder_map_eq_of_forall_ge
 public import Theorems.Thm_HopfAlgebra_FVect_hopfOrder_eq_of_le_of_forall_act_mem
 set_option backward.proofsInPublic true
 set_option Elab.async true

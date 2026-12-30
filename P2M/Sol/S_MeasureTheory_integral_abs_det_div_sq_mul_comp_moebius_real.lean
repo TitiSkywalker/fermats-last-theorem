@@ -1,6 +1,11 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -99,3 +104,26 @@ theorem solution
     ∫ x : ℝ, ((|a * d - b * c| / (a + x * c) ^ 2 : ℝ) : ℂ) * G ((b + x * d) / (a + x * c))
       = ∫ u : ℝ, G u := by
   exact ARCHA3R.main a b c d _hdet G
+
+end S_MeasureTheory_integral_abs_det_div_sq_mul_comp_moebius_real
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_integral_abs_det_div_sq_mul_comp_moebius_real.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.integral_abs_det_div_sq_mul_comp_moebius_real
+    (a b c d : ℝ) (_hdet : a * d - b * c ≠ 0) (G : ℝ → ℂ) :
+    ∫ x : ℝ, ((|a * d - b * c| / (a + x * c) ^ 2 : ℝ) : ℂ) * G ((b + x * d) / (a + x * c))
+      = ∫ u : ℝ, G u := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_integral_abs_det_div_sq_mul_comp_moebius_real.solution
+
+end

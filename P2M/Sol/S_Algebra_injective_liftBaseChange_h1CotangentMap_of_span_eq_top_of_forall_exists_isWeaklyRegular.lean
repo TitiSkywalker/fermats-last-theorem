@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Algebra_injective_liftBaseChange_h1CotangentMap_of_ker_eq_span_range_of_forall_exists_alternating
+public import P2M.Sol.S_Algebra_injective_liftBaseChange_h1CotangentMap_of_ker_eq_span_range_of_forall_exists_alternating
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

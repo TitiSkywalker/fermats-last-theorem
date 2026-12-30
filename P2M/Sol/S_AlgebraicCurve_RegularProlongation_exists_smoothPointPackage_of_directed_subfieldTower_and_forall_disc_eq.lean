@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_AlgebraicCurve_ResidueDiscs
 public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
 public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-public import Theorems.Thm_RingHom_formallySmooth_and_formallyUnramified_of_directed_union
+public import P2M.Sol.S_RingHom_formallySmooth_and_formallyUnramified_of_directed_union
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

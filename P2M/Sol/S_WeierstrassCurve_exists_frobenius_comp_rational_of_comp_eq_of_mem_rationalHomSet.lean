@@ -1,9 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_RationalEnd
-public import Theorems.Thm_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational
+public import P2M.Sol.S_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational
 public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-public import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
+public import P2M.Sol.S_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

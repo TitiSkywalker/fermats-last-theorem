@@ -7,7 +7,7 @@ public import Definitions.Def_NumberField_PlaceDecompositionAction
 public import Definitions.Def_NumberField_ArchimedeanIdeleModule
 public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
 public import Definitions.Def_GroupCohomology_ContinuousH1
-public import Theorems.Thm_NumberField_InfinitePlace_exists_pow_eq_of_isTotallyComplex
+public import P2M.Sol.S_NumberField_InfinitePlace_exists_pow_eq_of_isTotallyComplex
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

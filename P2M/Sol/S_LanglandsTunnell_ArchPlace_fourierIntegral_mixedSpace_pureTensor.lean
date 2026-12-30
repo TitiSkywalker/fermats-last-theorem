@@ -3,7 +3,7 @@ public import Definitions.Def_NumberField_AdelicFourier
 public import Definitions.Def_LanglandsTunnell_ArchPlace
 public import Theorems.Thm_LanglandsTunnell_ArchPlace_tateFourier_psiReal_realTestFun
 public import Theorems.Thm_LanglandsTunnell_ArchPlace_tateFourier_psiComplex_complexTestFun
-public import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedSpace_apply
+public import P2M.Sol.S_NumberField_mixedEmbedding_trace_mixedSpace_apply
 public import Mathlib.MeasureTheory.Integral.Pi
 set_option backward.proofsInPublic true
 set_option Elab.async true

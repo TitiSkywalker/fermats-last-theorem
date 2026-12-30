@@ -1,6 +1,6 @@
 module
 public import Theorems.Thm_AlgebraicCurve_Place_isSeparable_adjoin_of_ord_eq_one
-public import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
+public import P2M.Sol.S_KaehlerDifferential_D_ne_zero_of_transcendental
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

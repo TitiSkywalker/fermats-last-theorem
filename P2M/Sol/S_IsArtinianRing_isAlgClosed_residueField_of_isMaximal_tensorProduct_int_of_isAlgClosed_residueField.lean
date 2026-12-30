@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_IsArtinianRing_finite_of_isLocalRing_of_finite_residueField
+public import P2M.Sol.S_IsArtinianRing_finite_of_isLocalRing_of_finite_residueField
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

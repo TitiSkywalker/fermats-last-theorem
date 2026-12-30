@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_TateCurve_TateParameter
-public import Theorems.Thm_WeierstrassCurve_exists_variableChange_map_of_j_eq_of_sq_factored
+public import P2M.Sol.S_WeierstrassCurve_exists_variableChange_map_of_j_eq_of_sq_factored
 public import Theorems.Thm_TateCurve_nnnorm_twistParam_curve_eq_one
 set_option backward.proofsInPublic true
 set_option Elab.async true

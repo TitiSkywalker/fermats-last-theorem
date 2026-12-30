@@ -18,7 +18,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.Analysis.Normed.Ring.Units
 public import Definitions.Def_NumberField_Completion_Finite
 public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
 public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
 public import Mathlib.MeasureTheory.Integral.Prod

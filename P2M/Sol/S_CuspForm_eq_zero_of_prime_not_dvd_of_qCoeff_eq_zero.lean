@@ -1,9 +1,9 @@
 module
 public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 public import Definitions.Def_ModularForm_HeckeOperatorForms
-public import Theorems.Thm_CongruenceSubgroup_Gamma0_le_closure_T_union_setOf_dvd
+public import P2M.Sol.S_CongruenceSubgroup_Gamma0_le_closure_T_union_setOf_dvd
 public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-public import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+public import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
 public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true

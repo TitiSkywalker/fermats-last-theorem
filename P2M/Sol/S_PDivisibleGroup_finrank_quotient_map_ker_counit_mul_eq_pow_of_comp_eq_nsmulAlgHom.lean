@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_PDivisibleGroup_Basic
-public import Theorems.Thm_HopfAlgebra_finrank_eq_finrank_quotient_map_ker_counit_mul_finrank_range
+public import P2M.Sol.S_HopfAlgebra_finrank_eq_finrank_quotient_map_ker_counit_mul_finrank_range
 public import Theorems.Thm_PDivisibleGroup_Hopf_exists_forall_comp_transition_surjective_ker_eq_torsionIdeal
 set_option backward.proofsInPublic true
 set_option Elab.async true

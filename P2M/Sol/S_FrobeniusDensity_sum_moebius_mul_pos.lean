@@ -1,11 +1,15 @@
 module
-public import Theorems.Thm_ArithmeticFunction_sum_moebius_filter_dvd
+
+public import P2M.Sol.S_ArithmeticFunction_sum_moebius_filter_dvd
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.Coset.Card
 public import Mathlib.Data.Set.Card
 public import Mathlib.Tactic.Group
 public import Mathlib.Tactic.Positivity
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -184,3 +188,22 @@ theorem solution {G : Type*} [Group G] [Finite G] (σ : G) :
     _ = ∑ f ∈ (orderOf σ).divisors, (ArithmeticFunction.moebius (orderOf σ / f)) * (f : ℤ) := by
         refine Finset.sum_congr rfl fun f hf => ?_
         rw [hcard f hf, Finset.mul_sum]
+
+end S_FrobeniusDensity_sum_moebius_mul_pos
+end P2MW
+end
+
+-- merged from Theorems/Thm_FrobeniusDensity_sum_moebius_mul_pos.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped Classical in
+theorem FrobeniusDensity.sum_moebius_mul_pos {G : Type*} [Group G] [Finite G] (σ : G) :
+    0 < ∑ f ∈ (orderOf σ).divisors,
+      (ArithmeticFunction.moebius (orderOf σ / f)) * (f : ℤ) := by p2m_exact_reverting @_root_.P2MW.S_FrobeniusDensity_sum_moebius_mul_pos.solution
+
+end

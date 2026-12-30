@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -112,3 +114,32 @@ theorem solution
         TensorProduct.map (LinearMap.mulLeft (IsLocalRing.ResidueField S) x) LinearMap.id eΛ =
           TensorProduct.map LinearMap.id (LinearMap.mulRight (IsLocalRing.ResidueField S) x) eΛ :=
   PoleCore.exists_sepElt_baseChange_of_surjective (IsLocalRing.residue S) IsLocalRing.residue_surjective e he₁ he₂
+
+end S_IsLocalRing_exists_separabilityElement_residueField_tensor_of_separabilityElement
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_exists_separabilityElement_residueField_tensor_of_separabilityElement.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem IsLocalRing.exists_separabilityElement_residueField_tensor_of_separabilityElement
+    (S : Type) [CommRing S] [IsLocalRing S] {Λ : Type} [Ring Λ]
+    (e : (S ⊗[ℤ] Λ) ⊗[S] (S ⊗[ℤ] Λ)) (he₁ : LinearMap.mul' S (S ⊗[ℤ] Λ) e = 1)
+    (he₂ : ∀ x : S ⊗[ℤ] Λ, TensorProduct.map (LinearMap.mulLeft S x) LinearMap.id e =
+      TensorProduct.map LinearMap.id (LinearMap.mulRight S x) e) :
+    ∃ eΛ : ((IsLocalRing.ResidueField S) ⊗[ℤ] Λ) ⊗[(IsLocalRing.ResidueField S)] ((IsLocalRing.ResidueField S) ⊗[ℤ] Λ),
+      LinearMap.mul' (IsLocalRing.ResidueField S) ((IsLocalRing.ResidueField S) ⊗[ℤ] Λ) eΛ = 1 ∧
+      ∀ x : (IsLocalRing.ResidueField S) ⊗[ℤ] Λ,
+        TensorProduct.map (LinearMap.mulLeft (IsLocalRing.ResidueField S) x) LinearMap.id eΛ =
+          TensorProduct.map LinearMap.id (LinearMap.mulRight (IsLocalRing.ResidueField S) x) eΛ := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_separabilityElement_residueField_tensor_of_separabilityElement.solution
+
+end

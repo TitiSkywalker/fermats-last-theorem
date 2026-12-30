@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_finrank_eq_finsum_length_stalk_of_isFinite_of_isAlgClosed
+public import P2M.Sol.S_AlgebraicGeometry_finrank_eq_finsum_length_stalk_of_isFinite_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

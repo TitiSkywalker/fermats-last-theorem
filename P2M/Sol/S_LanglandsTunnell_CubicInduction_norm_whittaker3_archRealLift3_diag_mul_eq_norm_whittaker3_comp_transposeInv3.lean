@@ -1,7 +1,7 @@
 module
 public import Mathlib.LinearAlgebra.Countable
 public import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
 set_option backward.proofsInPublic true

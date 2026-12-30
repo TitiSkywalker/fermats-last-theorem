@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_HopfAlgebra_comul_antipode
+public import P2M.Sol.S_HopfAlgebra_comul_antipode
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

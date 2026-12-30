@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -267,3 +269,31 @@ theorem solution
     rw [Scheme.Hom.finrank_SpecMap_algebraMap, Module.rankAtStalk_eq_finrank_of_free]
     simp [R]
     rfl
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_isFinite_and_finrank_subschemeIota_comp_eq_of_map_germ_eq_maximalIdeal
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_isFinite_and_finrank_subschemeIota_comp_eq_of_map_germ_eq_maximalIdeal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+theorem AlgebraicGeometry.Scheme.IdealSheafData.isFinite_and_finrank_subschemeIota_comp_eq_of_map_germ_eq_maximalIdeal
+    {k : Type u} [Field k] {X : Scheme.{u}} (q : X ⟶ Spec (CommRingCat.of k))
+    (K : X.IdealSheafData) {N : ℕ} (x : Fin N → X) (hx : Function.Injective x)
+    (hsupp : (K.support : Set X) = Set.range x)
+    (hmax : ∀ i, ∃ (U : X.affineOpens) (hU : x i ∈ (U : X.Opens)),
+      Ideal.map (X.presheaf.germ (U : X.Opens) (x i) hU).hom (K.ideal U) = IsLocalRing.maximalIdeal (X.presheaf.stalk (x i)))
+    (hrat : ∀ i, ∃ s : Spec (CommRingCat.of k) ⟶ X, s ≫ q = 𝟙 _ ∧ x i ∈ Set.range s.base) :
+    IsFinite (K.subschemeι ≫ q) ∧ ∀ t : Spec (CommRingCat.of k), (K.subschemeι ≫ q).finrank t = N := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_isFinite_and_finrank_subschemeIota_comp_eq_of_map_germ_eq_maximalIdeal.solution
+
+end

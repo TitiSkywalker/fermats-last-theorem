@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ArtinL_EulerFactor
 public import Definitions.Def_ArtinL_Abelian
-public import Theorems.Thm_ArtinL_Abelian_galois_primesOver_dictionary
+public import P2M.Sol.S_ArtinL_Abelian_galois_primesOver_dictionary
 public import Theorems.Thm_ArtinL_Abelian_isUnramifiedAt_ofSubgroup_iff_and_localValue_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_RegularProlongation
-public import Theorems.Thm_ValuationSubring_exists_sub_mem_nonunits_of_finrank_le_card
-public import Theorems.Thm_ValuationSubring_exists_valuation_mul_eq_one_of_finrank_le_card
+public import P2M.Sol.S_ValuationSubring_exists_sub_mem_nonunits_of_finrank_le_card
+public import P2M.Sol.S_ValuationSubring_exists_valuation_mul_eq_one_of_finrank_le_card
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -378,3 +380,27 @@ theorem solution
   have h := TorRegSeq.main hM rs.length le_rfl
   have heq : Ideal.ofList (rs.take rs.length) = Ideal.ofList rs := by rw [List.take_length]
   exact TorRegSeq.dv_tor_isZero_of_iso (Submodule.quotEquivOfEq _ _ heq.symm).toModuleIso 1 h
+
+end S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
+end P2MW
+end
+
+-- merged from Theorems/Thm_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits
+
+theorem RingTheory.Sequence.IsWeaklyRegular.isZero_tor_one_quotient_ofList
+    {R : Type u} [CommRing R] {M : Type u} [AddCommGroup M] [Module R M]
+    {rs : List R} (hM : RingTheory.Sequence.IsWeaklyRegular M rs) :
+    IsZero (((Tor (ModuleCat.{u} R) 1).obj (ModuleCat.of R (R ⧸ Ideal.ofList rs))).obj
+      (ModuleCat.of R M)) := by p2m_exact_reverting @_root_.P2MW.S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList.solution
+
+end

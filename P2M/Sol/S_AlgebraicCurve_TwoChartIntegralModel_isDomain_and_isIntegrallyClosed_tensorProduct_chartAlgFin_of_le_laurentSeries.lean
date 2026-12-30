@@ -1,9 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-public import Theorems.Thm_IsDomain_tensorProduct_of_injective_algHom_laurentSeries
+public import P2M.Sol.S_IsDomain_tensorProduct_of_injective_algHom_laurentSeries
 public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_smooth_tensorProduct_chartAlgFin_of_charZero
-public import Theorems.Thm_Algebra_Smooth_isIntegrallyClosed_of_isDomain
+public import P2M.Sol.S_Algebra_Smooth_isIntegrallyClosed_of_isDomain
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_X1
 public import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_isIntegralQExp_gamma1
-public import Theorems.Thm_PowerSeries_exists_sum_smul_eq_of_forall_coeff_mem
+public import P2M.Sol.S_PowerSeries_exists_sum_smul_eq_of_forall_coeff_mem
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

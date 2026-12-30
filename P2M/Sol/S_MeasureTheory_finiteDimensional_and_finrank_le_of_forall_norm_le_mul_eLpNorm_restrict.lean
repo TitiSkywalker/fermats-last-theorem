@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_MeasureTheory_Lp_finiteDimensional_and_finrank_le_of_forall_ae_norm_le_mul_norm
+public import P2M.Sol.S_MeasureTheory_Lp_finiteDimensional_and_finrank_le_of_forall_ae_norm_le_mul_norm
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

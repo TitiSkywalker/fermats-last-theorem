@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_DeligneSerre_exists_minimalPrime_le
-public import Theorems.Thm_DeligneSerre_charZero_quotient
+public import P2M.Sol.S_DeligneSerre_exists_minimalPrime_le
+public import P2M.Sol.S_DeligneSerre_charZero_quotient
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -184,3 +187,31 @@ theorem solution {T : Type*} [CommRing T] [Module.Finite ℤ T]
   rw [Ideal.Quotient.mk_eq_mk_iff_sub_mem] at hhh
   have hz := hxkill _ hhh
   rwa [sub_smul, sub_eq_zero] at hz
+
+end S_DeligneSerre_exists_charZero_eigenvector_of_residual_character
+end P2MW
+end
+
+-- merged from Theorems/Thm_DeligneSerre_exists_charZero_eigenvector_of_residual_character.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem DeligneSerre.exists_charZero_eigenvector_of_residual_character {T : Type*} [CommRing T] [Module.Finite ℤ T]
+  [Module.IsTorsionFree ℤ T] {M : Type*} [AddCommGroup M] [Module T M] [Module.Finite T M] [FaithfulSMul T M]
+  {k : Type*} [Field k] (χ : T →+* k) :
+  ∃ 𝔭 ∈ minimalPrimes T,
+    𝔭 ≤ RingHom.ker χ ∧
+      (∀ (n : ℤ), (algebraMap ℤ T) n ∈ 𝔭 → n = 0) ∧
+        CharZero (T ⧸ 𝔭) ∧
+          (∃ red : T ⧸ 𝔭 →+* k, red.comp (Ideal.Quotient.mk 𝔭) = χ) ∧
+            ∃ x : M,
+              x ≠ 0 ∧
+                (∀ p ∈ 𝔭, p • x = 0) ∧
+                  (∀ (r : T), r • x = 0 → r ∈ 𝔭) ∧
+                    ∀ (h h' : T), (Ideal.Quotient.mk 𝔭) h = (Ideal.Quotient.mk 𝔭) h' → h • x = h' • x := by p2m_exact_reverting @_root_.P2MW.S_DeligneSerre_exists_charZero_eigenvector_of_residual_character.solution
+
+end

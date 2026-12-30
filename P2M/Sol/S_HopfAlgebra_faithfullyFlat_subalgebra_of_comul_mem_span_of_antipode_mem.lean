@@ -1,11 +1,14 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Subalgebra_faithfullyFlat_of_faithfullyFlat_range_baseChange
-public import Theorems.Thm_Subalgebra_faithfullyFlat_of_directed_of_forall_faithfullyFlat
-public import Theorems.Thm_HopfAlgebra_exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset
-public import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed
-public import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
+public import P2M.Sol.S_Subalgebra_faithfullyFlat_of_faithfullyFlat_range_baseChange
+public import P2M.Sol.S_Subalgebra_faithfullyFlat_of_directed_of_forall_faithfullyFlat
+public import P2M.Sol.S_HopfAlgebra_exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset
+public import P2M.Sol.S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed
+public import P2M.Sol.S_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
 public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -136,3 +139,31 @@ theorem solution
   obtain ⟨hΔ', hS'⟩ := stable_range K hΔ hS (AlgebraicClosure k)
   exact Subalgebra.faithfullyFlat_of_faithfullyFlat_range_baseChange K (AlgebraicClosure k)
     (algClosed_case _ hΔ' hS')
+
+end S_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
+attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
+
+universe u v
+
+open scoped TensorProduct in
+
+theorem HopfAlgebra.faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
+    {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
+    (K : Subalgebra k H)
+    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
+      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
+    (hS : ∀ x ∈ K, HopfAlgebra.antipode k x ∈ K) :
+    Module.FaithfullyFlat ↥K H := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem.solution
+
+end

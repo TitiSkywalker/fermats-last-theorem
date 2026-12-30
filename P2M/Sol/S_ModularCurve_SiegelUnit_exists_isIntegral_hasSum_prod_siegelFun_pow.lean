@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_SiegelFunction
 public import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_siegelFun
-public import Theorems.Thm_ModularCurve_hasSum_qParam_mul
+public import P2M.Sol.S_ModularCurve_hasSum_qParam_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,4 +1,5 @@
 module
+
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_NumberField_IdeleProductMeasure
@@ -6,7 +7,9 @@ public import Definitions.Def_LocalLanglands_HeckeCosetLocal
 public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
 public import Definitions.Def_AutomorphicForm_WindingDatum
 public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-public import Theorems.Thm_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_sum_eq_neg_sum_log_absNorm_mul
+public import P2M.Sol.S_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_sum_eq_neg_sum_log_absNorm_mul
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -104,3 +107,44 @@ theorem solution
           omega
         exact_mod_cast h2
       exact (one_lt_pow₀ h1 (hf v hv).ne').ne'
+
+end S_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_div_sum_eq_neg_sum_log_pow_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_div_sum_eq_neg_sum_log_pow_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory NumberField NumberField.AdelicLevel NumberField.AdelicHaar IsDedekindDomain
+
+attribute [local instance] NumberField.AdelicHaar.glBorel AutomorphicForm.centralizerBorel
+
+open LanglandsTunnell.CubicInduction (diagUnits2)
+
+theorem NumberField.exists_addSubgroup_discreteTopology_units_log_valuation_div_sum_eq_neg_sum_log_pow_mul
+    (K : Type) [Field K] [NumberField K] (T : Finset (HeightOneSpectrum (𝓞 K)))
+    (f : HeightOneSpectrum (𝓞 K) → ℕ) (hf : ∀ v ∈ T, 0 < f v) :
+    ∃ (Λ : AddSubgroup ((Fin (Fintype.card (InfinitePlace K)) → ℝ) × (Fin T.card → ℤ)))
+      (Log : Kˣ → (Fin (Fintype.card (InfinitePlace K)) → ℝ) × (Fin T.card → ℤ)),
+      (∀ u : Kˣ, Log u =
+        (fun i => (((Fintype.equivFin (InfinitePlace K)).symm i).mult : ℝ) *
+            Real.log (((Fintype.equivFin (InfinitePlace K)).symm i) (u : K)),
+          fun j => Multiplicative.toAdd ((T.equivFin.symm j).1.valuationOfNeZero u))) ∧
+      (∀ u u' : Kˣ, Log (u * u') = Log u + Log u') ∧
+      (∀ γ, γ ∈ Λ ↔ ∃ u : Kˣ,
+        (∀ v : HeightOneSpectrum (𝓞 K), v ∉ T → v.valuationOfNeZero u = 1) ∧
+          Log u = (γ.1, fun j => (f (T.equivFin.symm j).1 : ℤ) * γ.2 j)) ∧
+      DiscreteTopology Λ ∧
+      (∀ γ ∈ Λ, ∑ i, γ.1 i =
+        ∑ j, -Real.log ((Ideal.absNorm (T.equivFin.symm j).1.asIdeal : ℝ) ^ f (T.equivFin.symm j).1) * (γ.2 j : ℝ)) ∧
+      (T.Nonempty → (fun j : Fin T.card =>
+        -Real.log ((Ideal.absNorm (T.equivFin.symm j).1.asIdeal : ℝ) ^ f (T.equivFin.symm j).1)) ≠ 0) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_div_sum_eq_neg_sum_log_pow_mul.solution
+
+end

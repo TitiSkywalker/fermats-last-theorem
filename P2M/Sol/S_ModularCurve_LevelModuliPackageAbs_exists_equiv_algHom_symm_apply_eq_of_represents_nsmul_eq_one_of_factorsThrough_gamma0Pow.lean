@@ -16,7 +16,7 @@ public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctorRestrict
 public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 
-public import Theorems.Thm_IsLocalRing_residueMap_comp_algHom_eq_of_surjective
+public import P2M.Sol.S_IsLocalRing_residueMap_comp_algHom_eq_of_surjective
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

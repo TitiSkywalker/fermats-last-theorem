@@ -44,8 +44,8 @@ public import Mathlib.Algebra.Group.TypeTags.Hom
 public import Mathlib.Tactic.Group
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-public import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-public import Theorems.Thm_ModularCurve_PDPairing_index_Gamma_four
+public import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+public import P2M.Sol.S_ModularCurve_PDPairing_index_Gamma_four
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

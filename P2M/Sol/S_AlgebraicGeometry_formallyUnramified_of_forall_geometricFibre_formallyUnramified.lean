@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Algebra_FormallyUnramified_of_forall_isAlgClosed_formallyUnramified_tensorProduct_map
+public import P2M.Sol.S_Algebra_FormallyUnramified_of_forall_isAlgClosed_formallyUnramified_tensorProduct_map
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

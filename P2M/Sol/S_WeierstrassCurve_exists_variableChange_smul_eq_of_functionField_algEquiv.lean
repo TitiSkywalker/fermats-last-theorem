@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
 public import Definitions.Def_EllipticCurve_ValuationInfty
 public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-public import Theorems.Thm_WeierstrassCurve_Affine_FunctionField_eq_valuationSubring_of_X_not_mem
+public import P2M.Sol.S_WeierstrassCurve_Affine_FunctionField_eq_valuationSubring_of_X_not_mem
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

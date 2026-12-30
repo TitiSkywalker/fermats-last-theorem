@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_UVCrossingModel
-public import Theorems.Thm_IsIntegrallyClosed_of_faithfullyFlat
-public import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
+public import P2M.Sol.S_IsIntegrallyClosed_of_faithfullyFlat
+public import P2M.Sol.S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
 public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -290,3 +292,28 @@ theorem solution
       (H ⊓ K'.map (MulAut.conj c.1.out).toMonoidHom).relIndex (H ⊓ K.map (MulAut.conj c.1.out).toMonoidHom) =
         K'.relIndex K :=
   DoubleCosetFibre.sum_fibre_relIndex_stabH_eq_relIndex H K K' hK x
+
+end S_Subgroup_sum_fibre_doubleCoset_relIndex_inf_map_conj_eq_relIndex
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subgroup_sum_fibre_doubleCoset_relIndex_inf_map_conj_eq_relIndex.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MulAction
+
+theorem Subgroup.sum_fibre_doubleCoset_relIndex_inf_map_conj_eq_relIndex
+    {G : Type*} [Group G] (H K K' : Subgroup G) (hK : K' ≤ K) (x : G) [K'.IsFiniteRelIndex K]
+    [Fintype {c : DoubleCoset.Quotient (H : Set G) (K' : Set G) // DoubleCoset.mk H K c.out = DoubleCoset.mk H K x}] :
+    ∑ c : {c : DoubleCoset.Quotient (H : Set G) (K' : Set G) // DoubleCoset.mk H K c.out = DoubleCoset.mk H K x},
+      (H ⊓ K'.map (MulAut.conj c.1.out).toMonoidHom).relIndex (H ⊓ K.map (MulAut.conj c.1.out).toMonoidHom) =
+        K'.relIndex K := by p2m_exact_reverting @_root_.P2MW.S_Subgroup_sum_fibre_doubleCoset_relIndex_inf_map_conj_eq_relIndex.solution
+
+end

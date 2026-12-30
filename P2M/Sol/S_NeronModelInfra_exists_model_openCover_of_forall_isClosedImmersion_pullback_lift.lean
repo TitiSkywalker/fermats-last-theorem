@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_glue_forall_isOpenImmersion_of_forall_isOpenImmersion
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_glue_forall_isOpenImmersion_of_forall_isOpenImmersion
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

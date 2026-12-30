@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -72,3 +74,25 @@ theorem solution
     (hmul : PowerSeries.map (algebraMap R K) h * g ∈ (PowerSeries.map (algebraMap R K)).range) :
     g ∈ (PowerSeries.map (algebraMap R K)).range :=
   PowerSeriesNormalityPID.main g Φ hΦ hroot h h0 hmul
+
+end S_PowerSeries_mem_range_map_of_monic_of_mul_mem_range
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_mem_range_map_of_monic_of_mul_mem_range.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem PowerSeries.mem_range_map_of_monic_of_mul_mem_range
+    {R K : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K] [Algebra R K]
+    [IsFractionRing R K] (g : PowerSeries K) (Φ : Polynomial (PowerSeries R)) (hΦ : Φ.Monic)
+    (hroot : Polynomial.eval₂ (PowerSeries.map (algebraMap R K)) g Φ = 0)
+    (h : PowerSeries R) (h0 : h ≠ 0)
+    (hmul : PowerSeries.map (algebraMap R K) h * g ∈ (PowerSeries.map (algebraMap R K)).range) :
+    g ∈ (PowerSeries.map (algebraMap R K)).range := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_mem_range_map_of_monic_of_mul_mem_range.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -89,3 +91,25 @@ theorem solution
   rw [hid]
   change (WithConv.toConv (bc R' (WithConv.toConv (AlgHom.id R H)).ofConv)) ^ m = 1
   rw [pow_bc, h, ← convOne_bc]
+
+end S_HopfAlgebra_toConv_id_pow_eq_one_baseChange
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_toConv_id_pow_eq_one_baseChange.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w
+
+theorem HopfAlgebra.toConv_id_pow_eq_one_baseChange
+    {R : Type u} [CommRing R] (R' : Type w) [CommRing R'] [Algebra R R']
+    {H : Type v} [CommRing H] [HopfAlgebra R H] (m : ℕ)
+    (h : (WithConv.toConv (AlgHom.id R H)) ^ m = 1) :
+    (WithConv.toConv (AlgHom.id R' (TensorProduct R R' H))) ^ m = 1 := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_toConv_id_pow_eq_one_baseChange.solution
+
+end

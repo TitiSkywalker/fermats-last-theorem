@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_IsIntegrallyClosed_isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes
+public import P2M.Sol.S_IsIntegrallyClosed_isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

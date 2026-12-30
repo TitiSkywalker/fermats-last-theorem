@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
 public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-public import Theorems.Thm_Matrix_finrank_linearMap_mul_card_sq_eq_finrank_mul_finrank
+public import P2M.Sol.S_Matrix_finrank_linearMap_mul_card_sq_eq_finrank_mul_finrank
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -58,3 +60,26 @@ theorem solution
       _ = ∑ j, B (e j) * φ (B.repr (c i) (e j)) := by
           refine Finset.sum_congr rfl fun j _ => ?_
           rw [Algebra.smul_def, ← hφ, mul_comm]
+
+end S_RingHom_exists_eq_sum_mul_of_forall_sum_mul_eq_zero_of_forall_mem_range
+end P2MW
+end
+
+-- merged from Theorems/Thm_RingHom_exists_eq_sum_mul_of_forall_sum_mul_eq_zero_of_forall_mem_range.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem RingHom.exists_eq_sum_mul_of_forall_sum_mul_eq_zero_of_forall_mem_range
+    {k K : Type*} [Field k] [Field K] (φ : k →+* K) {X : Type*} {n : ℕ}
+    (f : Fin n → X → K) (hf : ∀ i x, f i x ∈ Set.range φ)
+    (c : Fin n → K) (hc : ∀ x, ∑ i, c i * f i x = 0) :
+    ∃ (m : ℕ) (d : Fin m → K) (v : Fin m → Fin n → k),
+      (∀ j x, ∑ i, φ (v j i) * f i x = 0) ∧ ∀ i, c i = ∑ j, d j * φ (v j i) := by p2m_exact_reverting @_root_.P2MW.S_RingHom_exists_eq_sum_mul_of_forall_sum_mul_eq_zero_of_forall_mem_range.solution
+
+end

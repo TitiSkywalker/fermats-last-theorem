@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_PeriodOf
 public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
 public import Theorems.Thm_ModularCurve_periodAlongOf_smul_sub_periodAlongOf_eq_periodOf
-public import Theorems.Thm_ModularCurve_exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty
+public import P2M.Sol.S_ModularCurve_exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

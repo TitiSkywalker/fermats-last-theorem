@@ -1,10 +1,13 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AdicCompletionGaloisAction
 public import Definitions.Def_AdicCompletionLocalRing
-public import Theorems.Thm_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
-public import Theorems.Thm_IsRegularLocalRing_isDomain
-public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+public import P2M.Sol.S_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
+public import P2M.Sol.S_IsRegularLocalRing_isDomain
+public import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -207,3 +210,28 @@ theorem solution {O : Type} [CommRing O] [IsRegularLocalRing O] (hdimO : ringKru
     exact map_mul _ _ _
   · show e.symm (algebraMap S SH b * x) = e.symm (algebraMap S SH b) * e.symm x
     exact map_mul _ _ _
+
+end S_AdicCompletion_exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two
+end P2MW
+end
+
+-- merged from Theorems/Thm_AdicCompletion_exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+open IsLocalRing
+open scoped AdicCompletion.GaloisAction
+
+theorem AdicCompletion.exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two {O : Type} [CommRing O] [IsRegularLocalRing O] (hdimO : ringKrullDim O = 2)
+    {C : Type} [CommRing C] [IsDomain C] (hCic : IsIntegrallyClosed C) [Algebra O C] [Module.Finite O C] [FaithfulSMul O C]
+    (𝔫 : Ideal C) [𝔫.IsMaximal] [𝔫.LiesOver (maximalIdeal O)] :
+    ∃ a b : AdicCompletion 𝔫 C, RingTheory.Sequence.IsRegular (AdicCompletion 𝔫 C) [a, b] := by p2m_exact_reverting @_root_.P2MW.S_AdicCompletion_exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two.solution
+
+end

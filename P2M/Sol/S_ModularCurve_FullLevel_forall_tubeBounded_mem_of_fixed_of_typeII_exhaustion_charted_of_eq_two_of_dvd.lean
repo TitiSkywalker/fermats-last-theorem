@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
 public import Definitions.Def_ModularCurve_SupersingularNodePlaces
-public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
+public import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

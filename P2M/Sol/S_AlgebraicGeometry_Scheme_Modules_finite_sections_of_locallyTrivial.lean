@@ -1,10 +1,13 @@
 module
+
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.Ideal.Span
 public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -254,3 +257,28 @@ theorem solution
     (U : X.affineOpens) :
     Module.Finite Γ(X, U.1) Γ(M, U.1) :=
   AlgebraicGeometry.Scheme.Modules.finite_sections_of_locallyTrivial' M htriv U
+
+end S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Modules.finite_sections_of_locallyTrivial
+    {X : Scheme.{u}} (M : X.Modules)
+    (htriv : ∀ x : X, ∃ (V : X.Opens), x ∈ V ∧
+      Nonempty ((Scheme.Modules.pullback V.ι).obj M ≅ SheafOfModules.unit V.toScheme.ringCatSheaf))
+    (U : X.affineOpens) :
+    Module.Finite Γ(X, U.1) Γ(M, U.1) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial.solution
+
+end

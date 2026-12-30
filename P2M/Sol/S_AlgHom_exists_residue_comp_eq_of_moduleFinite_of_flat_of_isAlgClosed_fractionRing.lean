@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -143,3 +145,25 @@ theorem solution
   rw [map_sub, sub_eq_zero, AlgHom.commutes, IsLocalRing.ResidueField.algebraMap_eq] at hk
   exact hk.symm
 
+end S_AlgHom_exists_residue_comp_eq_of_moduleFinite_of_flat_of_isAlgClosed_fractionRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgHom_exists_residue_comp_eq_of_moduleFinite_of_flat_of_isAlgClosed_fractionRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem AlgHom.exists_residue_comp_eq_of_moduleFinite_of_flat_of_isAlgClosed_fractionRing
+    (A : Type*) [CommRing A] [IsDomain A] [IsLocalRing A] [IsIntegrallyClosed A]
+    (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K] [IsAlgClosed K]
+    (H : Type*) [CommRing H] [Algebra A H] [Module.Finite A H] [Module.Flat A H]
+    (ψ : H →ₐ[A] IsLocalRing.ResidueField A) :
+    ∃ φ : H →ₐ[A] A, ∀ h : H, IsLocalRing.residue A (φ h) = ψ h := by p2m_exact_reverting @_root_.P2MW.S_AlgHom_exists_residue_comp_eq_of_moduleFinite_of_flat_of_isAlgClosed_fractionRing.solution
+
+end

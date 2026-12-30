@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
@@ -19,7 +20,6 @@ public import Mathlib.Algebra.FiveLemma
 public import Mathlib.Order.Hom.Set
 public import Mathlib.RingTheory.Nakayama
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.LinearAlgebra.Quotient.Basic
@@ -31,6 +31,7 @@ public import Mathlib.RingTheory.Ideal.Defs
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Tactic.Ring
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -2265,3 +2266,27 @@ theorem solution
     (hf : ∀ i, f i ∈ IsLocalRing.maximalIdeal P) :
     RingTheory.Sequence.IsWeaklyRegular M (List.ofFn f) :=
   Koszul.isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span M f y hy hyf hf
+
+end S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
+end P2MW
+end
+
+-- merged from Theorems/Thm_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+theorem RingTheory.Sequence.isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
+    {P : Type u} [CommRing P] [IsLocalRing P] [IsNoetherianRing P]
+    {M : Type v} [AddCommGroup M] [Module P M] [Module.Finite P M]
+    {n : ℕ} (f y : Fin n → P)
+    (hy : RingTheory.Sequence.IsWeaklyRegular M (List.ofFn y))
+    (hyf : ∀ k, y k ∈ Ideal.span (Set.range f))
+    (hf : ∀ i, f i ∈ IsLocalRing.maximalIdeal P) :
+    RingTheory.Sequence.IsWeaklyRegular M (List.ofFn f) := by p2m_exact_reverting @_root_.P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.solution
+
+end

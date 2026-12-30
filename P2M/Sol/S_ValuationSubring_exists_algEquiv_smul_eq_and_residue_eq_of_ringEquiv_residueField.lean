@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
 public import Definitions.Def_FLTPrelim_Ramification
 public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -379,3 +382,22 @@ theorem solution (p : ℕ) [Fact p.Prime] (A A' : ValuationSubring (AlgebraicClo
     congr 1
     rw [RingEquiv.symm_apply_eq]
     rfl
+
+end S_ValuationSubring_exists_algEquiv_smul_eq_and_residue_eq_of_ringEquiv_residueField
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_algEquiv_smul_eq_and_residue_eq_of_ringEquiv_residueField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
+attribute [-simp] FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq
+
+open scoped Pointwise in
+theorem ValuationSubring.exists_algEquiv_smul_eq_and_residue_eq_of_ringEquiv_residueField (p : ℕ) [Fact p.Prime] (A A' : ValuationSubring (AlgebraicClosure ℚ)) [CharP (IsLocalRing.ResidueField A) p] (e : IsLocalRing.ResidueField A' ≃+* IsLocalRing.ResidueField A) : ∃ τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, τ • A' = A ∧ ∀ (x : A') (y : A), (y : AlgebraicClosure ℚ) = τ (x : AlgebraicClosure ℚ) → IsLocalRing.residue A y = e (IsLocalRing.residue A' x) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_algEquiv_smul_eq_and_residue_eq_of_ringEquiv_residueField.solution
+
+end

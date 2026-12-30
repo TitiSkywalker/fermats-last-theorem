@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -42,3 +44,28 @@ theorem solution
     have hsplit : ρ (g * u) = ρ g + ρ g * N := by
       rw [map_mul, hN, mul_sub, mul_one, add_sub_cancel]
     rw [hsplit, map_add, htr, add_zero]
+
+end S_Representation_trace_mul_eq_trace_of_commute_of_pow_prime_pow_eq_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_Representation_trace_mul_eq_trace_of_commute_of_pow_prime_pow_eq_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory Module
+open scoped Classical
+
+theorem Representation.trace_mul_eq_trace_of_commute_of_pow_prime_pow_eq_one
+    {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [CharP k p] {G : Type} [Group G]
+    {V : Type} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
+    (ρ : Representation k G V) (g u : G) (hgu : Commute g u) (a : ℕ) (hu : u ^ p ^ a = 1) :
+    LinearMap.trace k V (ρ (g * u)) = LinearMap.trace k V (ρ g) := by p2m_exact_reverting @_root_.P2MW.S_Representation_trace_mul_eq_trace_of_commute_of_pow_prime_pow_eq_one.solution
+
+end

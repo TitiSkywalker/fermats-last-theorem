@@ -1,4 +1,5 @@
 module
+
 public import Definitions.Def_FieldTheory_RatAlgClosureGalois
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation
@@ -7,6 +8,8 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.Algebra.Lie.OfAssociative
 public import P2M.Util
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -109,3 +112,24 @@ theorem solution
     ∃ A : ValuationSubring (AlgebraicClosure ℚ), ∀ x : AlgebraicClosure ℚ,
       x ∈ A ↔ ∃ s : 𝓞 (AlgebraicClosure ℚ), s ∉ Qt ∧ ∃ a : 𝓞 (AlgebraicClosure ℚ), (s : AlgebraicClosure ℚ) * x = a :=
   ⟨C6P1T3a.valuationSubring Qt, fun _ => Iff.rfl⟩
+
+end S_NumberField_exists_valuationSubring_eq_localization
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_exists_valuationSubring_eq_localization.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] AlgebraicClosure.Rat.isGalois
+
+open scoped NumberField Pointwise
+theorem NumberField.exists_valuationSubring_eq_localization
+    (Qt : Ideal (𝓞 (AlgebraicClosure ℚ))) [Qt.IsMaximal] :
+    ∃ A : ValuationSubring (AlgebraicClosure ℚ), ∀ x : AlgebraicClosure ℚ,
+      x ∈ A ↔ ∃ s : 𝓞 (AlgebraicClosure ℚ), s ∉ Qt ∧ ∃ a : 𝓞 (AlgebraicClosure ℚ), (s : AlgebraicClosure ℚ) * x = a := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_valuationSubring_eq_localization.solution
+
+end

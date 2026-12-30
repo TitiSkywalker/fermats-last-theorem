@@ -8,7 +8,7 @@ public import Theorems.Thm_CuspForm_intLattice_fg
 public import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
 public import Theorems.Thm_CuspForm_HasIntegralStructure_eq_zero_of_forall_mem_intLattice
 public import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
-public import Theorems.Thm_E34D_exists_ringHom_algebraicClosure_ker_eq
+public import P2M.Sol.S_E34D_exists_ringHom_algebraicClosure_ker_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

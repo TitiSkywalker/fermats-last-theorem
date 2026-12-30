@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -49,3 +51,26 @@ theorem solution
   | smul r x _ h =>
       obtain ⟨t₁, h₁⟩ := h
       exact ⟨r • t₁, by rw [smul_comm, h₁, smul_assoc]⟩
+
+end S_exists_forall_pow_smul_eq_smul_of_forall_exists_smul_eq_smul
+end P2MW
+end
+
+-- merged from Theorems/Thm_exists_forall_pow_smul_eq_smul_of_forall_exists_smul_eq_smul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem exists_forall_pow_smul_eq_smul_of_forall_exists_smul_eq_smul
+    {R : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    (ϖ : R) (hϖ : Irreducible ϖ)
+    {A : Type} [CommRing A] [Algebra R A]
+    {M : Type} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
+    [Module.Finite R M]
+    (g : M) (hcyc : ∀ x : M, ∃ d : R, d ≠ 0 ∧ ∃ t : A, d • x = t • g) :
+    ∃ a : ℕ, ∀ x : M, ∃ t : A, ϖ ^ a • x = t • g := by p2m_exact_reverting @_root_.P2MW.S_exists_forall_pow_smul_eq_smul_of_forall_exists_smul_eq_smul.solution
+
+end

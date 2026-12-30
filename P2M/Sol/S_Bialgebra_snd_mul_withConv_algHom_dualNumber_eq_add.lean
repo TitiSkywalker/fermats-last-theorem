@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -48,3 +50,27 @@ theorem solution
     rw [TensorProduct.rid_tmul, map_smul, TrivSqZeroExt.snd_smul, smul_eq_mul, mul_comm]
     rfl
   rw [e₁, e₂, add_comm]
+
+end S_Bialgebra_snd_mul_withConv_algHom_dualNumber_eq_add
+end P2MW
+end
+
+-- merged from Theorems/Thm_Bialgebra_snd_mul_withConv_algHom_dualNumber_eq_add.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Bialgebra.snd_mul_withConv_algHom_dualNumber_eq_add
+    (k : Type) [CommRing k] (B : Type) [CommRing B] [Bialgebra k B]
+    (D₁ D₂ : B →ₐ[k] DualNumber k)
+    (h₁ : ∀ b : B, TrivSqZeroExt.fst (D₁ b) = Bialgebra.counitAlgHom k B b)
+    (h₂ : ∀ b : B, TrivSqZeroExt.fst (D₂ b) = Bialgebra.counitAlgHom k B b) (b : B) :
+    TrivSqZeroExt.snd (WithConv.ofConv (WithConv.toConv D₁ * WithConv.toConv D₂) b) =
+      TrivSqZeroExt.snd (D₁ b) + TrivSqZeroExt.snd (D₂ b) := by p2m_exact_reverting @_root_.P2MW.S_Bialgebra_snd_mul_withConv_algHom_dualNumber_eq_add.solution
+
+end

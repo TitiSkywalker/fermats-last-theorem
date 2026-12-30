@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_LinearMap_exists_forall_mem_pow_smul_top_of_range_le_pow_smul
+public import P2M.Sol.S_LinearMap_exists_forall_mem_pow_smul_top_of_range_le_pow_smul
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -113,3 +116,30 @@ theorem solution
     rw [LinearMap.comp_apply, ← LinearMap.comp_apply f π, ← hh, LinearMap.comp_apply]
     rfl
   rw [e1, e2, sub_zero, e3]
+
+end S_LinearMap_exists_forall_exists_mkQ_comp_eq_factor_comp
+end P2MW
+end
+
+-- merged from Theorems/Thm_LinearMap_exists_forall_exists_mkQ_comp_eq_factor_comp.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v w
+
+theorem LinearMap.exists_forall_exists_mkQ_comp_eq_factor_comp
+    {B : Type u} [CommRing B] [IsNoetherianRing B] (I : Ideal B)
+    {M : Type v} [AddCommGroup M] [Module B M] [Module.Finite B M]
+    {N : Type w} [AddCommGroup N] [Module B N] [Module.Finite B N] :
+    ∃ c : ℕ, ∀ (n : ℕ) (f : M →ₗ[B] N ⧸ (I ^ (n + c) • (⊤ : Submodule B N))),
+      ∃ g : M →ₗ[B] N,
+        (I ^ n • (⊤ : Submodule B N)).mkQ ∘ₗ g =
+          Submodule.factor (Submodule.smul_mono_left (Ideal.pow_le_pow_right (Nat.le_add_right n c))) ∘ₗ f := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_exists_forall_exists_mkQ_comp_eq_factor_comp.solution
+
+end

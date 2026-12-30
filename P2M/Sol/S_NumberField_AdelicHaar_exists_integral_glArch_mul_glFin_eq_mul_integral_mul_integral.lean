@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_NumberField_AdelicLevel
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 public import Theorems.Thm_NumberField_AdelicHaar_exists_map_adelicGLHaar_eq_smul_prod
 set_option backward.proofsInPublic true
 set_option Elab.async true

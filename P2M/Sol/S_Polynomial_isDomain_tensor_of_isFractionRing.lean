@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -63,3 +65,27 @@ theorem solution
     [Algebra F₀[X] κ] [IsFractionRing F₀[X] κ] [Algebra F₀ κ] [IsScalarTower F₀ F₀[X] κ]
     [Algebra F₀ k] : IsDomain (κ ⊗[F₀] k) :=
   Polynomial.isDomain_tensor_of_isFractionRing F₀ κ k
+
+end S_Polynomial_isDomain_tensor_of_isFractionRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_isDomain_tensor_of_isFractionRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open Polynomial
+open scoped TensorProduct
+
+universe u₁ u₂ u₃
+
+theorem Polynomial.isDomain_tensor_of_isFractionRing
+    (F₀ : Type u₁) (κ : Type u₂) (k : Type u₃) [Field F₀] [CommRing κ] [Field k]
+    [Algebra F₀[X] κ] [IsFractionRing F₀[X] κ] [Algebra F₀ κ] [IsScalarTower F₀ F₀[X] κ]
+    [Algebra F₀ k] : IsDomain (κ ⊗[F₀] k) := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_isDomain_tensor_of_isFractionRing.solution
+
+end

@@ -2,8 +2,8 @@ module
 public import Definitions.Def_ModularCurve_JqCoeff
 public import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
 public import Theorems.Thm_ModularCurve_StarBank_hassePolyDescent
-public import Theorems.Thm_ModularCurve_StarBank_eisInt_series
-public import Theorems.Thm_ModularCurve_StarBank_eisInt_not_dvd_num
+public import P2M.Sol.S_ModularCurve_StarBank_eisInt_series
+public import P2M.Sol.S_ModularCurve_StarBank_eisInt_not_dvd_num
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Algebra.CharP.Lemmas
 set_option backward.proofsInPublic true

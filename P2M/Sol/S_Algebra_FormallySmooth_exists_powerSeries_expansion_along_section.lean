@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -379,3 +381,30 @@ theorem solution
         PowerSeries.coeff k (θ a) = PowerSeries.coeff k p) := by
   obtain ⟨D, t₀, hD, ht₀, hDt, hgen⟩ := P2M.TadicPS.exists_data e he
   exact P2M.TadicPS.main e hD ht₀ hDt hgen
+
+end S_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+
+theorem Algebra.FormallySmooth.exists_powerSeries_expansion_along_section
+    {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A] [Algebra.FormallySmooth R A]
+    (e : A →ₐ[R] R) [Module.Free R (RingHom.ker e.toRingHom).Cotangent]
+    (he : Module.finrank R (RingHom.ker e.toRingHom).Cotangent = 1) :
+    ∃ θ : A →+* PowerSeries R,
+      (∀ r : R, θ (algebraMap R A r) = PowerSeries.C r) ∧
+      (∀ (n : ℕ) (a : A), (∀ k : ℕ, k < n → PowerSeries.coeff k (θ a) = 0) ↔
+        a ∈ RingHom.ker e.toRingHom ^ n) ∧
+      (∀ (n : ℕ) (p : PowerSeries R), ∃ a : A, ∀ k : ℕ, k < n →
+        PowerSeries.coeff k (θ a) = PowerSeries.coeff k p) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section.solution
+
+end

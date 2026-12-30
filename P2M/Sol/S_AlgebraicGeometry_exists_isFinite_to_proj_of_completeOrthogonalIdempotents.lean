@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -356,3 +358,31 @@ theorem solution
       IsOpenImmersion.isoOfRangeEq_hom_fac, hγ]
   rw [← MorphismProperty.cancel_left_of_respectsIso @IsFinite eiso.hom, hsnd]
   exact hι k
+
+end S_AlgebraicGeometry_exists_isFinite_to_proj_of_completeOrthogonalIdempotents
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isFinite_to_proj_of_completeOrthogonalIdempotents.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_isFinite_to_proj_of_completeOrthogonalIdempotents
+    {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) {m : ℕ} (e : Fin m → R)
+    (he : CompleteOrthogonalIdempotents e)
+    (hfin : ∀ i : Fin m, ∃ (A σ : Type u) (_ : CommRing A) (_ : SetLike σ A) (_ : AddSubgroupClass σ A) (𝒜 : ℕ → σ)
+      (_ : GradedRing 𝒜)
+      (ι : pullback f (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away (e i))))) ⟶ Proj 𝒜),
+      IsFinite ι) :
+    ∃ (A σ : Type u) (_ : CommRing A) (_ : SetLike σ A) (_ : AddSubgroupClass σ A) (𝒜 : ℕ → σ)
+      (_ : GradedRing 𝒜) (ι : X ⟶ Proj 𝒜), IsFinite ι := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isFinite_to_proj_of_completeOrthogonalIdempotents.solution
+
+end

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section
+public import P2M.Sol.S_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

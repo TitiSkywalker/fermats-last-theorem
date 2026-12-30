@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_Etale_existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
+public import P2M.Sol.S_Algebra_Etale_existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -142,3 +145,31 @@ theorem solution
     have := congrArg BialgHom.toAlgHom hg
     rw [Bialgebra.TensorProduct.map_toAlgHom, BialgHom.id_toAlgHom] at this
     exact this
+
+end S_Algebra_Etale_existsUnique_bialgHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_Etale_existsUnique_bialgHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u v w
+
+theorem Algebra.Etale.existsUnique_bialgHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
+    (R : Type u) [CommRing R] [HenselianLocalRing R]
+    (E : Type v) [CommRing E] [Bialgebra R E] [Module.Finite R E] [Algebra.Etale R E]
+    (C : Type w) [CommRing C] [Bialgebra R C] [Module.Finite R C]
+    (fbar : IsLocalRing.ResidueField R ⊗[R] E →ₐc[IsLocalRing.ResidueField R] IsLocalRing.ResidueField R ⊗[R] C) :
+    ∃! f : E →ₐc[R] C,
+      Bialgebra.TensorProduct.map (BialgHom.id (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField R)) f = fbar := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_existsUnique_bialgHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing.solution
+
+end

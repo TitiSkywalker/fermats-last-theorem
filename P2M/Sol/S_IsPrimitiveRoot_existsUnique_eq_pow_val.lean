@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -25,3 +27,22 @@ theorem solution
     have hv : (c' i).val = k i :=
       (hζ.pow_inj (ZMod.val_lt _) (hk i) h.symm)
     rw [← hv, ZMod.natCast_zmod_val]
+
+end S_IsPrimitiveRoot_existsUnique_eq_pow_val
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsPrimitiveRoot_existsUnique_eq_pow_val.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+theorem IsPrimitiveRoot.existsUnique_eq_pow_val
+    {R ι : Type*} [CommRing R] [IsDomain R] {ζ : Rˣ} {p : ℕ} [NeZero p] (hζ : IsPrimitiveRoot ζ p) (f : ι → Rˣ) (hf : ∀ i, f i ^ p = 1) :
+    ∃! c : ι → ZMod p, ∀ i, f i = ζ ^ (c i).val := by p2m_exact_reverting @_root_.P2MW.S_IsPrimitiveRoot_existsUnique_eq_pow_val.solution
+
+end

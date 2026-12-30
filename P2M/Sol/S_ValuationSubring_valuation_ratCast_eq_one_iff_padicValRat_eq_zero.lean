@@ -1,7 +1,11 @@
 module
+
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
-public import Theorems.Thm_ValuationSubring_valuation_ratCast_eq_zpow_padicValRat
+public import P2M.Sol.S_ValuationSubring_valuation_ratCast_eq_zpow_padicValRat
+public import Mathlib
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -48,3 +52,21 @@ theorem solution {K : Type*} [Field K] [CharZero K]
     (Valuation.ne_zero_iff _).mpr (by exact_mod_cast hq.ne_zero)
   rw [ValuationSubring.valuation_ratCast_eq_zpow_padicValRat A hq hA hr]
   exact (zpow_facts hq0 hA _).2.1
+
+end S_ValuationSubring_valuation_ratCast_eq_one_iff_padicValRat_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_valuation_ratCast_eq_one_iff_padicValRat_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationSubring.valuation_ratCast_eq_one_iff_padicValRat_eq_zero {K : Type*} [Field K]
+    [CharZero K] (A : ValuationSubring K) {q : ℕ} (hq : q.Prime) (hA : A.valuation (q : K) < 1)
+    {r : ℚ} (hr : r ≠ 0) : A.valuation (r : K) = 1 ↔ padicValRat q r = 0 := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_valuation_ratCast_eq_one_iff_padicValRat_eq_zero.solution
+
+end

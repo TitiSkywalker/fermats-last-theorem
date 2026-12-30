@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-public import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
+public import P2M.Sol.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

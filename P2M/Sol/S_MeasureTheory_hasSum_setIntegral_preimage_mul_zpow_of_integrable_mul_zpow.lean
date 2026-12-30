@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -116,3 +118,31 @@ theorem solution
       have hn : E ω = n := hω
       simp only [hn]
     rw [this, integral_mul_const]
+
+end S_MeasureTheory_hasSum_setIntegral_preimage_mul_zpow_of_integrable_mul_zpow
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_hasSum_setIntegral_preimage_mul_zpow_of_integrable_mul_zpow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.hasSum_setIntegral_preimage_mul_zpow_of_integrable_mul_zpow
+    {Ω : Type*} [MeasurableSpace Ω] (ρ : Measure Ω) (E : Ω → ℤ) (hE : Measurable E)
+    (G : Ω → ℂ) {r : ℝ} (hr : 0 < r)
+    (hG : Integrable (fun ω => G ω * (r : ℂ) ^ E ω) ρ) :
+    HasSum (fun n : ℤ => (∫ ω in E ⁻¹' {n}, ‖G ω‖ ∂ρ) * r ^ n) (∫ ω, ‖G ω‖ * r ^ E ω ∂ρ) ∧
+    (Summable fun n : ℤ => ‖∫ ω in E ⁻¹' {n}, G ω ∂ρ‖ * r ^ n) ∧
+    ∀ Y : ℂ, ‖Y‖ = r →
+      Integrable (fun ω => G ω * Y ^ E ω) ρ ∧
+      HasSum (fun n : ℤ => (∫ ω in E ⁻¹' {n}, G ω ∂ρ) * Y ^ n) (∫ ω, G ω * Y ^ E ω ∂ρ) := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_hasSum_setIntegral_preimage_mul_zpow_of_integrable_mul_zpow.solution
+
+end

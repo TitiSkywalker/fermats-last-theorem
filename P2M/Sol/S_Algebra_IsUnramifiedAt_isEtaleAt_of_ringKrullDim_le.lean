@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+public import P2M.Sol.S_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -217,3 +220,26 @@ theorem solution
     (hdim : ringKrullDim (Localization.AtPrime (q.under R)) ≤ ringKrullDim (Localization.AtPrime q)) :
     Algebra.IsEtaleAt R q ∧ Module.Flat R (Localization.AtPrime q) :=
   FlatUnramEngine.isEtaleAt_and_flat R S q hdim
+
+end S_Algebra_IsUnramifiedAt_isEtaleAt_of_ringKrullDim_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_IsUnramifiedAt_isEtaleAt_of_ringKrullDim_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+
+theorem Algebra.IsUnramifiedAt.isEtaleAt_of_ringKrullDim_le
+    (R : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
+    (S : Type v) [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
+    (q : Ideal S) [q.IsPrime] [Algebra.IsUnramifiedAt R q]
+    (hdim : ringKrullDim (Localization.AtPrime (q.under R)) ≤ ringKrullDim (Localization.AtPrime q)) :
+    Algebra.IsEtaleAt R q ∧ Module.Flat R (Localization.AtPrime q) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_IsUnramifiedAt_isEtaleAt_of_ringKrullDim_le.solution
+
+end

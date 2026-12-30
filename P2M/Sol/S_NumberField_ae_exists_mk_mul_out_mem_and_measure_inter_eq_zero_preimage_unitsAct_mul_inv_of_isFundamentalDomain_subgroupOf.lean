@@ -5,7 +5,7 @@ public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_HaarQuotient
 public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
 public import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
+public import P2M.Sol.S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

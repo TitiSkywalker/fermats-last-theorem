@@ -4,7 +4,7 @@ public import Definitions.Def_AutomorphicForm_ArchKFinite
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Algebra.Algebra.Operations
-public import Theorems.Thm_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
+public import P2M.Sol.S_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-public import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_forall_quotient_mk_comp_surjective_of_forall_ker_eq_pow
+public import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+public import P2M.Sol.S_AdicCompletion_exists_ringEquiv_of_forall_quotient_mk_comp_surjective_of_forall_ker_eq_pow
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -153,3 +156,29 @@ theorem solution
     have h2 : e.symm.toRingHom.Flat := RingHom.Flat.of_bijective e.symm.bijective
     have h3 : f.Flat := RingHom.Flat.comp h1 h2
     exact h3
+
+end S_AdicCompletion_exists_ringHom_comp_algebraMap_eq_and_flat_of_flat_of_finiteType
+end P2MW
+end
+
+-- merged from Theorems/Thm_AdicCompletion_exists_ringHom_comp_algebraMap_eq_and_flat_of_flat_of_finiteType.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem AdicCompletion.exists_ringHom_comp_algebraMap_eq_and_flat_of_flat_of_finiteType
+    {B₀ : Type u} [CommRing B₀] [IsNoetherianRing B₀] {B : Type u} [CommRing B] [Algebra B₀ B]
+    [Module.Flat B₀ B] [Algebra.FiniteType B₀ B] (I₀ : Ideal B₀) :
+    ∃ f : AdicCompletion I₀ B₀ →+* AdicCompletion (I₀.map (algebraMap B₀ B)) B,
+      (∀ b : B₀, f (algebraMap B₀ (AdicCompletion I₀ B₀) b)
+        = algebraMap B (AdicCompletion (I₀.map (algebraMap B₀ B)) B) (algebraMap B₀ B b)) ∧
+      (letI := f.toAlgebra; Module.Flat (AdicCompletion I₀ B₀) (AdicCompletion (I₀.map (algebraMap B₀ B)) B)) := by p2m_exact_reverting @_root_.P2MW.S_AdicCompletion_exists_ringHom_comp_algebraMap_eq_and_flat_of_flat_of_finiteType.solution
+
+end

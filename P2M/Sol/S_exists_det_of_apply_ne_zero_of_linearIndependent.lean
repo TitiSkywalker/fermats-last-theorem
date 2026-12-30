@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -80,3 +82,24 @@ theorem solution
     (f : ι → X → 𝕜) (hf : LinearIndependent 𝕜 f) :
     ∃ x : ι → X, (Matrix.of fun i j : ι => f j (x i)).det ≠ 0 :=
   KcUnisolvence.exists_det_ne_zero_fintype f hf
+
+end S_exists_det_of_apply_ne_zero_of_linearIndependent
+end P2MW
+end
+
+-- merged from Theorems/Thm_exists_det_of_apply_ne_zero_of_linearIndependent.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem exists_det_of_apply_ne_zero_of_linearIndependent
+    {𝕜 : Type*} [Field 𝕜] {X : Type*} {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (f : ι → X → 𝕜) (hf : LinearIndependent 𝕜 f) :
+    ∃ x : ι → X, (Matrix.of fun i j : ι => f j (x i)).det ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_exists_det_of_apply_ne_zero_of_linearIndependent.solution
+
+end

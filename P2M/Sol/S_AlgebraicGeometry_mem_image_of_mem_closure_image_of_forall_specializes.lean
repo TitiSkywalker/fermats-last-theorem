@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes
+public import P2M.Sol.S_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

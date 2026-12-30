@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_IsInvariant_isDiscreteValuationRing_localization_atPrime_of_forall_isMaximal
-public import Theorems.Thm_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
-public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
+public import P2M.Sol.S_Algebra_IsInvariant_isDiscreteValuationRing_localization_atPrime_of_forall_isMaximal
+public import P2M.Sol.S_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
+public import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
 public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_of_forall_isRegularLocalRing_of_isAlgClosed
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -108,3 +111,31 @@ theorem solution
   refine ⟨inferInstance, ?_⟩
   rw [IsDiscreteValuationRing.ringKrullDim_eq_one]
   norm_num
+
+end S_AlgebraicGeometry_smoothOfRelativeDimension_one_SpecMap_of_isInvariant_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_smoothOfRelativeDimension_one_SpecMap_of_isInvariant_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.smoothOfRelativeDimension_one_SpecMap_of_isInvariant_of_isAlgClosed
+    {k S A : Type u} [Field k] [IsAlgClosed k] [CommRing S] [CommRing A]
+    [Algebra k S] [Algebra k A] [Algebra S A] [IsScalarTower k S A] [FaithfulSMul S A]
+    (G : Type u) [Group G] [Fintype G] [MulSemiringAction G A] [SMulCommClass G k A] [SMulCommClass G S A]
+    [Algebra.IsInvariant S A G]
+    [SmoothOfRelativeDimension 1 (Spec.map (CommRingCat.ofHom (algebraMap k A)))] :
+    SmoothOfRelativeDimension 1 (Spec.map (CommRingCat.ofHom (algebraMap k S))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_smoothOfRelativeDimension_one_SpecMap_of_isInvariant_of_isAlgClosed.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_PDivisibleGroup_Dimension
-public import Theorems.Thm_HopfAlgebra_formallyUnramified_of_isIdempotentElem_ker_counit
+public import P2M.Sol.S_HopfAlgebra_formallyUnramified_of_isIdempotentElem_ker_counit
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

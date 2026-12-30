@@ -6,7 +6,7 @@ public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
 public import Definitions.Def_CerednikDrinfeld_QMFineModuli
 
-public import Theorems.Thm_Complex_contDiffOn_one_of_differentiableOn_pi
+public import P2M.Sol.S_Complex_contDiffOn_one_of_differentiableOn_pi
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

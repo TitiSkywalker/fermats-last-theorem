@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_IgusaScheme
-public import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+public import P2M.Sol.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
 public import Theorems.Thm_ModularCurve_IgusaScheme_isIntegral_pullback_igusaTo_of_charP
 public import Theorems.Thm_ModularCurve_IgusaScheme_isProper_and_smooth_and_geometricallyIntegral
 set_option backward.proofsInPublic true

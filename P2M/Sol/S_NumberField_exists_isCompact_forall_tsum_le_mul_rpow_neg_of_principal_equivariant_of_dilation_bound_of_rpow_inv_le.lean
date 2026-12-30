@@ -6,7 +6,7 @@ public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_forall_eq_principal_mul_balanced_mul
-public import Theorems.Thm_NumberField_mixedEmbedding_exists_forall_tsum_fractionalIdeal_weight_le_rpow_neg
+public import P2M.Sol.S_NumberField_mixedEmbedding_exists_forall_tsum_fractionalIdeal_weight_le_rpow_neg
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

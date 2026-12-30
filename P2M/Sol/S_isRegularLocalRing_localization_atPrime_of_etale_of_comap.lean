@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -87,5 +89,27 @@ theorem solution
         exact_mod_cast le_self_add
     _ = ringKrullDim (Localization.AtPrime q) :=
         IsLocalRing.maximalIdeal_height_eq_ringKrullDim
+
+end
+
+end S_isRegularLocalRing_localization_atPrime_of_etale_of_comap
+end P2MW
+end
+
+-- merged from Theorems/Thm_isRegularLocalRing_localization_atPrime_of_etale_of_comap.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem isRegularLocalRing_localization_atPrime_of_etale_of_comap
+    (A B : Type*) [CommRing A] [CommRing B] [Algebra A B] [Algebra.Etale A B]
+    (q : Ideal B) [q.IsPrime]
+    (hreg : IsRegularLocalRing (Localization.AtPrime (q.comap (algebraMap A B)))) :
+    IsRegularLocalRing (Localization.AtPrime q) := by p2m_exact_reverting @_root_.P2MW.S_isRegularLocalRing_localization_atPrime_of_etale_of_comap.solution
 
 end

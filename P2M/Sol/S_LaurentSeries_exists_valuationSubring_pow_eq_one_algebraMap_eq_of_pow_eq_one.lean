@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
+public import P2M.Sol.S_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -78,3 +81,25 @@ theorem solution
     rw [this]
     have h1 : algebraMap k₀ (PowerSeries k₀) c = PowerSeries.C c := by simp
     rw [HahnSeries.algebraMap_apply', h1, HahnSeries.ofPowerSeries_C]
+
+end S_LaurentSeries_exists_valuationSubring_pow_eq_one_algebraMap_eq_of_pow_eq_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_LaurentSeries_exists_valuationSubring_pow_eq_one_algebraMap_eq_of_pow_eq_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem LaurentSeries.exists_valuationSubring_pow_eq_one_algebraMap_eq_of_pow_eq_one
+    {k₀ : Type*} [Field k₀] (K : IntermediateField k₀ (LaurentSeries k₀))
+    (A₀ : ValuationSubring k₀) [Algebra A₀ K] [IsScalarTower A₀ k₀ K]
+    {n : ℕ} (hn : n ≠ 0) (ζ : K) (hζ : ζ ^ n = 1) :
+    ∃ a : A₀, a ^ n = 1 ∧ algebraMap A₀ K a = ζ := by p2m_exact_reverting @_root_.P2MW.S_LaurentSeries_exists_valuationSubring_pow_eq_one_algebraMap_eq_of_pow_eq_one.solution
+
+end

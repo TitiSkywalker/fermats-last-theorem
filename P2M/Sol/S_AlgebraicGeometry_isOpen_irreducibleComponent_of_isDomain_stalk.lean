@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -104,3 +106,27 @@ theorem solution
     {X : Scheme.{u}} [IsLocallyNoetherian X] (hX : ∀ x : X, IsDomain (X.presheaf.stalk x)) (x : X) :
     IsOpen (irreducibleComponent x) ∧ ∀ Z ∈ irreducibleComponents X, x ∈ Z → Z = irreducibleComponent x :=
   FltWs29.C2.main hX x
+
+end S_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.isOpen_irreducibleComponent_of_isDomain_stalk
+    {X : Scheme.{u}} [IsLocallyNoetherian X] (hX : ∀ x : X, IsDomain (X.presheaf.stalk x)) (x : X) :
+    IsOpen (irreducibleComponent x) ∧ ∀ Z ∈ irreducibleComponents X, x ∈ Z → Z = irreducibleComponent x := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk.solution
+
+end

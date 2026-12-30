@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_DRModelPackage
-public import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_ringKrullDim_stalk_eq
-public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
+public import P2M.Sol.S_AlgebraicGeometry_IsOpenImmersion_ringKrullDim_stalk_eq
+public import P2M.Sol.S_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

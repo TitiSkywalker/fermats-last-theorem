@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_Order
 public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
-public import Theorems.Thm_QuaternionAlgebra_commute_iff_exists_eq_smul_one_add_smul
+public import P2M.Sol.S_QuaternionAlgebra_commute_iff_exists_eq_smul_one_add_smul
 public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true

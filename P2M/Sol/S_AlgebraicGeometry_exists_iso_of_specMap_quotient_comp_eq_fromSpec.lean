@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-public import Theorems.Thm_AlgHom_bijective_and_comap_eq_of_forall_sub_mem_map_of_mul_eq_bot
+public import P2M.Sol.S_AlgHom_bijective_and_comap_eq_of_forall_sub_mem_map_of_mul_eq_bot
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

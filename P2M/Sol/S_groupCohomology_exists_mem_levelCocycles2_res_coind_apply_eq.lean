@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_GroupCohomology_ContinuousH2
 public import Definitions.Def_GroupCohomology_ContinuousH2Map
 public import Definitions.Def_GroupCohomology_LevelSubgroup
-public import Theorems.Thm_Rep_exists_res_coind_linearEquiv_coind_comap
+public import P2M.Sol.S_Rep_exists_res_coind_linearEquiv_coind_comap
 public import Theorems.Thm_groupCohomology_exists_coind_mem_levelCocycles2_eval_one_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_Module_projective_of_isReduced_of_finrank_fiber_const
+public import P2M.Sol.S_Module_projective_of_isReduced_of_finrank_fiber_const
 public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
 public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.RingTheory.LocalRing.Basic

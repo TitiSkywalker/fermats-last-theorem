@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_TaylorWiles_CyclotomicChar
-public import Theorems.Thm_MonoidHom_exists_mem_trace_sq_ne_four_mul_det_of_isCyclic_quotient
+public import P2M.Sol.S_MonoidHom_exists_mem_trace_sq_ne_four_mul_det_of_isCyclic_quotient
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_C8Character
-public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_SylowH
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

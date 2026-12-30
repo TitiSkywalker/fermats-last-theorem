@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_IgusaScheme
 public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-public import Theorems.Thm_Subalgebra_isDomain_and_isIntegrallyClosed_tensor_of_isReduced_fibre
+public import P2M.Sol.S_Subalgebra_isDomain_and_isIntegrallyClosed_tensor_of_isReduced_fibre
 public import Theorems.Thm_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor
 set_option backward.proofsInPublic true
 set_option Elab.async true

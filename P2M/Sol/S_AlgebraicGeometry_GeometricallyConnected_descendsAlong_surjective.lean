@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -55,3 +57,24 @@ theorem solution :
     rw [← pullbackSymmetry_hom_comp_fst]
     exact (MorphismProperty.cancel_left_of_respectsIso @GeometricallyConnected _ _).mpr hfst
   exact AlgebraicGeometry.GeometricallyConnectedDescentAux.geometricallyConnected_of_pullback_snd g f
+
+end S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory MorphismProperty AlgebraicGeometry
+
+theorem AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective :
+    DescendsAlong (@GeometricallyConnected : MorphismProperty Scheme.{u}) @Surjective := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective.solution
+
+end

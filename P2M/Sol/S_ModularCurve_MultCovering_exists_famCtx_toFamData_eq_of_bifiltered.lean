@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_MultCoveringCharts
 public import Definitions.Def_ModularCurve_MultCoveringFamily
-public import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
+public import P2M.Sol.S_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
 public import Theorems.Thm_ModularCurve_MultCovering_hasseExp_zero
 public import Theorems.Thm_ModularCurve_MultCovering_one_le_hasseExp
 set_option backward.proofsInPublic true

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic
+public import P2M.Sol.S_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -22,3 +24,22 @@ theorem solution
   rw [← h1, UniformSpace.Completion.norm_coe, WithAbs.norm_eq_apply_ofAbs, h2]
   exact hv.apply_natCast_le_one
 
+end S_AbsoluteValue_Completion_isUltrametricDist_of_isNonarchimedean
+end P2MW
+end
+
+-- merged from Theorems/Thm_AbsoluteValue_Completion_isUltrametricDist_of_isNonarchimedean.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem AbsoluteValue.Completion.isUltrametricDist_of_isNonarchimedean
+    {K : Type*} [Field K] (v : AbsoluteValue K ℝ) (hv : IsNonarchimedean v) :
+    IsUltrametricDist v.Completion := by p2m_exact_reverting @_root_.P2MW.S_AbsoluteValue_Completion_isUltrametricDist_of_isNonarchimedean.solution
+
+end

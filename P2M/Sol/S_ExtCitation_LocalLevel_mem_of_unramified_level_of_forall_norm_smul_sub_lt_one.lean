@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
 public import Definitions.Def_ExtCitation_LocalLevelResidues
 public import Definitions.Def_GroupCohomology_CyclicCarry
 public import Theorems.Thm_ExtCitation_LocalLevel_exists_relative_ramification_inertia_Rw
 public import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -607,3 +610,32 @@ theorem solution (q : ℕ) [Fact q.Prime]
     calc ‖(π : PadicAlgCl q)‖ = ‖(π : PadicAlgCl q)‖ ^ 2 * ‖((r : M) : PadicAlgCl q)‖ := hnorm
       _ ≤ ‖(π : PadicAlgCl q)‖ ^ 2 := mul_le_of_le_one_right (pow_nonneg (norm_nonneg _) 2) hr1
   nlinarith [hπpos, hπ1, hle2]
+
+end S_ExtCitation_LocalLevel_mem_of_unramified_level_of_forall_norm_smul_sub_lt_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_ExtCitation_LocalLevel_mem_of_unramified_level_of_forall_norm_smul_sub_lt_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+open CategoryTheory groupCohomology ExtCitation.LocalLevel
+
+theorem ExtCitation.LocalLevel.mem_of_unramified_level_of_forall_norm_smul_sub_lt_one (q : ℕ) [Fact q.Prime]
+    (L : IntermediateField ℚ_[q] (PadicAlgCl q)) [FiniteDimensional ℚ_[q] L]
+    (G : Type) [Group G] [Finite G] [MulSemiringAction G L] [FaithfulSMul G L]
+    (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] L x = algebraMap ℚ_[q] L x)
+    (N : Subgroup G) [N.Normal]
+    (π : L) (hπG : ∀ g : G, g • π = π) (hπ1 : ‖(π : PadicAlgCl q)‖ < 1)
+    (hπmax : ∀ y : L, (∀ n ∈ N, n • y = y) → ‖(y : PadicAlgCl q)‖ < 1 → ‖(y : PadicAlgCl q)‖ ≤ ‖(π : PadicAlgCl q)‖)
+    (g : G) (hg : ∀ x : L, (∀ n ∈ N, n • x = x) → ‖(x : PadicAlgCl q)‖ ≤ 1 →
+      ‖((g • x : L) : PadicAlgCl q) - (x : PadicAlgCl q)‖ < 1) :
+    g ∈ N := by p2m_exact_reverting @_root_.P2MW.S_ExtCitation_LocalLevel_mem_of_unramified_level_of_forall_norm_smul_sub_lt_one.solution
+
+end

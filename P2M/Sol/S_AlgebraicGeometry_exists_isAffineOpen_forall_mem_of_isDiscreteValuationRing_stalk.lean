@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+public import P2M.Sol.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -968,3 +971,29 @@ theorem solution
     (S : Finset X) (hS : ∀ x ∈ S, IsDiscreteValuationRing (X.presheaf.stalk x)) :
     ∃ U : X.Opens, IsAffineOpen U ∧ ∀ x ∈ S, x ∈ U :=
   BLR644.main f S hS
+
+end S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isDiscreteValuationRing_stalk
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isDiscreteValuationRing_stalk.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_isDiscreteValuationRing_stalk
+    {R : Type u} [CommRing R] {X : Scheme.{u}} [IsIntegral X]
+    (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteType f] [IsSeparated f]
+    (S : Finset X) (hS : ∀ x ∈ S, IsDiscreteValuationRing (X.presheaf.stalk x)) :
+    ∃ U : X.Opens, IsAffineOpen U ∧ ∀ x ∈ S, x ∈ U := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isDiscreteValuationRing_stalk.solution
+
+end

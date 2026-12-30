@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_TaylorWiles_Primes
-public import Theorems.Thm_Matrix_trace_pow_eq_sum_pow
+public import P2M.Sol.S_Matrix_trace_pow_eq_sum_pow
 public import Mathlib.Tactic.LinearCombination
 set_option backward.proofsInPublic true
 set_option Elab.async true

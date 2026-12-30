@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
 public import Theorems.Thm_AlgebraicGeometry_exists_affine_weilRestriction_forall_existsUnique
-public import Theorems.Thm_AlgebraicGeometry_isOpen_setOf_forall_preimage_mem_of_universallyClosed
+public import P2M.Sol.S_AlgebraicGeometry_isOpen_setOf_forall_preimage_mem_of_universallyClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

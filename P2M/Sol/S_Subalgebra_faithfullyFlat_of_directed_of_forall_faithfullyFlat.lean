@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -177,3 +179,30 @@ theorem solution
       simp [m']
     rw [this]
     exact I.sum_mem fun t _ => I.mul_mem_left _ (hmI t)
+
+end S_Subalgebra_faithfullyFlat_of_directed_of_forall_faithfullyFlat
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subalgebra_faithfullyFlat_of_directed_of_forall_faithfullyFlat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u v w
+
+theorem Subalgebra.faithfullyFlat_of_directed_of_forall_faithfullyFlat
+    {k : Type u} [Field k] {H : Type v} [CommRing H] [Algebra k H] (K : Subalgebra k H)
+    {ι : Type w} [Nonempty ι] (F : ι → Subalgebra k H) (hdir : Directed (· ≤ ·) F)
+    (hle : ∀ i, F i ≤ K) (hcov : ∀ x ∈ K, ∃ i, x ∈ F i)
+    (hff : ∀ i, Module.FaithfullyFlat ↥(F i) H) :
+    Module.FaithfullyFlat ↥K H := by p2m_exact_reverting @_root_.P2MW.S_Subalgebra_faithfullyFlat_of_directed_of_forall_faithfullyFlat.solution
+
+end

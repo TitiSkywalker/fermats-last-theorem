@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.RingTheory.Valuation.ValuationSubring
@@ -7,6 +8,10 @@ public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.FieldSimp
 public import Definitions.Def_FLTPrelim_GaloisRep
 public import P2M.Util
+public import Mathlib
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_Ramification
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -187,3 +192,32 @@ theorem solution
       A.valuation (((y - y₀) / (x - x₀)) ^ 2 + (W.a₁ : AlgebraicClosure ℚ) * ((y - y₀) / (x - x₀))
         - ((W.a₂ : AlgebraicClosure ℚ) + 3 * x₀)) < 1 :=
   S04_n_slope W A hx₀ hy₀ hFy hFx h hX hsh
+
+end S_WeierstrassCurve_slope_mem_of_shallow
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_slope_mem_of_shallow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
+theorem WeierstrassCurve.slope_mem_of_shallow
+    (W : WeierstrassCurve ℤ) (A : ValuationSubring (AlgebraicClosure ℚ))
+    {x₀ y₀ : AlgebraicClosure ℚ} (hx₀ : x₀ ∈ A) (hy₀ : y₀ ∈ A)
+    (hFy : 2 * y₀ + (W.a₁ : AlgebraicClosure ℚ) * x₀ + W.a₃ = 0)
+    (hFx : (W.a₁ : AlgebraicClosure ℚ) * y₀ = 3 * x₀ ^ 2 + 2 * W.a₂ * x₀ + W.a₄)
+    {x y : AlgebraicClosure ℚ}
+    (h : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).toAffine.Nonsingular x y)
+    (hX : A.valuation (x - x₀) < 1)
+    (hsh : A.valuation (y₀ ^ 2 + W.a₁ * x₀ * y₀ + W.a₃ * y₀
+      - (x₀ ^ 3 + W.a₂ * x₀ ^ 2 + W.a₄ * x₀ + W.a₆)) < A.valuation (x - x₀) ^ 2) :
+    (y - y₀) / (x - x₀) ∈ A ∧ A.valuation (y - y₀) < 1 ∧
+      A.valuation (((y - y₀) / (x - x₀)) ^ 2 + (W.a₁ : AlgebraicClosure ℚ) * ((y - y₀) / (x - x₀))
+        - ((W.a₂ : AlgebraicClosure ℚ) + 3 * x₀)) < 1 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_slope_mem_of_shallow.solution
+
+end

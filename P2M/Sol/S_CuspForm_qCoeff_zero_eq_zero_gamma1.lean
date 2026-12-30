@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_FLTPrelim_Modularity
-public import Theorems.Thm_CongruenceSubgroup_isCusp_infty_gamma1_mapGL
+public import P2M.Sol.S_CongruenceSubgroup_isCusp_infty_gamma1_mapGL
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

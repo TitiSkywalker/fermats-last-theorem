@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -497,3 +499,26 @@ theorem solution {k G V V₂ : Type*} [Field k] [Group G]
     (hdet : ∀ g, LinearMap.det (ρ₁ g) = LinearMap.det (ρ₂ g)) :
     ∀ W : Submodule k V₂, (∀ g, ∀ v ∈ W, ρ₂ g v ∈ W) → W = ⊥ ∨ W = ⊤ :=
   BrauerNesbitt.no_stable_line_of_trace_eq_of_det_eq ρ₁ ρ₂ hfr₁ hfr₂ hirr htr hdet
+
+end S_Representation_stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible
+end P2MW
+end
+
+-- merged from Theorems/Thm_Representation_stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Representation.stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible {k G V V₂ : Type*} [Field k] [Group G]
+    [AddCommGroup V] [Module k V] [AddCommGroup V₂] [Module k V₂]
+    (ρ₁ : Representation k G V) (ρ₂ : Representation k G V₂)
+    (hfr₁ : Module.finrank k V = 2) (hfr₂ : Module.finrank k V₂ = 2)
+    (hirr : ∀ W : Submodule k V, (∀ g, ∀ v ∈ W, ρ₁ g v ∈ W) → W = ⊥ ∨ W = ⊤)
+    (htr : ∀ g, LinearMap.trace k V (ρ₁ g) = LinearMap.trace k V₂ (ρ₂ g))
+    (hdet : ∀ g, LinearMap.det (ρ₁ g) = LinearMap.det (ρ₂ g)) :
+    ∀ W : Submodule k V₂, (∀ g, ∀ v ∈ W, ρ₂ g v ∈ W) → W = ⊥ ∨ W = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_Representation_stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible.solution
+
+end

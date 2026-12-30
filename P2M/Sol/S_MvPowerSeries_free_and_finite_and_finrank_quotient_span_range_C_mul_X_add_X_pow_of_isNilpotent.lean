@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -565,3 +567,35 @@ theorem solution
   refine ⟨Module.Free.of_equiv (boxEquiv hn), Module.Finite.equiv (boxEquiv hn), ?_⟩
   rw [← (boxEquiv hn).finrank_eq, Module.finrank_fintype_fun_eq_card, Fintype.card_pi]
   simp only [Fintype.card_fin]
+
+end S_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_C_mul_X_add_X_pow_of_isNilpotent
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_C_mul_X_add_X_pow_of_isNilpotent.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem MvPowerSeries.free_and_finite_and_finrank_quotient_span_range_C_mul_X_add_X_pow_of_isNilpotent
+    (R : Type u) [CommRing R] [Nontrivial R] (g : ℕ) (N : Fin g → ℕ) (c : Fin g → R)
+    (hc : ∀ i, IsNilpotent (c i)) :
+    Module.Free R (MvPowerSeries (Fin g) R ⧸
+        Ideal.span (Set.range fun i : Fin g =>
+          MvPowerSeries.C (c i) * MvPowerSeries.X i + (MvPowerSeries.X i : MvPowerSeries (Fin g) R) ^ N i)) ∧
+      Module.Finite R (MvPowerSeries (Fin g) R ⧸
+        Ideal.span (Set.range fun i : Fin g =>
+          MvPowerSeries.C (c i) * MvPowerSeries.X i + (MvPowerSeries.X i : MvPowerSeries (Fin g) R) ^ N i)) ∧
+      Module.finrank R (MvPowerSeries (Fin g) R ⧸
+        Ideal.span (Set.range fun i : Fin g =>
+          MvPowerSeries.C (c i) * MvPowerSeries.X i + (MvPowerSeries.X i : MvPowerSeries (Fin g) R) ^ N i))
+          = ∏ i, N i := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_C_mul_X_add_X_pow_of_isNilpotent.solution
+
+end

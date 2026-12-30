@@ -1,10 +1,16 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Tactic.LinearCombination
 public import P2M.Util
+public import Mathlib
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -71,3 +77,30 @@ theorem solution
       rw [hcube]; exact h432
     rw [A.valuation.map_sub_eq_of_lt_left hlt, hcube]
   rw [key, map_mul, hunit, mul_one]
+
+end S_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
+theorem WeierstrassCurve.valuation_discriminant_eq_of_criticalCentre
+    (W : WeierstrassCurve ℤ) (A : ValuationSubring (AlgebraicClosure ℚ))
+    {x₀ y₀ : AlgebraicClosure ℚ} (hx₀ : x₀ ∈ A) (hy₀ : y₀ ∈ A)
+    (hFy : 2 * y₀ + (W.a₁ : AlgebraicClosure ℚ) * x₀ + W.a₃ = 0)
+    (hFx : (W.a₁ : AlgebraicClosure ℚ) * y₀ = 3 * x₀ ^ 2 + 2 * W.a₂ * x₀ + W.a₄)
+    (hnode : A.valuation ((W.b₂ : AlgebraicClosure ℚ) + 12 * x₀) = 1)
+    (hbad : A.valuation (y₀ ^ 2 + W.a₁ * x₀ * y₀ + W.a₃ * y₀
+      - (x₀ ^ 3 + W.a₂ * x₀ ^ 2 + W.a₄ * x₀ + W.a₆)) < 1) :
+    A.valuation (W.Δ : AlgebraicClosure ℚ) =
+      A.valuation (y₀ ^ 2 + W.a₁ * x₀ * y₀ + W.a₃ * y₀
+        - (x₀ ^ 3 + W.a₂ * x₀ ^ 2 + W.a₄ * x₀ + W.a₆)) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre.solution
+
+end

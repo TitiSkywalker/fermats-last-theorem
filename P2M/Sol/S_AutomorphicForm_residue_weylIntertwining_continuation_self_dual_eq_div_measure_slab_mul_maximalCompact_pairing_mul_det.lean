@@ -14,7 +14,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
 public import Definitions.Def_NumberField_AdelicHeight
 public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
 public import Definitions.Def_AutomorphicForm_SiegelCovering

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Ideal_eq_of_le_of_mem_of_mem_minimalPrimes_iff_notMem
+public import P2M.Sol.S_Ideal_eq_of_le_of_mem_of_mem_minimalPrimes_iff_notMem
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

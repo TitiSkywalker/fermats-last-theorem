@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 public import Definitions.Def_NumberField_PlaceDecompositionAction
 public import Definitions.Def_NumberField_PlaceTransport
-public import Theorems.Thm_groupCohomology_map_conj_eq_id
+public import P2M.Sol.S_groupCohomology_map_conj_eq_id
 public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
 public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
 set_option backward.proofsInPublic true

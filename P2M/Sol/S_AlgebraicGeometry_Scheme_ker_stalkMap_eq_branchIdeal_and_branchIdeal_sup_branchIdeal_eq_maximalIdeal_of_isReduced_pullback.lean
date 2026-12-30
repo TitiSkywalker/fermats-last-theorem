@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
-public import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+public import P2M.Sol.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

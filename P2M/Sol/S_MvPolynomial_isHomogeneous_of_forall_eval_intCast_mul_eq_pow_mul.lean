@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -108,3 +110,25 @@ theorem solution
       (n : R) ^ d * MvPolynomial.eval (fun i => (c i : R)) P) :
     P.IsHomogeneous d :=
   P2mPolyLines.isHomogeneous_of_forall_eval_intCast_mul P d h
+
+end S_MvPolynomial_isHomogeneous_of_forall_eval_intCast_mul_eq_pow_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPolynomial_isHomogeneous_of_forall_eval_intCast_mul_eq_pow_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem MvPolynomial.isHomogeneous_of_forall_eval_intCast_mul_eq_pow_mul
+    {R : Type*} [CommRing R] [IsDomain R] [CharZero R] {ι : Type*} (P : MvPolynomial ι R) (d : ℕ)
+    (h : ∀ (n : ℤ) (c : ι → ℤ), MvPolynomial.eval (fun i => ((n * c i : ℤ) : R)) P =
+      (n : R) ^ d * MvPolynomial.eval (fun i => (c i : R)) P) :
+    P.IsHomogeneous d := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_isHomogeneous_of_forall_eval_intCast_mul_eq_pow_mul.solution
+
+end

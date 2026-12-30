@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsIntegrallyClosedIn_of_isReduced_quotient_span_singleton
-public import Theorems.Thm_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization
+public import P2M.Sol.S_IsIntegrallyClosedIn_of_isReduced_quotient_span_singleton
+public import P2M.Sol.S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -158,3 +161,31 @@ theorem solution
     (hred : IsReduced (k' ⊗[R] B)) :
     IsDomain (R' ⊗[R] B) ∧ IsIntegrallyClosed (R' ⊗[R] B) :=
   Algebra.TensorProduct.isDomain_and_isIntegrallyClosed_of_isReduced_fibre (K' := K') ϖ hϖ hk hker hred
+
+end S_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isReduced_fibre
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isReduced_fibre.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped TensorProduct
+
+universe u
+
+theorem Algebra.TensorProduct.isDomain_and_isIntegrallyClosed_of_isReduced_fibre
+    {R B R' K' k' : Type u} [CommRing R] [CommRing B] [Algebra R B] [Module.Flat R B]
+    [CommRing R'] [Algebra R R'] (ϖ : R') (hϖ : ϖ ∈ nonZeroDivisors R')
+    [CommRing K'] [Algebra R' K'] [IsLocalization.Away ϖ K'] [Algebra R K'] [IsScalarTower R R' K']
+    [IsDomain (K' ⊗[R] B)] [IsIntegrallyClosed (K' ⊗[R] B)]
+    [CommRing k'] [Algebra R' k'] [Algebra R k'] [IsScalarTower R R' k']
+    (hk : Function.Surjective (algebraMap R' k')) (hker : RingHom.ker (algebraMap R' k') = Ideal.span {ϖ})
+    (hred : IsReduced (k' ⊗[R] B)) :
+    IsDomain (R' ⊗[R] B) ∧ IsIntegrallyClosed (R' ⊗[R] B) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_TensorProduct_isDomain_and_isIntegrallyClosed_of_isReduced_fibre.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -80,3 +82,34 @@ theorem solution
       simp only [Equiv.ofBijective_apply, Equiv.prodCongr_apply, Prod.map,
         Equiv.refl_apply, Equiv.prodComm_apply, Prod.swap, Equiv.piOptionEquivProd, Equiv.coe_fn_symm_mk]
       exact congrFun (hnat₀ T T' u (f.comp includeLeft)) a
+
+end S_Algebra_exists_algHom_equiv_pi
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_exists_algHom_equiv_pi.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u
+
+theorem Algebra.exists_algHom_equiv_pi
+    (A : Type u) [CommRing A] (ι : Type) [Finite ι]
+    (H : ι → Type u) [∀ i, CommRing (H i)] [∀ i, Algebra A (H i)]
+    [∀ i, Module.Finite A (H i)] [∀ i, Module.Free A (H i)] :
+    ∃ (W : Type u) (_ : CommRing W) (_ : Algebra A W),
+      Module.Finite A W ∧ Module.Free A W ∧
+      ∃ e : ∀ (T : Type u) [CommRing T] [Algebra A T], (W →ₐ[A] T) ≃ (∀ i, H i →ₐ[A] T),
+        ∀ (T T' : Type u) [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (u : T →ₐ[A] T')
+          (f : W →ₐ[A] T),
+          e T' (u.comp f) = fun i => u.comp (e T f i) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_algHom_equiv_pi.solution
+
+end

@@ -1,8 +1,8 @@
 module
 public import Definitions.Def_FLTPrelim_Modularity
 public import Definitions.Def_CuspForm_IntegralStructure
-public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-public import Theorems.Thm_ModularForm_sturm_bound_Gamma0
+public import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import P2M.Sol.S_ModularForm_sturm_bound_Gamma0
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

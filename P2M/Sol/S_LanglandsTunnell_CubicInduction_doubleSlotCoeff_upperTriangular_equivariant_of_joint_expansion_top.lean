@@ -2,7 +2,7 @@ module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
 public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Data.Nat.Choose.Sum
-public import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

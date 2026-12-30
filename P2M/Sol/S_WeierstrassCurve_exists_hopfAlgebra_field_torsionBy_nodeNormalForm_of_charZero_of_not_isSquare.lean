@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
 public import Theorems.Thm_WeierstrassCurve_exists_equiv_torsionBy_nodeNormalForm_rootsOfUnity_of_not_isSquare
-public import Theorems.Thm_HopfAlgebra_exists_withConv_algHom_equiv_rootsOfUnity_quadraticTwist
+public import P2M.Sol.S_HopfAlgebra_exists_withConv_algHom_equiv_rootsOfUnity_quadraticTwist
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -36,3 +38,23 @@ theorem solution
       have e : A.ofPrime P = A.ofPrime (IsLocalRing.maximalIdeal ↥A) := by congr 1
       rw [e]; exact ValuationSubring.ofPrime_top A
     rw [this]
+
+end S_ValuationSubring_eq_or_eq_top_of_toSubring_le_of_isDiscreteValuationRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_eq_or_eq_top_of_toSubring_le_of_isDiscreteValuationRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem ValuationSubring.eq_or_eq_top_of_toSubring_le_of_isDiscreteValuationRing
+    {K : Type} [Field K] (A : ValuationSubring K) [IsDiscreteValuationRing ↥A]
+    (B : Subring K) (h : A.toSubring ≤ B) : B = A.toSubring ∨ B = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_eq_or_eq_top_of_toSubring_le_of_isDiscreteValuationRing.solution
+
+end

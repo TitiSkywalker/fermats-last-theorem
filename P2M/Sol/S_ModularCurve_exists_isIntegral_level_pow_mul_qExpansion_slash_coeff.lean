@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_X1
 public import Definitions.Def_ModularForm_HeckeOperator
-public import Theorems.Thm_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_fricke_coeff
+public import P2M.Sol.S_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_fricke_coeff
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

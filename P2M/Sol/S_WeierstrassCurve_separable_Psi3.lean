@@ -1,9 +1,11 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Algebra.Rat
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -48,3 +50,20 @@ end M4cP1D1
 theorem solution {K : Type*} [Field K] (W : WeierstrassCurve K) (hΔ : W.Δ ≠ 0) (h3 : (3 : K) ≠ 0) :
     W.Ψ₃.Separable :=
   M4cP1D1.separable_psi3 W hΔ h3
+
+end S_WeierstrassCurve_separable_Psi3
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_separable_Psi3.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open WeierstrassCurve
+theorem WeierstrassCurve.separable_Psi3 {K : Type*} [Field K] (W : WeierstrassCurve K) (hΔ : W.Δ ≠ 0) (h3 : (3 : K) ≠ 0) : W.Ψ₃.Separable := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_separable_Psi3.solution
+
+end

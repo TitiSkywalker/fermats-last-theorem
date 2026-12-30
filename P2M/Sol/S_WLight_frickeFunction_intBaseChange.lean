@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 public import Mathlib.NumberTheory.ModularForms.QExpansion
 public import Mathlib.NumberTheory.ModularForms.Discriminant
@@ -10,10 +11,13 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.Algebra.Polynomial.Lifts
 public import Theorems.Thm_WLight_frickeFunction_modularity_package
-public import Theorems.Thm_WLight_frickeFunction_orbit_package
+public import P2M.Sol.S_WLight_frickeFunction_orbit_package
 public import Theorems.Thm_WLight_exists_mdifferentiable_div_of_monicRel
-public import Theorems.Thm_IsIntegral_mem_span_of_adjoin_simple_constants
-public import Theorems.Thm_IsIntegral_mem_span_of_adjoin_simple_constants_transcendental
+public import P2M.Sol.S_IsIntegral_mem_span_of_adjoin_simple_constants
+public import P2M.Sol.S_IsIntegral_mem_span_of_adjoin_simple_constants_transcendental
+public import Mathlib.RingTheory.Adjoin.Basic
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -1501,3 +1505,57 @@ theorem solution
       exists_mdifferentiable_div_of_monicRel ha hb hb0 hc hrel
   · exact IsIntegral.mem_span_of_adjoin_simple_constants
   · exact IsIntegral.mem_span_of_adjoin_simple_constants_transcendental
+
+end
+end S_WLight_frickeFunction_intBaseChange
+end P2MW
+end
+
+-- merged from Theorems/Thm_WLight_frickeFunction_intBaseChange.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open Complex Real UpperHalfPlane
+open scoped Manifold MatrixGroups ModularForm
+
+theorem WLight.frickeFunction_intBaseChange
+    (N : ℕ) [NeZero N]
+    (L : ℍ → PeriodPair) (hL : ∀ τ : ℍ, (L τ).ω₁ = (τ : ℂ) ∧ (L τ).ω₂ = 1)
+    (W : (Fin 2 → ZMod N) → ℍ → ℂ)
+    (hW : ∀ (v : Fin 2 → ZMod N) (τ : ℍ), W v τ = ((2 * (Real.pi : ℂ) * Complex.I) ^ 2)⁻¹ *
+      PeriodPair.weierstrassP (L τ) ((((v 0).val : ℂ) * (τ : ℂ) + ((v 1).val : ℂ)) / (N : ℂ)))
+    (fricke : (Fin 2 → ZMod N) → ℍ → ℂ)
+    (hfricke : ∀ (v : Fin 2 → ZMod N) (τ : ℍ), fricke v τ =
+      -(ModularForm.E₄ τ * ModularForm.E₆ τ / ModularForm.discriminant τ) / 2592 * W v τ)
+    (jf : ℍ → ℂ)
+    (hjf : ∀ τ : ℍ, jf τ = ModularForm.E₄ τ ^ 3 / ModularForm.discriminant τ)
+    {G a b : ℍ → ℂ} (hG : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G)
+    (ha : a ∈ Algebra.adjoin ℂ
+      (insert jf {g : ℍ → ℂ | ∃ v : Fin 2 → ZMod N, v ≠ 0 ∧ g = fricke v}))
+    (hb : b ∈ Algebra.adjoin ℂ
+      (insert jf {g : ℍ → ℂ | ∃ v : Fin 2 → ZMod N, v ≠ 0 ∧ g = fricke v}))
+    (hb0 : b ≠ 0) (hGb : G * b = a)
+    {d : ℕ} (p : Fin d → Polynomial ℂ)
+    (hprel : ∀ τ : ℍ, G τ ^ d + ∑ i : Fin d, (p i).eval (jf τ) * G τ ^ (i : ℕ) = 0) :
+    letI kN : IntermediateField ℚ ℂ :=
+      IntermediateField.adjoin ℚ {Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (N : ℂ))}
+    ∃ (n : ℕ) (lam : Fin n → ℂ) (Gi : Fin n → (ℍ → ℂ))
+      (Pi Qi : Fin n → (ℍ → ℂ))
+      (di : Fin n → ℕ) (pi : ∀ i, Fin (di i) → Polynomial ℂ),
+      (G = ∑ i, lam i • Gi i) ∧
+      (∀ i, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (Gi i)) ∧
+      (∀ i, Pi i ∈ Algebra.adjoin ↥kN
+          (insert jf {g : ℍ → ℂ | ∃ v : Fin 2 → ZMod N, v ≠ 0 ∧ g = fricke v}) ∧
+        Qi i ∈ Algebra.adjoin ↥kN
+          (insert jf {g : ℍ → ℂ | ∃ v : Fin 2 → ZMod N, v ≠ 0 ∧ g = fricke v}) ∧
+        Qi i ≠ 0 ∧ Gi i * Qi i = Pi i) ∧
+      (∀ i k m, (pi i k).coeff m ∈ kN) ∧
+      (∀ i τ, Gi i τ ^ di i +
+        ∑ k : Fin (di i), (pi i k).eval (jf τ) * Gi i τ ^ (k : ℕ) = 0) := by p2m_exact_reverting @_root_.P2MW.S_WLight_frickeFunction_intBaseChange.solution
+
+end

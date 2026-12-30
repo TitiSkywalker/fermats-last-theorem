@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 public import Definitions.Def_NumberField_AdelicBox
-public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_forall_sub_algebraMap_mem_adicCompletionIntegers
+public import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_forall_sub_algebraMap_mem_adicCompletionIntegers
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,7 +2,7 @@ module
 public import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
 public import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_natAbs_det_diffChar
 public import Theorems.Thm_ModularCurve_gramMatrixOf_diffChar_marked_apply
-public import Theorems.Thm_Matrix_det_diagonal_add_const_int
+public import P2M.Sol.S_Matrix_det_diagonal_add_const_int
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-public import Theorems.Thm_TwoChartCech_isLocallyConstant_fibreEulerChar
+public import P2M.Sol.S_TwoChartCech_isLocallyConstant_fibreEulerChar
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

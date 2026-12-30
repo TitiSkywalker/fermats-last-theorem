@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_FLTPrelim_Ramification
-public import Theorems.Thm_NumberField_ramificationIdx_under_fixedField_inertia_eq_one
-public import Theorems.Thm_ValuationSubring_valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ
+public import P2M.Sol.S_NumberField_ramificationIdx_under_fixedField_inertia_eq_one
+public import P2M.Sol.S_ValuationSubring_valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

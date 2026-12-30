@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_LevelNFunctionField
-public import Theorems.Thm_WLight_levelN_structure_package
+public import P2M.Sol.S_WLight_levelN_structure_package
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -7,7 +7,7 @@ public import Theorems.Thm_CuspForm_petersson_conj_symm
 public import Theorems.Thm_CuspForm_petersson_self_re_nonneg
 public import Theorems.Thm_CuspForm_petersson_self_eq_zero_iff
 public import Theorems.Thm_CuspForm_petersson_heckeTLin
-public import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+public import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
 public import Theorems.Thm_CuspForm_heckeTLin_comm
 set_option backward.proofsInPublic true
 set_option Elab.async true

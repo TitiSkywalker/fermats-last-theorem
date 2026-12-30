@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
-public import Theorems.Thm_AlgEquiv_algebraMap_det_toLinearMap_sub_smul_id_eq_of_orderOf_eq_finrank
+public import P2M.Sol.S_AlgEquiv_algebraMap_det_toLinearMap_sub_smul_id_eq_of_orderOf_eq_finrank
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

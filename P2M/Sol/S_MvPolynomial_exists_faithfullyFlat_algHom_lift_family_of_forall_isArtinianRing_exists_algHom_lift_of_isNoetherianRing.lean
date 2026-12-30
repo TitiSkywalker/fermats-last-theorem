@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_IsArtinianRing_exists_isArtinianRing_faithfullyFlat_map_maximalIdeal_eq_isAlgClosed_residueField
+public import P2M.Sol.S_IsArtinianRing_exists_isArtinianRing_faithfullyFlat_map_maximalIdeal_eq_isAlgClosed_residueField
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

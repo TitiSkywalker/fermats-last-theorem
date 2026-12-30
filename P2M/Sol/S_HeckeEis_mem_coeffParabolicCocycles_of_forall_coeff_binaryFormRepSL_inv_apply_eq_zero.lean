@@ -4,7 +4,7 @@ public import Definitions.Def_HeckeEis_BinaryFormRep
 public import Definitions.Def_Gamma0CoeffCohomology
 public import Theorems.Thm_HeckeEis_coeff_single_one_eq_eval_of_mem_binaryForm
 public import Theorems.Thm_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one
-public import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+public import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

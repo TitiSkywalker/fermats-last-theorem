@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -242,3 +244,30 @@ theorem solution
     (hCBmax : ∀ c : C, algebraMap C F c ∈ B.nonunits ↔ c ∈ maximalIdeal C) :
     IsDiscreteValuationRing ↥B :=
   EmbCountDvr.main K B ⟨hCB, hCBmax⟩
+
+end S_ValuationSubring_isDiscreteValuationRing_of_forall_algebraMap_mem_of_isSeparable
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_isDiscreteValuationRing_of_forall_algebraMap_mem_of_isSeparable.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem ValuationSubring.isDiscreteValuationRing_of_forall_algebraMap_mem_of_isSeparable
+    {C : Type*} [CommRing C] [IsDomain C] [IsDiscreteValuationRing C]
+    (K : Type*) [Field K] [Algebra C K] [IsFractionRing C K]
+    {F : Type*} [Field F] [Algebra K F] [Algebra C F] [IsScalarTower C K F]
+    [FiniteDimensional K F] [Algebra.IsSeparable K F]
+    (B : ValuationSubring F) (hCB : ∀ c : C, algebraMap C F c ∈ B)
+    (hCBmax : ∀ c : C, algebraMap C F c ∈ B.nonunits ↔ c ∈ maximalIdeal C) :
+    IsDiscreteValuationRing ↥B := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_isDiscreteValuationRing_of_forall_algebraMap_mem_of_isSeparable.solution
+
+end

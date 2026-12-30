@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -81,5 +83,31 @@ theorem solution
   let ed := fun d : n.divisors => (hcomp (cyclotomic d ℚ) (cyclotomic.irreducible_rat (Nat.pos_of_mem_divisors d.2))
     (h d (Nat.dvd_of_mem_divisors d.2))).some
   exact ⟨eM ≪≫ₗ (DFinsupp.mapRange.linearEquiv ed) ≪≫ₗ eN.symm⟩
+
+end
+
+end S_Polynomial_nonempty_linearEquiv_of_finrank_torsionBy_cyclotomic_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_nonempty_linearEquiv_of_finrank_torsionBy_cyclotomic_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+universe u v
+open Polynomial Module
+open scoped DirectSum
+theorem Polynomial.nonempty_linearEquiv_of_finrank_torsionBy_cyclotomic_eq
+    {M : Type u} [AddCommGroup M] [Module ℚ[X] M] [Module ℚ M] [IsScalarTower ℚ ℚ[X] M] [FiniteDimensional ℚ M]
+    {N : Type v} [AddCommGroup N] [Module ℚ[X] N] [Module ℚ N] [IsScalarTower ℚ ℚ[X] N] [FiniteDimensional ℚ N]
+    {n : ℕ} (hn : 0 < n) (hM : Module.IsTorsionBy ℚ[X] M ((X : ℚ[X]) ^ n - 1)) (hN : Module.IsTorsionBy ℚ[X] N ((X : ℚ[X]) ^ n - 1))
+    (h : ∀ d, d ∣ n → Module.finrank ℚ (Submodule.torsionBy ℚ[X] M (cyclotomic d ℚ)) =
+      Module.finrank ℚ (Submodule.torsionBy ℚ[X] N (cyclotomic d ℚ))) :
+    Nonempty (M ≃ₗ[ℚ[X]] N) := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_nonempty_linearEquiv_of_finrank_torsionBy_cyclotomic_eq.solution
 
 end

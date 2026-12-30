@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-public import Theorems.Thm_IsLocalizedModule_exists_forall_apply_eq_of_span_range_eq_top
+public import P2M.Sol.S_IsLocalizedModule_exists_forall_apply_eq_of_span_range_eq_top
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

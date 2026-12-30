@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
 public import Definitions.Def_ExtCitation_LocalLevelResidues
 public import Definitions.Def_GroupCohomology_CyclicCarry
-public import Theorems.Thm_groupCohomology_subsingleton_H1_ofMulDistribMulAction
+public import P2M.Sol.S_groupCohomology_subsingleton_H1_ofMulDistribMulAction
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -64,3 +67,30 @@ theorem solution (q : ℕ) [Fact q.Prime]
     groupCohomology.subsingleton_H1_ofMulDistribMulAction
       (Ws25H90.isMulCoboundary₁_of_faithful (fun γ u => hcompat (f γ) u))
   exact ModuleCat.isZero_of_subsingleton _
+
+end S_ExtCitation_LocalLevel_isZero_groupCohomology_one_res_units
+end P2MW
+end
+
+-- merged from Theorems/Thm_ExtCitation_LocalLevel_isZero_groupCohomology_one_res_units.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+open CategoryTheory groupCohomology ExtCitation.LocalLevel
+
+theorem ExtCitation.LocalLevel.isZero_groupCohomology_one_res_units (q : ℕ) [Fact q.Prime]
+    (L : IntermediateField ℚ_[q] (PadicAlgCl q)) [FiniteDimensional ℚ_[q] L]
+    (G : Type) [Group G] [Finite G] [MulSemiringAction G L] [FaithfulSMul G L]
+    (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] L x = algebraMap ℚ_[q] L x)
+    [MulDistribMulAction G (↥L)ˣ]
+    (hcompat : ∀ (g : G) (u : (↥L)ˣ), ((g • u : (↥L)ˣ) : L) = g • (u : L))
+    (Γ : Type) [Group Γ] (f : Γ →* G) (hf : Function.Injective f) :
+    CategoryTheory.Limits.IsZero (groupCohomology (Rep.res f (Rep.ofMulDistribMulAction G (↥L)ˣ)) 1) := by p2m_exact_reverting @_root_.P2MW.S_ExtCitation_LocalLevel_isZero_groupCohomology_one_res_units.solution
+
+end

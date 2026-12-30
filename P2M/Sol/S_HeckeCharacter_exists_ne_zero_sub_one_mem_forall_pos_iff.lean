@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -158,3 +160,26 @@ theorem solution
           _ ≤ (m : ℝ) * ((N : ℝ) * ((τ₀ b) ^ 2 * -τ₀ x)) := mul_le_mul_of_nonneg_right hm1 h4
           _ = (N : ℝ) * m * ((τ₀ b) ^ 2 * -τ₀ x) := by ring
       linarith
+
+end S_HeckeCharacter_exists_ne_zero_sub_one_mem_forall_pos_iff
+end P2MW
+end
+
+-- merged from Theorems/Thm_HeckeCharacter_exists_ne_zero_sub_one_mem_forall_pos_iff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open NumberField IsDedekindDomain Deep.NTSupply HeckeCharacter LanglandsTunnell.P2.Artin
+open scoped nonZeroDivisors
+
+theorem HeckeCharacter.exists_ne_zero_sub_one_mem_forall_pos_iff
+    (K : Type*) [Field K] [NumberField K] (𝔣 : Ideal (𝓞 K)) (h𝔣 : 𝔣 ≠ ⊥) (ε : (K →+* ℝ) → Prop) :
+    ∃ β : 𝓞 K, β ≠ 0 ∧ β - 1 ∈ 𝔣 ∧ ∀ τ : K →+* ℝ, (0 < τ (β : K) ↔ ε τ) := by p2m_exact_reverting @_root_.P2MW.S_HeckeCharacter_exists_ne_zero_sub_one_mem_forall_pos_iff.solution
+
+end

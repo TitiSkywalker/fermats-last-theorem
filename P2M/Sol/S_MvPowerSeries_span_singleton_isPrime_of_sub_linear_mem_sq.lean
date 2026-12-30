@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_MvPowerSeries_exists_algEquiv_apply_X_eq
+public import P2M.Sol.S_MvPowerSeries_exists_algEquiv_apply_X_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -315,3 +318,35 @@ theorem solution
     rw [← hm, coeff_single_one_mul m ℓ hℓ0, hℓa] at ha'
     rw [← hm, coeff_single_one_mul m ℓ hℓ0, hℓb] at hb'
     rw [← ha', ← hb']; ring
+
+end S_MvPowerSeries_span_singleton_isPrime_of_sub_linear_mem_sq
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPowerSeries_span_singleton_isPrime_of_sub_linear_mem_sq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open MvPowerSeries
+
+theorem MvPowerSeries.span_singleton_isPrime_of_sub_linear_mem_sq
+    {κ : Type u} [Field κ] (a b : κ) (hab : a ≠ 0 ∨ b ≠ 0)
+    (ℓ : MvPowerSeries (Fin 2) κ)
+    (hℓ : ℓ - (C a * X 0 + C b * X 1) ∈ (Ideal.span {(X 0 : MvPowerSeries (Fin 2) κ), X 1}) ^ 2) :
+    (Ideal.span {ℓ}).IsPrime ∧
+    ((X 0 : MvPowerSeries (Fin 2) κ) ∉ Ideal.span {ℓ} ∨ (X 1 : MvPowerSeries (Fin 2) κ) ∉ Ideal.span {ℓ}) ∧
+    (∀ P : Ideal (MvPowerSeries (Fin 2) κ), P.IsPrime → ℓ ∈ P →
+      ((X 0 : MvPowerSeries (Fin 2) κ) ∉ P ∨ (X 1 : MvPowerSeries (Fin 2) κ) ∉ P) → P = Ideal.span {ℓ}) ∧
+    (∀ (a' b' : κ) (h' : MvPowerSeries (Fin 2) κ),
+      h' ∈ (Ideal.span {(X 0 : MvPowerSeries (Fin 2) κ), X 1}) ^ 2 →
+      C a' * X 0 + C b' * X 1 + h' ∈ Ideal.span {ℓ} → a * b' - a' * b = 0) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_span_singleton_isPrime_of_sub_linear_mem_sq.solution
+
+end

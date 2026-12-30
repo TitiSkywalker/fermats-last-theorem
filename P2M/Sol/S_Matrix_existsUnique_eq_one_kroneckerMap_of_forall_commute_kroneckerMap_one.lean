@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -65,3 +67,26 @@ theorem solution
     (hX : ∀ A : Matrix m m K,
       X * Matrix.kroneckerMap (· * ·) A (1 : Matrix n n K) = Matrix.kroneckerMap (· * ·) A (1 : Matrix n n K) * X) :
     ∃! B : Matrix n n K, X = Matrix.kroneckerMap (· * ·) (1 : Matrix m m K) B := KroneckerCommutant.main X hX
+
+end S_Matrix_existsUnique_eq_one_kroneckerMap_of_forall_commute_kroneckerMap_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_existsUnique_eq_one_kroneckerMap_of_forall_commute_kroneckerMap_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Matrix.existsUnique_eq_one_kroneckerMap_of_forall_commute_kroneckerMap_one
+    {K : Type} [CommRing K] {m n : Type} [Fintype m] [DecidableEq m] [Nonempty m] [Fintype n] [DecidableEq n]
+    (X : Matrix (m × n) (m × n) K)
+    (hX : ∀ A : Matrix m m K,
+      X * Matrix.kroneckerMap (· * ·) A (1 : Matrix n n K) = Matrix.kroneckerMap (· * ·) A (1 : Matrix n n K) * X) :
+    ∃! B : Matrix n n K, X = Matrix.kroneckerMap (· * ·) (1 : Matrix m m K) B := by p2m_exact_reverting @_root_.P2MW.S_Matrix_existsUnique_eq_one_kroneckerMap_of_forall_commute_kroneckerMap_one.solution
+
+end

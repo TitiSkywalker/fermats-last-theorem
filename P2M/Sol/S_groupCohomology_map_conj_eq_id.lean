@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -260,3 +262,29 @@ theorem solution
     (hφ : ∀ m : Rep.res (MulAut.conj g).toMonoidHom M, φ.hom m = M.ρ g⁻¹ m) :
     groupCohomology.map (MulAut.conj g).toMonoidHom φ n = 𝟙 (groupCohomology M n) :=
   ConjBar.map_conj_eq_id M g n φ hφ
+
+end S_groupCohomology_map_conj_eq_id
+end P2MW
+end
+
+-- merged from Theorems/Thm_groupCohomology_map_conj_eq_id.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory
+
+theorem groupCohomology.map_conj_eq_id
+    {k G : Type u} [CommRing k] [Group G] (M : Rep k G) (g : G) (n : ℕ)
+    (φ : Rep.res (MulAut.conj g).toMonoidHom M ⟶ M)
+    (hφ : ∀ m : Rep.res (MulAut.conj g).toMonoidHom M, φ.hom m = M.ρ g⁻¹ m) :
+    groupCohomology.map (MulAut.conj g).toMonoidHom φ n = 𝟙 (groupCohomology M n) := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_map_conj_eq_id.solution
+
+end

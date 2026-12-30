@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -30,3 +32,21 @@ theorem solution (M : ℕ) :
     IsCusp OnePoint.infty (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ)
       (CongruenceSubgroup.Gamma1 M)) :=
   Subgroup.isCusp_of_mem_strictPeriods one_pos (IsCuspInftyGamma1.one_mem_strictPeriods M)
+
+end S_CongruenceSubgroup_isCusp_infty_gamma1_mapGL
+end P2MW
+end
+
+-- merged from Theorems/Thm_CongruenceSubgroup_isCusp_infty_gamma1_mapGL.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem CongruenceSubgroup.isCusp_infty_gamma1_mapGL (M : ℕ) :
+    IsCusp OnePoint.infty (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ)
+      (CongruenceSubgroup.Gamma1 M)) := by p2m_exact_reverting @_root_.P2MW.S_CongruenceSubgroup_isCusp_infty_gamma1_mapGL.solution
+
+end

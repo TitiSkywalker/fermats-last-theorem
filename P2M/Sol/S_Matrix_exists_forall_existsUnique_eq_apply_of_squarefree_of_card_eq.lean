@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -215,3 +217,24 @@ theorem solution
     (N : ℕ) [NeZero N] (hN : Squarefree N) (V : Type) [AddCommGroup V] [Module (ZMod N) V] [Finite V]
     (hV : Nat.card V = N ^ 4) (α : Matrix (Fin 2) (Fin 2) (ZMod N) →+* Module.End (ZMod N) V) :
     ∃ v₀ : V, ∀ w : V, ∃! a : Matrix (Fin 2) (Fin 2) (ZMod N), w = α a v₀ := MoritaFree.main hN V hV α
+
+end S_Matrix_exists_forall_existsUnique_eq_apply_of_squarefree_of_card_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_exists_forall_existsUnique_eq_apply_of_squarefree_of_card_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Matrix.exists_forall_existsUnique_eq_apply_of_squarefree_of_card_eq
+    (N : ℕ) [NeZero N] (hN : Squarefree N) (V : Type) [AddCommGroup V] [Module (ZMod N) V] [Finite V]
+    (hV : Nat.card V = N ^ 4) (α : Matrix (Fin 2) (Fin 2) (ZMod N) →+* Module.End (ZMod N) V) :
+    ∃ v₀ : V, ∀ w : V, ∃! a : Matrix (Fin 2) (Fin 2) (ZMod N), w = α a v₀ := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_forall_existsUnique_eq_apply_of_squarefree_of_card_eq.solution
+
+end

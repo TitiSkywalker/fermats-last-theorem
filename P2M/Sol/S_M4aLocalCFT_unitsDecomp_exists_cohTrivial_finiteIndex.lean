@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_M4aLocalCFT_VocabDefs
-public import Theorems.Thm_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
+public import P2M.Sol.S_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.RingTheory.Ideal.Quotient.Index
 public import Mathlib.LinearAlgebra.SModEq.Basic

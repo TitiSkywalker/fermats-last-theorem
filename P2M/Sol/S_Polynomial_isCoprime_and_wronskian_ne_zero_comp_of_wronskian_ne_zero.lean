@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -352,3 +354,19 @@ end Polynomial.SepComp
 theorem solution {k : Type*} [Field k] [IsAlgClosed k] {u v s t U V : Polynomial k} (huv : IsCoprime u v) (hu : 0 < max u.natDegree v.natDegree) (hw : Polynomial.wronskian u v ≠ 0) (hst : IsCoprime s t) (hs : 0 < max s.natDegree t.natDegree) (hw' : Polynomial.wronskian s t ≠ 0) (hU : ∀ x : k, v.eval x ≠ 0 → U.eval x = v.eval x ^ max s.natDegree t.natDegree * s.eval (u.eval x / v.eval x)) (hV : ∀ x : k, v.eval x ≠ 0 → V.eval x = v.eval x ^ max s.natDegree t.natDegree * t.eval (u.eval x / v.eval x)) : IsCoprime U V ∧ 0 < max U.natDegree V.natDegree ∧ Polynomial.wronskian U V ≠ 0 := by
   classical
   exact Polynomial.SepComp.main huv hu hw hst hs hw' hU hV
+
+end S_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Polynomial.isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero {k : Type*} [Field k] [IsAlgClosed k] {u v s t U V : Polynomial k} (huv : IsCoprime u v) (hu : 0 < max u.natDegree v.natDegree) (hw : Polynomial.wronskian u v ≠ 0) (hst : IsCoprime s t) (hs : 0 < max s.natDegree t.natDegree) (hw' : Polynomial.wronskian s t ≠ 0) (hU : ∀ x : k, v.eval x ≠ 0 → U.eval x = v.eval x ^ max s.natDegree t.natDegree * s.eval (u.eval x / v.eval x)) (hV : ∀ x : k, v.eval x ≠ 0 → V.eval x = v.eval x ^ max s.natDegree t.natDegree * t.eval (u.eval x / v.eval x)) : IsCoprime U V ∧ 0 < max U.natDegree V.natDegree ∧ Polynomial.wronskian U V ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero.solution
+
+end

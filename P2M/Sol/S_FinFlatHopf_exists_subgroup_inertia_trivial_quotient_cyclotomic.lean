@@ -48,7 +48,7 @@ public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.GroupTheory.FiniteAbelian.Duality
 public import Definitions.Def_HopfAlgebra_CartierDualMap
-public import Theorems.Thm_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
+public import P2M.Sol.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
 public import Theorems.Thm_FinFlatHopf_not_isLocalRing_dual_of_isLocalRing
 public import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
 public import Theorems.Thm_FinFlatHopf_inertiaFixed_valuationSubring_dvr_fixer_le_inertia

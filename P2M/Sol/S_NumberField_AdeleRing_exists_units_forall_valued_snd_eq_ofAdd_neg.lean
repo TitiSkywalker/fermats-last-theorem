@@ -1,9 +1,11 @@
 module
+
 public import Mathlib
 public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
 public import Definitions.Def_M4aHerbrand_IdeleClassVocab
 public import Definitions.Def_NumberField_PlaceTransport
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -66,3 +68,27 @@ theorem solution
   · exact Prod.ext (mul_one _) hFG
   · exact Prod.ext (mul_one _) hGF
   · exact hfv w
+
+end S_NumberField_AdeleRing_exists_units_forall_valued_snd_eq_ofAdd_neg
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_AdeleRing_exists_units_forall_valued_snd_eq_ofAdd_neg.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open IsDedekindDomain NumberField
+open scoped NumberField.PlaceTransport
+
+theorem NumberField.AdeleRing.exists_units_forall_valued_snd_eq_ofAdd_neg
+    (K : Type) [Field K] [NumberField K] (m : HeightOneSpectrum (𝓞 K) →₀ ℤ) :
+    ∃ q : (AdeleRing (𝓞 K) K)ˣ, ∀ w : HeightOneSpectrum (𝓞 K),
+      Valued.v (((q : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) w) =
+        ((Multiplicative.ofAdd (-(m w)) : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_AdeleRing_exists_units_forall_valued_snd_eq_ofAdd_neg.solution
+
+end

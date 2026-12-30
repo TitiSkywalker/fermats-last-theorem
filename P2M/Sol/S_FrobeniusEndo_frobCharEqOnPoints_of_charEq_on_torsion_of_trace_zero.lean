@@ -1,8 +1,8 @@
 module
 public import Definitions.Def_EllipticCurve_FrobeniusEndo
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import P2M.Sol.S_WeierstrassCurve_Affine_evalEval_psi_sq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

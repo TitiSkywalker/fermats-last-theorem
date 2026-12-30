@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ExtCitation_LocalLevelResidues
 public import Definitions.Def_GroupCohomology_CyclicCarry
 public import Theorems.Thm_ExtCitation_LocalLevel_exists_unramified_layer_frobenius_uniformiser
-public import Theorems.Thm_ExtCitation_LocalLevel_exists_common_overlayer
+public import P2M.Sol.S_ExtCitation_LocalLevel_exists_common_overlayer
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

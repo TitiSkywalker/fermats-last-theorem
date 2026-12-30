@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Matrix_SpecialLinearGroup_exists_map_eq_and_map_eq_of_coprime
+public import P2M.Sol.S_Matrix_SpecialLinearGroup_exists_map_eq_and_map_eq_of_coprime
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -221,3 +224,37 @@ theorem solution
   · have := crt _ 0 (by simpa using a2) (by simpa using b2); simpa using this
   · have := crt _ 0 (by simpa using a3) (by simpa using b3); simpa using this
   · have := crt _ 1 (by simpa using a4) (by simpa using b4); simpa using this
+
+end S_CongruenceSubgroup_exists_list_forall_eq_T_zpow_or_conj_and_mul_prod_inv_mem_Gamma_mul_of_mem_Gamma_of_mem_Gamma0
+end P2MW
+end
+
+-- merged from Theorems/Thm_CongruenceSubgroup_exists_list_forall_eq_T_zpow_or_conj_and_mul_prod_inv_mem_Gamma_mul_of_mem_Gamma_of_mem_Gamma0.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped MatrixGroups
+
+theorem CongruenceSubgroup.exists_list_forall_eq_T_zpow_or_conj_and_mul_prod_inv_mem_Gamma_mul_of_mem_Gamma_of_mem_Gamma0
+    (q : ℕ) [Fact q.Prime] (ℓ : ℕ) [Fact ℓ.Prime] (hℓq : ℓ ≠ q) (M' : ℕ) [NeZero M'] (hℓM' : ¬ ℓ ∣ M') :
+
+    (∃ w : SL(2, ℤ), w ∈ CongruenceSubgroup.Gamma q ∧ w ∈ CongruenceSubgroup.Gamma0 M' ∧
+      ((w 0 0 : ℤ) : ZMod ℓ) = 0 ∧ ((w 0 1 : ℤ) : ZMod ℓ) = -1 ∧
+      ((w 1 0 : ℤ) : ZMod ℓ) = 1 ∧ ((w 1 1 : ℤ) : ZMod ℓ) = 0) ∧
+
+    (∀ w : SL(2, ℤ), w ∈ CongruenceSubgroup.Gamma q → w ∈ CongruenceSubgroup.Gamma0 M' →
+      ((w 0 0 : ℤ) : ZMod ℓ) = 0 → ((w 0 1 : ℤ) : ZMod ℓ) = -1 →
+      ((w 1 0 : ℤ) : ZMod ℓ) = 1 → ((w 1 1 : ℤ) : ZMod ℓ) = 0 →
+      ∀ γ : SL(2, ℤ), γ ∈ CongruenceSubgroup.Gamma q → γ ∈ CongruenceSubgroup.Gamma0 M' →
+        ∃ l : List (SL(2, ℤ)),
+          (∀ e ∈ l, ∃ s : ℤ, (q : ℤ) ∣ s ∧ (e = ModularGroup.T ^ s ∨ e = w * ModularGroup.T ^ s * w⁻¹)) ∧
+          γ * (l.prod)⁻¹ ∈ CongruenceSubgroup.Gamma (q * ℓ) ∧
+          l.prod ∈ CongruenceSubgroup.Gamma0 M') := by p2m_exact_reverting @_root_.P2MW.S_CongruenceSubgroup_exists_list_forall_eq_T_zpow_or_conj_and_mul_prod_inv_mem_Gamma_mul_of_mem_Gamma_of_mem_Gamma0.solution
+
+end

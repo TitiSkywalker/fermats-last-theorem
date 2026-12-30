@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_QMModuli
-public import Theorems.Thm_AlgHom_exists_cotangent_linearMap_of_fst_eq
-public import Theorems.Thm_AlgHom_existsUnique_lift_trivSqZeroExt_of_cotangent_linearMap
+public import P2M.Sol.S_AlgHom_exists_cotangent_linearMap_of_fst_eq
+public import P2M.Sol.S_AlgHom_existsUnique_lift_trivSqZeroExt_of_cotangent_linearMap
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

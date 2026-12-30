@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -55,3 +57,29 @@ theorem solution
   · rw [← Ideal.Quotient.eq_zero_iff_mem, ← Ideal.Quotient.mkₐ_eq_mk A, ← Polynomial.aeval_algHom_apply,
       Ideal.Quotient.mkₐ_eq_mk, Polynomial.expand_aeval]
     exact hpt
+
+end S_IsLocalRing_exists_monic_coeff_mem_maximalIdeal_aeval_mem_span_of_pow_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_exists_monic_coeff_mem_maximalIdeal_aeval_mem_span_of_pow_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing Polynomial
+
+theorem IsLocalRing.exists_monic_coeff_mem_maximalIdeal_aeval_mem_span_of_pow_mem
+    {A S : Type*} [CommRing A] [IsLocalRing A] [CommRing S] [Algebra A S]
+    (h T : S) [Module.Finite A (S ⧸ Ideal.span ({h} : Set S))]
+    (hnil : ∃ k : ℕ, (Ideal.Quotient.mk (Ideal.span ({h} : Set S)) T) ^ k ∈
+      (maximalIdeal A).map (algebraMap A (S ⧸ Ideal.span ({h} : Set S)))) :
+    ∃ P : Polynomial A, P.Monic ∧ (∀ i : ℕ, i < P.natDegree → P.coeff i ∈ maximalIdeal A) ∧
+      Polynomial.aeval T P ∈ Ideal.span ({h} : Set S) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_monic_coeff_mem_maximalIdeal_aeval_mem_span_of_pow_mem.solution
+
+end

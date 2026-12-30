@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_IsArtinianRing_exists_units_eq_mul_apply_of_prod_iterate_apply_eq_one
+public import P2M.Sol.S_IsArtinianRing_exists_units_eq_mul_apply_of_prod_iterate_apply_eq_one
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
 public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-public import Theorems.Thm_Matrix_GeneralLinearGroup_exists_eq_smul_mul_diagonal_mul_of_valuationSubring
+public import P2M.Sol.S_Matrix_GeneralLinearGroup_exists_eq_smul_mul_diagonal_mul_of_valuationSubring
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -294,3 +297,36 @@ theorem solution
         rw [smul_eq_scalar_mul, smul_eq_scalar_mul, hYmain, scalar_conj]
       rw [heq]
       exact IsInt.mul _ (IsInt.mul _ (by rw [Units.val_mul, hgU]; exact IsInt.mul _ hk₁ hUint) hsmulD) hk₂ i j
+
+end S_Matrix_GeneralLinearGroup_exists_eq_mul_diagonal_natCast_pow_mul_of_forall_mem_adicCompletionIntegers
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_GeneralLinearGroup_exists_eq_mul_diagonal_natCast_pow_mul_of_forall_mem_adicCompletionIntegers.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open scoped Quaternion TensorProduct NumberField Pointwise
+open QuaternionAlgebra IsDedekindDomain NumberField
+
+theorem Matrix.GeneralLinearGroup.exists_eq_mul_diagonal_natCast_pow_mul_of_forall_mem_adicCompletionIntegers
+    (v : HeightOneSpectrum (𝓞 ℚ)) {ℓ : ℕ} (hℓ : ℓ.Prime) (hv : ((ℓ : ℕ) : 𝓞 ℚ) ∈ v.asIdeal)
+    (Y : GL (Fin 2) (v.adicCompletion ℚ))
+    (hY : ∀ i j, (Y : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j ∈ v.adicCompletionIntegers ℚ) :
+    ∃ (e₁ e₂ : ℕ) (k₁ k₂ : GL (Fin 2) (v.adicCompletion ℚ)), e₁ ≤ e₂ ∧
+      (∀ i j, (k₁ : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j ∈ v.adicCompletionIntegers ℚ) ∧
+      (∀ i j, ((k₁⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j ∈
+        v.adicCompletionIntegers ℚ) ∧
+      (∀ i j, (k₂ : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j ∈ v.adicCompletionIntegers ℚ) ∧
+      (∀ i j, ((k₂⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j ∈
+        v.adicCompletionIntegers ℚ) ∧
+      (Y : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = (k₁ : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) *
+        Matrix.diagonal ![((ℓ : ℕ) : v.adicCompletion ℚ) ^ e₁, ((ℓ : ℕ) : v.adicCompletion ℚ) ^ e₂] * (k₂ : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) ∧
+      ((∀ i j, ((((ℓ : ℕ) : v.adicCompletion ℚ)⁻¹ • (Y : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))) i j ∈ v.adicCompletionIntegers ℚ)) ↔ 1 ≤ e₁) := by p2m_exact_reverting @_root_.P2MW.S_Matrix_GeneralLinearGroup_exists_eq_mul_diagonal_natCast_pow_mul_of_forall_mem_adicCompletionIntegers.solution
+
+end

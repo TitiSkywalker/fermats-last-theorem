@@ -1,8 +1,8 @@
 module
 public import Definitions.Def_NumberField_AdelicBox
 public import Mathlib.Algebra.Module.ZLattice.Covolume
-public import Theorems.Thm_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

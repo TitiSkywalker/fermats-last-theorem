@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-public import Theorems.Thm_ValuationSubring_finsum_ramificationIdx_mul_inertiaDeg_eq_finrank
+public import P2M.Sol.S_ValuationSubring_finsum_ramificationIdx_mul_inertiaDeg_eq_finrank
 public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
 public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 set_option backward.proofsInPublic true

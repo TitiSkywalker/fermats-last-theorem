@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+public import Definitions.Def_AutomorphicForm_HyperbolicMeasure
 public import Definitions.Def_AutomorphicForm_SiegelSetCover
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_fermatLastTheoremEleven
+public import P2M.Sol.S_fermatLastTheoremEleven
 public import Definitions.Def_FLTPrelim_FreyPackage
 public import Definitions.Def_FLTPrelim_GaloisRep
 public import Definitions.Def_FLTPrelim_CofixedLine

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Theorems.Thm_NumberField_TateGlobal_exists_setIntegral_comp_ideleNorm_eq_mul_integral_Ioi_and_setIntegral_ideleNorm_cpow_eq_div
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

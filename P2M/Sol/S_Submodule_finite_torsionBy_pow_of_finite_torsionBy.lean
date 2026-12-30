@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -49,3 +51,22 @@ theorem solution
       simp only [Set.mem_setOf_eq] at hx
       refine Set.mem_biUnion (x := a ^ k • x) ?_ rfl
       simp only [Set.mem_setOf_eq, smul_smul, ← pow_succ', hx]
+
+end S_Submodule_finite_torsionBy_pow_of_finite_torsionBy
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_finite_torsionBy_pow_of_finite_torsionBy.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Submodule.finite_torsionBy_pow_of_finite_torsionBy
+    {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (a : R)
+    (h : Finite (Submodule.torsionBy R M a)) (k : ℕ) :
+    Finite (Submodule.torsionBy R M (a ^ k)) := by p2m_exact_reverting @_root_.P2MW.S_Submodule_finite_torsionBy_pow_of_finite_torsionBy.solution
+
+end

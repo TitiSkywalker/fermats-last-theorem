@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_X1
 public import Definitions.Def_ModularCurve_HeckeDifferential
 public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-public import Theorems.Thm_KaehlerDifferential_exists_unique_smul_D_of_transcendental
+public import P2M.Sol.S_KaehlerDifferential_exists_unique_smul_D_of_transcendental
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

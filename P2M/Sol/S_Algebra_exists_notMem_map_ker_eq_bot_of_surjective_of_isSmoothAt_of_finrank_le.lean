@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Algebra_ker_algebraMap_eq_bot_of_formallySmooth_of_finrank_le
+public import P2M.Sol.S_Algebra_ker_algebraMap_eq_bot_of_formallySmooth_of_finrank_le
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

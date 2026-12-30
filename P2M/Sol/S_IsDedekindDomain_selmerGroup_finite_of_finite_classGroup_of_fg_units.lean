@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.DedekindDomain.SelmerGroup
 public import Mathlib.RingTheory.ClassGroup
 public import Mathlib.RingTheory.DedekindDomain.Factorization
@@ -6,6 +7,7 @@ public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.GroupTheory.QuotientGroup.Finite
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -311,3 +313,26 @@ theorem solution
   rw [selmerGroup.valuation_ker_eq]
   exact Finite.of_equiv _
     (Subgroup.subgroupOfEquivOfLe (selmerGroup.monotone (Set.empty_subset S))).symm.toEquiv
+
+end S_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open IsDedekindDomain
+
+universe u v
+theorem IsDedekindDomain.selmerGroup.finite_of_finite_classGroup_of_fg_units
+    {R : Type u} [CommRing R] [IsDedekindDomain R] {K : Type v} [Field K] [Algebra R K]
+    [IsFractionRing R K] {S : Set (HeightOneSpectrum R)} {n : ℕ} [hn : Fact (0 < n)]
+    [Finite (ClassGroup R)] [Monoid.FG Rˣ] [Finite S] :
+    Finite (selmerGroup (R := R) (K := K) (S := S) (n := n)) := by p2m_exact_reverting @_root_.P2MW.S_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units.solution
+
+end

@@ -2,7 +2,7 @@ module
 public import Theorems.Thm_CuspForm_dvd_half_sub_one_of_qCoeff_congr_sigmaPrimeTo
 public import Theorems.Thm_CuspForm_dvd_sq_sub_one_div_of_qCoeff_congr_sigmaPrimeTo
 public import Theorems.Thm_ModularCurve_eisensteinNumerator_eq_gcd
-public import Theorems.Thm_ModularCurve_cuspForm_gamma0_two_eq_zero_of_le_three
+public import P2M.Sol.S_ModularCurve_cuspForm_gamma0_two_eq_zero_of_le_three
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

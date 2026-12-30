@@ -1,9 +1,9 @@
 module
 public import Definitions.Def_CohCarrier_Tower
 public import Theorems.Thm_CohCarrier_threeCopy_injective_of_isEis
-public import Theorems.Thm_IharaLemma_resInj_of_reduction
-public import Theorems.Thm_IharaLemma_resKer_localized
-public import Theorems.Thm_IharaLemma_square_localized
+public import P2M.Sol.S_IharaLemma_resInj_of_reduction
+public import P2M.Sol.S_IharaLemma_resKer_localized
+public import P2M.Sol.S_IharaLemma_square_localized
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 set_option backward.proofsInPublic true
 set_option Elab.async true

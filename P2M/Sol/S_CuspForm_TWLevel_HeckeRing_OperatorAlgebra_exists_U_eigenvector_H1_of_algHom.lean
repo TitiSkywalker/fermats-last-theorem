@@ -3,7 +3,7 @@ public import Definitions.Def_CuspForm_TWLevelHeckeRing
 public import Theorems.Thm_CohCarrier_H1_moduleFinite
 public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
 public import Theorems.Thm_CohCarrier_HeckeData_finite_ML_and_free_ML
-public import Theorems.Thm_DeligneSerre_OperatorAlgebra_exists_eigenvector_baseChange_of_algHom
+public import P2M.Sol.S_DeligneSerre_OperatorAlgebra_exists_eigenvector_baseChange_of_algHom
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

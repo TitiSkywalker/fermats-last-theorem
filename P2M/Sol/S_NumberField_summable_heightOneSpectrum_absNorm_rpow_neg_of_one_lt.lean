@@ -1,10 +1,12 @@
 module
+
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.NumberTheory.RamificationInertia.Basic
 public import Mathlib.Analysis.PSeries
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -73,3 +75,25 @@ theorem solution
     _ ≤ (Module.finrank ℚ F : ℝ) * ∑' m : ℕ, (m : ℝ) ^ (-σ) := by
         gcongr
         exact hnat.sum_le_tsum _ (fun m _ => by positivity)
+
+end S_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open NumberField IsDedekindDomain
+
+theorem NumberField.summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+    (F : Type) [Field F] [NumberField F] {σ : ℝ} (hσ : 1 < σ) :
+    Summable fun v : HeightOneSpectrum (𝓞 F) => ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) ^ (-σ) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt.solution
+
+end

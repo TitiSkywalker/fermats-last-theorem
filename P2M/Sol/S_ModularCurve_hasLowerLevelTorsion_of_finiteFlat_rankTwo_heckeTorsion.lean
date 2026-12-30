@@ -1,6 +1,6 @@
 module
 public import Theorems.Thm_ModularCurve_hasJZeroNeronAtPDataCore
-public import Theorems.Thm_ModularCurve_atP_toric_exclusion
+public import P2M.Sol.S_ModularCurve_atP_toric_exclusion
 public import Theorems.Thm_ModularCurve_heckeTorsion_eq_bot_of_eisensteinAnnihilates
 set_option backward.proofsInPublic true
 set_option Elab.async true

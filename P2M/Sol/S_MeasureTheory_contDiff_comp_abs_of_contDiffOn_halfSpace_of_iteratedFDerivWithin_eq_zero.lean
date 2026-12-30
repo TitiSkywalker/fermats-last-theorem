@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -135,3 +137,26 @@ theorem solution
       · exact (hP.cont m hm).congr (fun y hy => by show Q y m = P y m; rw [hQH y hy])
       · exact (hP'.cont m hm).congr (fun y hy => by show Q y m = P' y m; rw [hQH' y hy])
   exact contDiffOn_univ.mp hG.contDiffOn
+
+end S_MeasureTheory_contDiff_comp_abs_of_contDiffOn_halfSpace_of_iteratedFDerivWithin_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_contDiff_comp_abs_of_contDiffOn_halfSpace_of_iteratedFDerivWithin_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem MeasureTheory.contDiff_comp_abs_of_contDiffOn_halfSpace_of_iteratedFDerivWithin_eq_zero
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    (D : E × ℝ → F) (hD : ContDiffOn ℝ (⊤ : ℕ∞) D {p : E × ℝ | 0 ≤ p.2})
+    (hflat : ∀ (n : ℕ) (e : E), iteratedFDerivWithin ℝ n D {p : E × ℝ | 0 ≤ p.2} (e, 0) = 0) :
+    ContDiff ℝ (⊤ : ℕ∞) (fun p : E × ℝ => D (p.1, |p.2|)) := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_contDiff_comp_abs_of_contDiffOn_halfSpace_of_iteratedFDerivWithin_eq_zero.solution
+
+end

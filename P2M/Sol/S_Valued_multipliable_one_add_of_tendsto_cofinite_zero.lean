@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -112,3 +114,26 @@ theorem solution
     {ι : Type*} (f : ι → K) (hf : Tendsto f cofinite (𝓝 0)) :
     Multipliable (fun i => 1 + f i) :=
   ValuedProdAux.multipliable_aux f hf
+
+end S_Valued_multipliable_one_add_of_tendsto_cofinite_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Valued_multipliable_one_add_of_tendsto_cofinite_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Filter Topology
+
+theorem Valued.multipliable_one_add_of_tendsto_cofinite_zero
+    {K : Type*} [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀] [CompleteSpace K]
+    {ι : Type*} (f : ι → K) (hf : Tendsto f cofinite (𝓝 0)) :
+    Multipliable (fun i => 1 + f i) := by p2m_exact_reverting @_root_.P2MW.S_Valued_multipliable_one_add_of_tendsto_cofinite_zero.solution
+
+end

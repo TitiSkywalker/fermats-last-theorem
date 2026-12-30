@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AnalyticOnNhd_log_norm_sub_mul_le_circleAverage
-public import Theorems.Thm_AnalyticOnNhd_integrableOn_log_norm_ball
-public import Theorems.Thm_Complex_integral_ball_eq_integral_smul_intervalIntegral_circleMap
+public import P2M.Sol.S_AnalyticOnNhd_log_norm_sub_mul_le_circleAverage
+public import P2M.Sol.S_AnalyticOnNhd_integrableOn_log_norm_ball
+public import P2M.Sol.S_Complex_integral_ball_eq_integral_smul_intervalIntegral_circleMap
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -57,3 +60,23 @@ theorem solution {F : ℂ → ℂ} {g : ℂ → ℝ} {c : ℂ}
     rw [integral_sub hψi hLi, setIntegral_const, smul_eq_mul]
   rw [setAverage_eq, smul_eq_mul, le_inv_mul_iff₀ hvol0]
   linarith
+
+end S_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball
+end P2MW
+end
+
+-- merged from Theorems/Thm_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem AnalyticOnNhd.log_norm_sub_mul_le_setAverage_ball {F : ℂ → ℂ} {g : ℂ → ℝ} {c : ℂ}
+    {R k M : ℝ} (hF : AnalyticOnNhd ℂ F (Metric.closedBall c R)) (hc : F c ≠ 0) (hR : 0 < R)
+    (hg : ContinuousOn g (Metric.closedBall c R)) (hM : ∀ z ∈ Metric.closedBall c R, g z ≤ M)
+    (hk : 0 ≤ k) :
+    Real.log ‖F c‖ - k * M ≤ ⨍ z in Metric.ball c R, (Real.log ‖F z‖ - k * g z) := by p2m_exact_reverting @_root_.P2MW.S_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball.solution
+
+end

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_LinearMap_isOpen_setOf_surjective_baseChange_residueField
+public import P2M.Sol.S_LinearMap_isOpen_setOf_surjective_baseChange_residueField
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -194,3 +197,33 @@ theorem solution
       haveI : Nontrivial A := (PrimeSpectrum.comap (algebraMap A B) q).nontrivial
       rw [Module.rankAtStalk_baseChange, Module.rankAtStalk_eq_finrank_of_free, Module.finrank_fin_fun]; rfl
     exact injective_of_surjective_of_rankAtStalk_eq (u.baseChange B) hsurj (funext fun q => (hrkF q).trans (hrkN q).symm)
+
+end
+end S_LinearMap_isOpen_setOf_bijective_baseChange_residueField_and_forall_bijective_baseChange_iff
+end P2MW
+end
+
+-- merged from Theorems/Thm_LinearMap_isOpen_setOf_bijective_baseChange_residueField_and_forall_bijective_baseChange_iff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+open scoped TensorProduct
+
+theorem LinearMap.isOpen_setOf_bijective_baseChange_residueField_and_forall_bijective_baseChange_iff
+    {A : Type u} [CommRing A] {M : Type v} [AddCommGroup M] [Module A M] [Module.Finite A M] [Module.Projective A M]
+    {m : ℕ} (u : (Fin m → A) →ₗ[A] M) :
+    IsOpen {𝔭 : PrimeSpectrum A | Function.Bijective (u.baseChange 𝔭.asIdeal.ResidueField)} ∧
+    ∀ (B : Type u) [CommRing B] [Algebra A B],
+      Function.Bijective (u.baseChange B) ↔
+        Set.range (PrimeSpectrum.comap (algebraMap A B)) ⊆
+          {𝔭 : PrimeSpectrum A | Function.Bijective (u.baseChange 𝔭.asIdeal.ResidueField)} := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_isOpen_setOf_bijective_baseChange_residueField_and_forall_bijective_baseChange_iff.solution
+
+end

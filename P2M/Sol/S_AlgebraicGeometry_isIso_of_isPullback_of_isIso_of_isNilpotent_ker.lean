@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
-public import Theorems.Thm_AlgebraicGeometry_stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isPullback_of_surjective
+public import P2M.Sol.S_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
+public import P2M.Sol.S_AlgebraicGeometry_stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isPullback_of_surjective
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -293,3 +296,35 @@ theorem solution
         rwa [Ideal.comap_map_of_bijective _ hιbij] at this
       · exact ConcreteCategory.bijective_of_isIso (φ₀.stalkMap x₀)
     exact (ConcreteCategory.isIso_iff_bijective _).mpr hbij
+
+end S_AlgebraicGeometry_isIso_of_isPullback_of_isIso_of_isNilpotent_ker
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIso_of_isPullback_of_isIso_of_isNilpotent_ker.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.isIso_of_isPullback_of_isIso_of_isNilpotent_ker
+    (T' T : Type u) [CommRing T'] [CommRing T] (π : T' →+* T) (hπ : Function.Surjective π)
+    (hker : IsNilpotent (RingHom.ker π))
+    {X Y X₀ Y₀ : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of T')) (q : Y ⟶ Spec (CommRingCat.of T'))
+    [Flat p] [LocallyOfFinitePresentation p] [Flat q] [LocallyOfFinitePresentation q]
+    (φ : X ⟶ Y) (hφ : φ ≫ q = p)
+    (p₀ : X₀ ⟶ Spec (CommRingCat.of T)) (q₀ : Y₀ ⟶ Spec (CommRingCat.of T))
+    (gX : X₀ ⟶ X) (hX : IsPullback gX p₀ p (Spec.map (CommRingCat.ofHom π)))
+    (gY : Y₀ ⟶ Y) (hY : IsPullback gY q₀ q (Spec.map (CommRingCat.ofHom π)))
+    (φ₀ : X₀ ⟶ Y₀) (hφ₀ : φ₀ ≫ gY = gX ≫ φ) (hφ₀q : φ₀ ≫ q₀ = p₀) [IsIso φ₀] :
+    IsIso φ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIso_of_isPullback_of_isIso_of_isNilpotent_ker.solution
+
+end

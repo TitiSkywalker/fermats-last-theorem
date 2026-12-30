@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
-public import Theorems.Thm_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
+public import P2M.Sol.S_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
+public import P2M.Sol.S_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -284,3 +287,31 @@ theorem solution
   ·
     exact IsIntegral.tower_bot (A := ↥A) (B := L) Subtype.val_injective
       (ProlongIntAux.isIntegral_of_mem A (a : L) a.2)
+
+end S_ValuationSubring_faithfullyFlat_and_isIntegral_of_henselianLocalRing_comap
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_faithfullyFlat_and_isIntegral_of_henselianLocalRing_comap.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem ValuationSubring.faithfullyFlat_and_isIntegral_of_henselianLocalRing_comap
+    {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
+    (A : ValuationSubring L)
+    [HenselianLocalRing ↥(A.comap (algebraMap K L))] [IsDiscreteValuationRing ↥(A.comap (algebraMap K L))]
+    [Algebra ↥(A.comap (algebraMap K L)) ↥A]
+    (halg : ∀ x : ↥(A.comap (algebraMap K L)),
+      ((algebraMap ↥(A.comap (algebraMap K L)) ↥A x : ↥A) : L) = algebraMap K L (x : K)) :
+    Module.FaithfullyFlat ↥(A.comap (algebraMap K L)) ↥A ∧
+      Algebra.IsIntegral ↥(A.comap (algebraMap K L)) ↥A := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_faithfullyFlat_and_isIntegral_of_henselianLocalRing_comap.solution
+
+end

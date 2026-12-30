@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
 public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_eq_sub_of_cocycle_of_isAffineOpen
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_eq_sub_of_cocycle_of_isAffineOpen
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Theorems.Thm_ModularCurve_DRModelPackage_exists_injective_monoidHom_algEquivZeroGroupCut_pFibre
-public import Theorems.Thm_QuotientGroup_eq_one_of_pow_char_pow_eq_one_pi_units_quotient_constRange
+public import P2M.Sol.S_QuotientGroup_eq_one_of_pow_char_pow_eq_one_pi_units_quotient_constRange
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

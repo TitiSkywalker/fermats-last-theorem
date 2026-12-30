@@ -7,7 +7,7 @@ public import Theorems.Thm_TateCurve_point_mul_eq_add_of_norm_eq_one
 public import Theorems.Thm_ModularCurve_tateCurve_pointX_C_eq_tateToricPoint_fst
 public import Theorems.Thm_ModularCurve_tateCurve_pointY_C_eq_tateToricPoint_snd
 public import Theorems.Thm_ModularCurve_tateCurve_curve_X_pow_eq_tateBase
-public import Theorems.Thm_HahnSeries_isAlgClosed_rat
+public import P2M.Sol.S_HahnSeries_isAlgClosed_rat
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

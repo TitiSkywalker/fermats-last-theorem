@@ -4,7 +4,7 @@ public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
 public import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
 public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-public import Theorems.Thm_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero
+public import P2M.Sol.S_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

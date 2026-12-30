@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.Etale.Field
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Definitions.Def_ModularCurve_QExpansionDiff
 public import Theorems.Thm_AlgebraicCurve_traceDiff_apply
-public import Theorems.Thm_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm
+public import P2M.Sol.S_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

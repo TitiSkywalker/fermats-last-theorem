@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_JLData
-public import Theorems.Thm_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
+public import P2M.Sol.S_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

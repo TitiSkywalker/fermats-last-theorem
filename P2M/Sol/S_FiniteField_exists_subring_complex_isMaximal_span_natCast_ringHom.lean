@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -115,3 +117,24 @@ theorem solution
       ← Polynomial.hom_eval₂, hαA, map_zero]
   let Φ : AdjoinRoot Q →+* A' ⧸ J := AdjoinRoot.lift i (Ideal.Quotient.mk J αA) hroot
   exact ⟨A'.toSubring, hmaxA', ⟨Φ.comp (ek.symm : k →+* AdjoinRoot Q)⟩⟩
+
+end S_FiniteField_exists_subring_complex_isMaximal_span_natCast_ringHom
+end P2MW
+end
+
+-- merged from Theorems/Thm_FiniteField_exists_subring_complex_isMaximal_span_natCast_ringHom.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem FiniteField.exists_subring_complex_isMaximal_span_natCast_ringHom
+    (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Finite k] [CharP k p] :
+    ∃ (A : Subring ℂ) (_ : (Ideal.span ({(p : A)} : Set A)).IsMaximal),
+      Nonempty (k →+* A ⧸ Ideal.span ({(p : A)} : Set A)) := by p2m_exact_reverting @_root_.P2MW.S_FiniteField_exists_subring_complex_isMaximal_span_natCast_ringHom.solution
+
+end

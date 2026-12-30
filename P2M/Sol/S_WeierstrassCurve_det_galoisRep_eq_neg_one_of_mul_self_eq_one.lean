@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_AlgEquiv_apply_eq_inv_of_pow_eq_one
+public import P2M.Sol.S_AlgEquiv_apply_eq_inv_of_pow_eq_one
 public import Theorems.Thm_WeierstrassCurve_apply_eq_pow_det_galoisRep_of_pow_eq_one
 public import Definitions.Def_EllipticCurve_FrobeniusTrace
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -132,3 +134,31 @@ theorem solution
     [IsDiscreteValuationRing (G.presheaf.stalk (π.base γ))] :
     IsIso (π.stalkMap γ) :=
   G3s.main π hgen hbir γ
+
+end S_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
+
+theorem AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_isIso_stalkMap_genericPoint
+    {Γ G : Scheme.{u}} [IsIntegral Γ] [IsIntegral G] (π : Γ ⟶ G)
+    (hgen : π.base (genericPoint Γ) = genericPoint G)
+    (hbir : IsIso (π.stalkMap (genericPoint Γ)))
+    (γ : Γ) (hγ : γ ≠ genericPoint Γ)
+    [IsDiscreteValuationRing (G.presheaf.stalk (π.base γ))] :
+    IsIso (π.stalkMap γ) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint.solution
+
+end

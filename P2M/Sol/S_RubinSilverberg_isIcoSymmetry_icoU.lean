@@ -7,8 +7,8 @@ public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
 public import Theorems.Thm_RubinSilverberg_kleinVHom_atomsU
 public import Theorems.Thm_RubinSilverberg_kleinHHom_atomsU
 public import Theorems.Thm_RubinSilverberg_kleinTHom_atomsU
-public import Theorems.Thm_RubinSilverberg_icoU_datumG
-public import Theorems.Thm_RubinSilverberg_icoU_datumGam
+public import P2M.Sol.S_RubinSilverberg_icoU_datumG
+public import P2M.Sol.S_RubinSilverberg_icoU_datumGam
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

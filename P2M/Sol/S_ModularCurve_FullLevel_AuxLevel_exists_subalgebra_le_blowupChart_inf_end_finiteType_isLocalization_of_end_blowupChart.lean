@@ -12,7 +12,7 @@ public import Definitions.Def_AlgebraicCurve_ConstantReduction
 public import Definitions.Def_ModularCurve_JqCoeff
 
 public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_verticalUnit_pow_centre_of_end_blowupChart
-public import Theorems.Thm_Algebra_exists_pow_mul_eq_of_mem_adjoin_div
+public import P2M.Sol.S_Algebra_exists_pow_mul_eq_of_mem_adjoin_div
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -41,3 +43,24 @@ theorem solution
   refine ⟨(1 - -x)⁻¹ - 1, hyM, ?_⟩
   have e : (1 : L) + ((1 - -x)⁻¹ - 1) = (1 + x)⁻¹ := by ring
   rw [e, mul_inv_cancel₀ hne]
+
+end S_exists_mem_addSubgroup_one_add_mul_one_add_eq_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_exists_mem_addSubgroup_one_add_mul_one_add_eq_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+theorem exists_mem_addSubgroup_one_add_mul_one_add_eq_one
+    {L : Type*} [NormedField L] [CompleteSpace L]
+    (M : AddSubgroup L) (hMclosed : IsClosed (M : Set L)) (hMmul : ∀ x y : L, x ∈ M → y ∈ M → x * y ∈ M)
+    (hMnorm : ∀ x ∈ M, ‖x‖ < 1) {x : L} (hx : x ∈ M) :
+    ∃ y ∈ M, (1 + x) * (1 + y) = 1 := by p2m_exact_reverting @_root_.P2MW.S_exists_mem_addSubgroup_one_add_mul_one_add_eq_one.solution
+
+end

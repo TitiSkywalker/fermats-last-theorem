@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMModuliProps
 public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-public import Theorems.Thm_Matrix_natCard_leftIdeal_ne_bot_ne_top_eq_and_inf_eq_bot
+public import P2M.Sol.S_Matrix_natCard_leftIdeal_ne_bot_ne_top_eq_and_inf_eq_bot
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

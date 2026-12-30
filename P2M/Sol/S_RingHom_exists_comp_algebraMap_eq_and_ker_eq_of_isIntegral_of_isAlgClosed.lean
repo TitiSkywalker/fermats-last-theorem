@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -52,3 +54,23 @@ theorem solution
       rw [θ.commutes] at hx
       exact (Ideal.mem_bot).mpr (hψinj (by rw [map_zero]; exact hx))
     rw [← RingHom.comap_ker, hker, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker]
+
+end S_RingHom_exists_comp_algebraMap_eq_and_ker_eq_of_isIntegral_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_RingHom_exists_comp_algebraMap_eq_and_ker_eq_of_isIntegral_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem RingHom.exists_comp_algebraMap_eq_and_ker_eq_of_isIntegral_of_isAlgClosed
+    {R S K : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.IsIntegral R S]
+    [Field K] [IsAlgClosed K] (χ : R →+* K)
+    (Q : Ideal S) [Q.IsPrime] (hQ : Q.comap (algebraMap R S) = RingHom.ker χ) :
+    ∃ χ' : S →+* K, χ'.comp (algebraMap R S) = χ ∧ RingHom.ker χ' = Q := by p2m_exact_reverting @_root_.P2MW.S_RingHom_exists_comp_algebraMap_eq_and_ker_eq_of_isIntegral_of_isAlgClosed.solution
+
+end

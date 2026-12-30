@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-public import Theorems.Thm_AlgebraicGeometry_exists_isOpenImmersion_of_isIso_stalkMap_of_locallyOfFiniteType
+public import P2M.Sol.S_AlgebraicGeometry_exists_isOpenImmersion_of_isIso_stalkMap_of_locallyOfFiniteType
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

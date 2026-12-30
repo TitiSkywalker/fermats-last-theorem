@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit
+public import P2M.Sol.S_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -93,3 +96,28 @@ theorem solution
       · simp only [Fin.lastCases_castSucc]
         rw [← map_pow, hv, ← MonoidHom.comp_apply, ← Units.map_comp]
         rfl
+
+end S_Algebra_exists_etale_faithfullyFlat_finite_forall_exists_units_pow_eq_of_isUnit
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_exists_etale_faithfullyFlat_finite_forall_exists_units_pow_eq_of_isUnit.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem Algebra.exists_etale_faithfullyFlat_finite_forall_exists_units_pow_eq_of_isUnit
+    (R : Type u) [CommRing R] {m : ℕ} (n : Fin m → ℕ) (hn : ∀ i, 0 < n i) (hnu : ∀ i, IsUnit ((n i : ℕ) : R))
+    (u : Fin m → Rˣ) :
+    ∃ (R' : Type u) (_ : CommRing R') (_ : Algebra R R') (_ : Module.Finite R R') (_ : Module.FaithfullyFlat R R')
+      (_ : Algebra.Etale R R') (v : Fin m → R'ˣ),
+      ∀ i, (v i) ^ (n i) = Units.map (algebraMap R R' : R →* R') (u i) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_etale_faithfullyFlat_finite_forall_exists_units_pow_eq_of_isUnit.solution
+
+end

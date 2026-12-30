@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_ModulesGlueOfCocycle
-public import Theorems.Thm_AlgebraicGeometry_isLocalization_map_app_pullback_fst_preimage_of_isAffineOpen
+public import P2M.Sol.S_AlgebraicGeometry_isLocalization_map_app_pullback_fst_preimage_of_isAffineOpen
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

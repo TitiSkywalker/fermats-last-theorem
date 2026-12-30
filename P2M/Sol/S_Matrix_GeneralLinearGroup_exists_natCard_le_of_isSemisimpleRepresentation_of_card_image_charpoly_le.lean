@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_Deformations_MatrixRepresentation
-public import Theorems.Thm_ModularCurve_SerreImage_contains_SL2
+public import P2M.Sol.S_ModularCurve_SerreImage_contains_SL2
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

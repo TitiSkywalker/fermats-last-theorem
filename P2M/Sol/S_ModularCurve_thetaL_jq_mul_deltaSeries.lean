@@ -4,7 +4,7 @@ public import Definitions.Def_ModularCurve_TateFormal
 public import Definitions.Def_ModularCurve_ModularUnit
 public import Definitions.Def_ModularCurve_QExpansionDiff
 public import Theorems.Thm_ModularCurve_eisenstein4_mul_thetaL_delta_sub_eq_eisenstein6_mul_delta
-public import Theorems.Thm_ModularCurve_theta_mul
+public import P2M.Sol.S_ModularCurve_theta_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -46,7 +46,7 @@ public import Mathlib.GroupTheory.Complement
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.Topology.Separation.Hausdorff
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_translateRight_mem_cuspFunctions_norm_toL2_eq_and_continuous
 set_option backward.proofsInPublic true
 set_option Elab.async true

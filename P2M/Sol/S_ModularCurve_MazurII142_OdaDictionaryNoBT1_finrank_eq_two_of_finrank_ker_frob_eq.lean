@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Definitions.Def_HeckeGalois_MazurCase1BundleNoBT1
+public import Definitions.Def_HeckeGalois_MazurCase1Bundle
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

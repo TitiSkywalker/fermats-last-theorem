@@ -7,7 +7,7 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.Order.Preorder.Finite
 public import Mathlib.Algebra.Algebra.Rat
 public import Definitions.Def_FLTPrelim_Ramification
-public import Theorems.Thm_WeierstrassCurve_slope_mem_of_shallow
+public import P2M.Sol.S_WeierstrassCurve_slope_mem_of_shallow
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

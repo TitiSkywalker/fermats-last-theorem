@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -34,3 +36,24 @@ theorem solution
   simp only at hu hr hs ht
   subst hu hr hs ht
   exact (WeierstrassCurve.VariableChange.one_def).symm
+
+end S_WeierstrassCurve_VariableChange_eq_one_of_smul_eq_of_u_eq_one_of_isUnit_six
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_VariableChange_eq_one_of_smul_eq_of_u_eq_one_of_isUnit_six.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem WeierstrassCurve.VariableChange.eq_one_of_smul_eq_of_u_eq_one_of_isUnit_six
+    (R : Type) [CommRing R] (h6 : IsUnit (6 : R))
+    (W : WeierstrassCurve R) (C : WeierstrassCurve.VariableChange R) (hC : C • W = W) (hu : C.u = 1) :
+    C = 1 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_VariableChange_eq_one_of_smul_eq_of_u_eq_one_of_isUnit_six.solution
+
+end

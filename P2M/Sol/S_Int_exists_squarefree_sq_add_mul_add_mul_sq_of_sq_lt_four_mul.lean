@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Nat_exists_squarefree_sq_add
+public import P2M.Sol.S_Nat_exists_squarefree_sq_add
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

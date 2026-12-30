@@ -1,10 +1,10 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
 public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-public import Theorems.Thm_HopfAlgebra_exists_basis_tateOort_two
+public import P2M.Sol.S_HopfAlgebra_exists_basis_tateOort_two
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

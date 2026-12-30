@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_charZero_functionField_of_hom_spec_of_charZero
+public import P2M.Sol.S_AlgebraicGeometry_charZero_functionField_of_hom_spec_of_charZero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

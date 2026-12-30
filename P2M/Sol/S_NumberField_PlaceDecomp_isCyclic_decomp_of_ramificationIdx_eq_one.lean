@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_NumberField_PlaceDecompositionAction
 public import Theorems.Thm_NumberField_PlaceDecomp_decomp_eq_one_of_ramificationIdx_eq_one
-public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
+public import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

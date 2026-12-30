@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_HenselianLocalRing_exists_pow_card_residueField_sub_one_eq_one_sub_mem_maximalIdeal
+public import P2M.Sol.S_HenselianLocalRing_exists_pow_card_residueField_sub_one_eq_one_sub_mem_maximalIdeal
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

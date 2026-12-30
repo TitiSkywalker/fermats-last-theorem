@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Complex_integral_ball_eq_integral_smul_circleMap
-public import Theorems.Thm_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
+public import P2M.Sol.S_Complex_integral_ball_eq_integral_smul_circleMap
+public import P2M.Sol.S_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -39,3 +42,22 @@ theorem solution {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℂ
   refine setIntegral_congr_fun measurableSet_Ioo fun r _ ↦ ?_
   simp only
   rw [integral_smul, integral_Ioo_neg_pi_pi_circleMap]
+
+end S_Complex_integral_ball_eq_integral_smul_intervalIntegral_circleMap
+end P2MW
+end
+
+-- merged from Theorems/Thm_Complex_integral_ball_eq_integral_smul_intervalIntegral_circleMap.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Complex.integral_ball_eq_integral_smul_intervalIntegral_circleMap {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℂ → E} {c : ℂ} {R : ℝ}
+    (hf : MeasureTheory.IntegrableOn f (Metric.ball c R)) :
+    ∫ z in Metric.ball c R, f z = ∫ r in Set.Ioo 0 R, r • ∫ θ in 0..2 * Real.pi, f (circleMap c r θ) := by p2m_exact_reverting @_root_.P2MW.S_Complex_integral_ball_eq_integral_smul_intervalIntegral_circleMap.solution
+
+end

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-public import Theorems.Thm_Matrix_exists_contDiffOn_upperTriangular_pos_diag_mul_orthogonal_eq
+public import P2M.Sol.S_Matrix_exists_contDiffOn_upperTriangular_pos_diag_mul_orthogonal_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

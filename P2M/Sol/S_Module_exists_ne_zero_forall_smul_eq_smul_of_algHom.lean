@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
@@ -13,6 +14,9 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.Noetherian.Basic
 public import P2M.Util
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.Algebra.Algebra.Hom
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -78,3 +82,19 @@ theorem solution {K A V : Type*} [Field K] [CommRing A] [Algebra K A] [AddCommGr
   have := hkill _ hmem
   rw [sub_smul, sub_eq_zero, algebraMap_smul] at this
   exact this
+
+end S_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Module.exists_ne_zero_forall_smul_eq_smul_of_algHom {K A V : Type*} [Field K] [CommRing A] [Algebra K A] [AddCommGroup V] [Module K V] [Module A V] [IsScalarTower K A V] [Module.Finite K V] [FaithfulSMul A V] (χ : A →ₐ[K] K) : ∃ v : V, v ≠ 0 ∧ ∀ a : A, a • v = χ a • v := by p2m_exact_reverting @_root_.P2MW.S_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom.solution
+
+end

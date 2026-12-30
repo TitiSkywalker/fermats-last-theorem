@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_NumberField_finrank_eq_one_of_forall_isUnramifiedAt
+public import P2M.Sol.S_NumberField_finrank_eq_one_of_forall_isUnramifiedAt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

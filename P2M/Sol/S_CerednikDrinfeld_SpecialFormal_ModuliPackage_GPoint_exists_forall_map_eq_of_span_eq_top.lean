@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-public import Theorems.Thm_Localization_Away_existsUnique_forall_algebraMap_eq_of_span_eq_top
+public import P2M.Sol.S_Localization_Away_existsUnique_forall_algebraMap_eq_of_span_eq_top
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

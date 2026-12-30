@@ -9,8 +9,8 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-public import Theorems.Thm_RatFunc_exists_algEquiv_apply_X_eq_moebius
-public import Theorems.Thm_Matrix_pow_five_eq_one_of_trace_sq_add_trace_sub_one
+public import P2M.Sol.S_RatFunc_exists_algEquiv_apply_X_eq_moebius
+public import P2M.Sol.S_Matrix_pow_five_eq_one_of_trace_sq_add_trace_sub_one
 public import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoS
 public import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoT
 public import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoU

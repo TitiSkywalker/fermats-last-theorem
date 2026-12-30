@@ -14,7 +14,7 @@ public import Definitions.Def_ModularCurve_JWidth
 public import Definitions.Def_ModularCurve_ModularUnit
 
 public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_range_subset_of_closedPoint_mem
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_range_subset_of_closedPoint_mem
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -10,7 +10,7 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 public import Mathlib.FieldTheory.Galois.IsGaloisGroup
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation
-public import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
+public import P2M.Sol.S_NumberField_exists_lift_mem_inertia_integralClosure
 public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.NumberTheory.RamificationInertia.Basic

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_X1
 public import Definitions.Def_ModularCurve_TateSlots
-public import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
+public import P2M.Sol.S_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
 public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
 set_option backward.proofsInPublic true
 set_option Elab.async true

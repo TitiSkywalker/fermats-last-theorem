@@ -2,7 +2,7 @@ module
 public import Definitions.Def_AutomorphicForm_AdelicLsXi
 public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Mathlib.Topology.Algebra.Support
-public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import P2M.Sol.S_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

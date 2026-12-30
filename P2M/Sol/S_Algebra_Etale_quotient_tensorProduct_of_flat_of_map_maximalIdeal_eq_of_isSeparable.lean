@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Module_Flat_finite_free_finrank_quotient_tensorProduct_of_map_maximalIdeal_eq
+public import P2M.Sol.S_Module_Flat_finite_free_finrank_quotient_tensorProduct_of_map_maximalIdeal_eq
 public import Theorems.Thm_Algebra_Etale_of_formallyUnramified_residueField_baseChange
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -88,3 +91,29 @@ theorem solution
       (B := (ResidueField (V ⧸ maximalIdeal V ^ m)) ⊗[V ⧸ maximalIdeal V ^ m] ((V ⧸ maximalIdeal V ^ m) ⊗[V] D)) e3.symm
   exact Algebra.Etale.of_formallyUnramified_residueField_baseChange (V ⧸ maximalIdeal V ^ m)
     ((V ⧸ maximalIdeal V ^ m) ⊗[V] D) hFU4
+
+end S_Algebra_Etale_quotient_tensorProduct_of_flat_of_map_maximalIdeal_eq_of_isSeparable
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_Etale_quotient_tensorProduct_of_flat_of_map_maximalIdeal_eq_of_isSeparable.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing TensorProduct
+
+theorem Algebra.Etale.quotient_tensorProduct_of_flat_of_map_maximalIdeal_eq_of_isSeparable
+    (V : Type) [CommRing V] [IsLocalRing V] [IsNoetherianRing V]
+    (D : Type) [CommRing D] [IsLocalRing D] [Algebra V D] [IsLocalHom (algebraMap V D)] [Module.Flat V D]
+    (hVD : (maximalIdeal V).map (algebraMap V D) = maximalIdeal D)
+    [Module.Finite (ResidueField V) (ResidueField D)] [Algebra.IsSeparable (ResidueField V) (ResidueField D)]
+    (m : ℕ) (hm : 0 < m) :
+    Algebra.Etale (V ⧸ maximalIdeal V ^ m) ((V ⧸ maximalIdeal V ^ m) ⊗[V] D) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_quotient_tensorProduct_of_flat_of_map_maximalIdeal_eq_of_isSeparable.solution
+
+end

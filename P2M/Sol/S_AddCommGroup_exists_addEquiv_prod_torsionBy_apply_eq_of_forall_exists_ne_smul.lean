@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -313,3 +315,25 @@ theorem solution
         σ ((e' (1, 0) : Submodule.torsionBy ℤ A n) : A) := by
   obtain ⟨v, hv⟩ := P2MKcCB.exists_isUnit_d e σ hns
   exact P2MKcCB.exists_addEquiv_of_isUnit e σ v hv
+
+end S_AddCommGroup_exists_addEquiv_prod_torsionBy_apply_eq_of_forall_exists_ne_smul
+end P2MW
+end
+
+-- merged from Theorems/Thm_AddCommGroup_exists_addEquiv_prod_torsionBy_apply_eq_of_forall_exists_ne_smul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem AddCommGroup.exists_addEquiv_prod_torsionBy_apply_eq_of_forall_exists_ne_smul
+    {A : Type*} [AddCommGroup A] (n : ℕ) [NeZero n]
+    (e : ZMod n × ZMod n ≃+ Submodule.torsionBy ℤ A n) (σ : A →+ A)
+    (hns : ∀ p : ℕ, p.Prime → p ∣ n → ∃ a : A, addOrderOf a = p ∧ ∀ k : ℕ, σ a ≠ k • a) :
+    ∃ e' : ZMod n × ZMod n ≃+ Submodule.torsionBy ℤ A n,
+      ((e' (0, 1) : Submodule.torsionBy ℤ A n) : A) =
+        σ ((e' (1, 0) : Submodule.torsionBy ℤ A n) : A) := by p2m_exact_reverting @_root_.P2MW.S_AddCommGroup_exists_addEquiv_prod_torsionBy_apply_eq_of_forall_exists_ne_smul.solution
+
+end

@@ -5,7 +5,7 @@ public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Definitions.Def_AlgebraicCurve_SemistableModel
 public import Definitions.Def_AlgebraicCurve_RegularProlongation
 public import Definitions.Def_ModularCurve_UVCrossingModel
-public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
+public import P2M.Sol.S_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

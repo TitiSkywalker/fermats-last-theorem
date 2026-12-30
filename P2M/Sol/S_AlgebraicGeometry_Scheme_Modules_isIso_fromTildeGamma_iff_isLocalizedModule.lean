@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_TopCat_Sheaf_isIso_of_isIso_app_of_isBasis
+public import P2M.Sol.S_TopCat_Sheaf_isIso_of_isIso_app_of_isBasis
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -60,3 +63,27 @@ theorem solution {R : CommRingCat.{u}}
       change Function.Bijective g
       rw [he]; exact e.bijective
     exact (ConcreteCategory.isIso_iff_bijective _).mpr hb
+
+end S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_iff_isLocalizedModule
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_iff_isLocalizedModule.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+open CategoryTheory AlgebraicGeometry Opposite
+
+theorem AlgebraicGeometry.Scheme.Modules.isIso_fromTildeGamma_iff_isLocalizedModule {R : CommRingCat.{u}}
+    (M : (Spec (.of R)).Modules) :
+    IsIso M.fromTildeΓ ↔ ∀ f : R, IsLocalizedModule (Submonoid.powers (M := R) f)
+      ((modulesSpecToSheaf.obj M).1.map
+        (homOfLE (le_top : PrimeSpectrum.basicOpen f ≤ ⊤)).op).hom := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_iff_isLocalizedModule.solution
+
+end

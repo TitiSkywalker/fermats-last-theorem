@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -122,3 +124,31 @@ theorem solution
   have hφbij : Function.Bijective φ :=
     ⟨Function.Injective.of_comp (f := ψ) h1.1, Function.Surjective.of_comp (g := ψ) h2.2⟩
   exact ⟨AlgEquiv.ofBijective φ hφbij, hφ⟩
+
+end S_Algebra_FormallySmooth_exists_algEquiv_comp_eq_of_isNilpotent_of_ker_eq_map
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_FormallySmooth_exists_algEquiv_comp_eq_of_isNilpotent_of_ker_eq_map.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v w x
+
+theorem Algebra.FormallySmooth.exists_algEquiv_comp_eq_of_isNilpotent_of_ker_eq_map
+    {R : Type u} [CommRing R] (I : Ideal R) (hI : IsNilpotent I)
+    {A : Type v} {A' : Type w} {A₀ : Type x} [CommRing A] [CommRing A'] [CommRing A₀]
+    [Algebra R A] [Algebra R A'] [Algebra R A₀]
+    [Algebra.FormallySmooth R A] [Algebra.FormallySmooth R A']
+    (g : A →ₐ[R] A₀) (g' : A' →ₐ[R] A₀)
+    (hg : Function.Surjective g) (hg' : Function.Surjective g')
+    (hkg : RingHom.ker g = I.map (algebraMap R A)) (hkg' : RingHom.ker g' = I.map (algebraMap R A')) :
+    ∃ e : A ≃ₐ[R] A', g'.comp (e : A →ₐ[R] A') = g := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallySmooth_exists_algEquiv_comp_eq_of_isNilpotent_of_ker_eq_map.solution
+
+end

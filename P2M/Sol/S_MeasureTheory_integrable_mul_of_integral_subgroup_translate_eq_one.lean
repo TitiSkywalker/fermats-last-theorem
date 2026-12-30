@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -196,3 +198,33 @@ theorem solution
     rw [enorm_mul, ← ofReal_norm (w x : ℂ), Complex.norm_real, Real.norm_of_nonneg (hw0 x)]
   simp_rw [h]
   exact P2mSectionIntegralB.lintegral_enorm_mul_lt_top T μ τ hT F hFm hC hFT w hw0 hwm hwc hw1
+
+end S_MeasureTheory_integrable_mul_of_integral_subgroup_translate_eq_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_integrable_mul_of_integral_subgroup_translate_eq_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.integrable_mul_of_integral_subgroup_translate_eq_one
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
+    [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    (T : Subgroup G) (hT : IsClosed (T : Set G)) [MeasurableSpace T] [BorelSpace T]
+    (μ : Measure G) [μ.IsHaarMeasure] (τ : Measure T) [τ.IsHaarMeasure] [τ.IsInvInvariant]
+    (F : G → ℂ) (hFm : Measurable F) (hFb : ∃ C : ℝ, ∀ x, ‖F x‖ ≤ C)
+    (hFT : ∀ (t : T) (x : G), F ((t : G) * x) = F x)
+    (w : G → ℝ)
+    (hw : (∀ x, 0 ≤ w x) ∧ Measurable w ∧ HasCompactSupport w ∧
+      ∀ x, F x ≠ 0 → ∫ t : T, w ((t : G) * x) ∂τ = 1) :
+    Integrable (fun x => F x * (w x : ℂ)) μ := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_integrable_mul_of_integral_subgroup_translate_eq_one.solution
+
+end

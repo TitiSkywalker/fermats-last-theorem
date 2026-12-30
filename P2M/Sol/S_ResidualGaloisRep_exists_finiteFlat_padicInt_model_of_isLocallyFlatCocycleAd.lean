@@ -5,7 +5,7 @@ public import Definitions.Def_GroupCohomology_TangentSpace
 public import Definitions.Def_ExtEndgame_ProductionDatum
 public import Definitions.Def_GaloisRep_LocalFlatClasses
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_quotient_of_equivariant_surjection
+public import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_padicInt_quotient_of_equivariant_surjection
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -36,3 +39,28 @@ theorem solution
     simp only [Scheme.Hom.appLE]
     rw [← Category.assoc, f.naturality, Category.assoc, ← Functor.map_comp]
     rfl
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.comap_ofIdealTop
+    {X Y : Scheme.{u}} (I : Ideal Γ(Y, ⊤)) (f : X ⟶ Y) :
+    (Scheme.IdealSheafData.ofIdealTop I).comap f
+      = Scheme.IdealSheafData.ofIdealTop (I.map f.appTop.hom) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop.solution
+
+end

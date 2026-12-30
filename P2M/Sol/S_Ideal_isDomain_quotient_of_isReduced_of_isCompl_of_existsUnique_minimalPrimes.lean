@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -69,3 +71,25 @@ theorem solution
       _ = I := (Ideal.radical_eq_iff).mpr hrad
   rw [Ideal.Quotient.isDomain_iff_prime, hIeq]
   exact h𝔭p
+
+end S_Ideal_isDomain_quotient_of_isReduced_of_isCompl_of_existsUnique_minimalPrimes
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_isDomain_quotient_of_isReduced_of_isCompl_of_existsUnique_minimalPrimes.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Ideal.isDomain_quotient_of_isReduced_of_isCompl_of_existsUnique_minimalPrimes
+    (R : Type) [CommRing R] [IsReduced R] (I J : Ideal R) (hIJ : IsCompl I J)
+    [Nontrivial (R ⧸ I)]
+    (huniq : ∃! 𝔭 : Ideal R, 𝔭 ∈ (⊥ : Ideal R).minimalPrimes ∧ I ≤ 𝔭) :
+    IsDomain (R ⧸ I) := by p2m_exact_reverting @_root_.P2MW.S_Ideal_isDomain_quotient_of_isReduced_of_isCompl_of_existsUnique_minimalPrimes.solution
+
+end

@@ -1,9 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-public import Theorems.Thm_ringKrullDim_le_of_ringHom_isIntegral
-public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
-public import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_ringKrullDim_stalk_eq
+public import P2M.Sol.S_ringKrullDim_le_of_ringHom_isIntegral
+public import P2M.Sol.S_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
+public import P2M.Sol.S_AlgebraicGeometry_IsOpenImmersion_ringKrullDim_stalk_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

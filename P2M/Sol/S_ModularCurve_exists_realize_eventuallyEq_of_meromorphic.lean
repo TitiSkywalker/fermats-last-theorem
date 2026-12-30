@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-public import Theorems.Thm_ModularCurve_exists_modularForm_eventuallyEq_div_of_meromorphic
+public import P2M.Sol.S_ModularCurve_exists_modularForm_eventuallyEq_div_of_meromorphic
 public import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange
 public import Theorems.Thm_ModularCurve_realize_eq_div
 set_option backward.proofsInPublic true

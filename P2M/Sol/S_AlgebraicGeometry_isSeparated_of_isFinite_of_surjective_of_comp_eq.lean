@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -38,3 +40,25 @@ theorem solution
     rw [hrange]
     exact q.isClosedMap _ (pullback.diagonal f).isClosedEmbedding.isClosed_range
   exact ⟨IsClosedImmersion.of_isPreimmersion _ hclosed⟩
+
+end S_AlgebraicGeometry_isSeparated_of_isFinite_of_surjective_of_comp_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isSeparated_of_isFinite_of_surjective_of_comp_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.isSeparated_of_isFinite_of_surjective_of_comp_eq
+    {X Y S : Scheme.{0}} (p : X ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S) (h : p ≫ g = f)
+    [IsFinite p] [Surjective p] [IsSeparated f] : IsSeparated g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isSeparated_of_isFinite_of_surjective_of_comp_eq.solution
+
+end

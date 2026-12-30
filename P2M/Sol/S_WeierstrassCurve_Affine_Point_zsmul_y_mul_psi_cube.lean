@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_EllipticCurve_DivisionPolynomialOmega
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

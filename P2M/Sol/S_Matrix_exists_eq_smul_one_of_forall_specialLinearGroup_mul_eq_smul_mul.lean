@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -92,3 +94,26 @@ theorem solution
   refine ⟨a, ?_⟩
   rw [hBe, hb0, hp0, ← had]
   ext i j; fin_cases i <;> fin_cases j <;> simp
+
+end S_Matrix_exists_eq_smul_one_of_forall_specialLinearGroup_mul_eq_smul_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_exists_eq_smul_one_of_forall_specialLinearGroup_mul_eq_smul_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Matrix.exists_eq_smul_one_of_forall_specialLinearGroup_mul_eq_smul_mul
+    (q : ℕ) (k : Type) [Field k] (φ : ZMod q →+* k)
+    (B : Matrix (Fin 2) (Fin 2) k) (hB : B.det ≠ 0)
+    (h : ∀ γ : Matrix.SpecialLinearGroup (Fin 2) (ZMod q), ∃ c : k,
+      B * (γ : Matrix (Fin 2) (Fin 2) (ZMod q)).map φ = c • ((γ : Matrix (Fin 2) (Fin 2) (ZMod q)).map φ * B)) :
+    ∃ a : k, B = a • (1 : Matrix (Fin 2) (Fin 2) k) := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_eq_smul_one_of_forall_specialLinearGroup_mul_eq_smul_mul.solution
+
+end

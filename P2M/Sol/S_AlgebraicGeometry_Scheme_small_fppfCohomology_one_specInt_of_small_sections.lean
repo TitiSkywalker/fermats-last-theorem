@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-public import Theorems.Thm_CategoryTheory_Sheaf_preservesInjectiveObjects_sheafCompose_uliftFunctor
+public import P2M.Sol.S_CategoryTheory_Sheaf_preservesInjectiveObjects_sheafCompose_uliftFunctor
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

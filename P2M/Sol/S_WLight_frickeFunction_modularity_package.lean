@@ -22,7 +22,7 @@ public import Mathlib.RingTheory.Polynomial.RationalRoot
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.RingTheory.PowerSeries.Order
 public import Mathlib.RingTheory.Polynomial.IsIntegral
-public import Theorems.Thm_ModularForm_weierstrassP_torsion_qExpansion_package
+public import P2M.Sol.S_ModularForm_weierstrassP_torsion_qExpansion_package
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -97,3 +99,24 @@ theorem solution {G : Type} [Group G] (V : Type) [AddCommGroup V] [Module.Free �
   have hfg := Rep.apply_eq_zero_iff_of_shortExact hX
   exact Rep.shortExact_of_hom₄ (Rep.ihom_map_hom_injective (Rep.of ρ) X.f hf)
     (Rep.ihom_map_hom_surjective V ρ X.g hg) (Rep.ihom_map_hom_apply_eq_zero_iff (Rep.of ρ) hf hfg)
+
+end S_Rep_shortExact_map_ihom_of_free
+end P2MW
+end
+
+-- merged from Theorems/Thm_Rep_shortExact_map_ihom_of_free.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory
+theorem Rep.shortExact_map_ihom_of_free {G : Type} [Group G] (V : Type) [AddCommGroup V] [Module.Free ℤ V]
+    (ρ : Representation ℤ G V) {X : ShortComplex (Rep ℤ G)} (hX : X.ShortExact) :
+    (X.map (ihom (Rep.of ρ))).ShortExact := by p2m_exact_reverting @_root_.P2MW.S_Rep_shortExact_map_ihom_of_free.solution
+
+end

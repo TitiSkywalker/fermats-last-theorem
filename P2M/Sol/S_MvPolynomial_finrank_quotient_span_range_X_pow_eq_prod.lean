@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -120,3 +122,25 @@ theorem solution
     Module.finrank k (MvPolynomial ι k ⧸
       Ideal.span (Set.range fun i : ι => (MvPolynomial.X i : MvPolynomial ι k) ^ N i)) = ∏ i, N i :=
   MvPolynomial.TruncatedBox.finrank_quotient k N
+
+end
+end S_MvPolynomial_finrank_quotient_span_range_X_pow_eq_prod
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPolynomial_finrank_quotient_span_range_X_pow_eq_prod.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+
+theorem MvPolynomial.finrank_quotient_span_range_X_pow_eq_prod
+    (k : Type u) [CommRing k] [Nontrivial k] {ι : Type v} [Fintype ι] (N : ι → ℕ) :
+    Module.finrank k (MvPolynomial ι k ⧸
+      Ideal.span (Set.range fun i : ι => (MvPolynomial.X i : MvPolynomial ι k) ^ N i)) = ∏ i, N i := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_finrank_quotient_span_range_X_pow_eq_prod.solution
+
+end

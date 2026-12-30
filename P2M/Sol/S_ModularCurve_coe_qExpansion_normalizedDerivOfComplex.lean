@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_QExpansionDiff
-public import Theorems.Thm_ModularCurve_theta_coeff
+public import P2M.Sol.S_ModularCurve_theta_coeff
 public import Mathlib.NumberTheory.ModularForms.Derivative
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv

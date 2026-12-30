@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -142,3 +144,22 @@ theorem solution
     (h : {xy : F × F | W.toAffine.Equation xy.1 xy.2 ∧ V.toAffine.Equation xy.1 xy.2}.Infinite) :
     W = V :=
   WeierstrassCurve.eq_of_infinite_setOf_equation h
+
+end S_WeierstrassCurve_eq_of_infinite_setOf_equation
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_eq_of_infinite_setOf_equation.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem WeierstrassCurve.eq_of_infinite_setOf_equation
+    {F : Type*} [Field F] {W V : WeierstrassCurve F}
+    (h : {xy : F × F | W.toAffine.Equation xy.1 xy.2 ∧ V.toAffine.Equation xy.1 xy.2}.Infinite) :
+    W = V := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_eq_of_infinite_setOf_equation.solution
+
+end

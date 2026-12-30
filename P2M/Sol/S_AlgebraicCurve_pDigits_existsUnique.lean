@@ -4,7 +4,7 @@ public import Definitions.Def_AlgebraicCurve_Differentials
 public import Mathlib.FieldTheory.Perfect
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Theorems.Thm_AlgebraicCurve_existsUnique_pDigits_of_transcendental
-public import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
+public import P2M.Sol.S_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+public import P2M.Sol.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -873,3 +876,30 @@ theorem solution
     ∃ h : F, P₀.valuation (algebraMap F F' h * g) = 1 :=
   ValuationSubring.IndepMember.exists_valuation_mul_eq_one_of_forall_sup_eq_top Q S hS cls hcls ω hω
     hind hcard P₀ hP₀ hindep g hg
+
+end S_ValuationSubring_exists_valuation_mul_eq_one_of_forall_sup_eq_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_valuation_mul_eq_one_of_forall_sup_eq_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationSubring.exists_valuation_mul_eq_one_of_forall_sup_eq_top
+    {F F' : Type*} [Field F] [Field F'] [Algebra F F'] [FiniteDimensional F F']
+    (Q : ValuationSubring F) (S : Finset (ValuationSubring F'))
+    (hS : ∀ P ∈ S, P.comap (algebraMap F F') = Q)
+    {σ : Type*} [Fintype σ] (cls : σ → ValuationSubring F') (hcls : ∀ s, cls s ∈ S)
+    (ω : σ → F') (hω : ∀ s, ω s ∈ cls s)
+    (hind : ∀ P ∈ S, ∀ a : σ → F, (∀ s, a s ∈ Q) → (∀ s, cls s ≠ P → a s = 0) →
+      (∃ s, Q.valuation (a s) = 1) → P.valuation (∑ s, algebraMap F F' (a s) * ω s) = 1)
+    (hcard : Module.finrank F F' ≤ Fintype.card σ)
+    (P₀ : ValuationSubring F') (hP₀ : P₀ ∈ S) (hindep : ∀ P ∈ S, P ≠ P₀ → P₀ ⊔ P = ⊤)
+    (g : F') (hg : g ≠ 0) :
+    ∃ h : F, P₀.valuation (algebraMap F F' h * g) = 1 := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_valuation_mul_eq_one_of_forall_sup_eq_top.solution
+
+end

@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_ProjSpace
-public import Theorems.Thm_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj
+public import P2M.Sol.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -344,3 +347,32 @@ theorem solution
     · simpa [hV'] using hV
   exact AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_isAffineHom_proj
     (MvPolynomial.homogeneousSubmodule (Fin 2) R) π F
+
+end S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_finset_of_twoCharts
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_finset_of_twoCharts.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~exists_isAffineOpen_forall_mem_of_isAffineHom_proj"
+
+theorem AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_finset_of_twoCharts
+    {R : Type u} [CommRing R] {X : Scheme.{u}} (c : X ⟶ Spec (CommRingCat.of R))
+    (U V : X.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ⊔ V = ⊤)
+    (f : Γ(X, U)) (g : Γ(X, V))
+    (hf : U ⊓ V = X.basicOpen f) (hg : U ⊓ V = X.basicOpen g)
+    (hfg : (X.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op).hom f *
+      (X.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom g = 1)
+    (F : Finset X) : ∃ W : X.Opens, IsAffineOpen W ∧ ∀ x ∈ F, x ∈ W := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_finset_of_twoCharts.solution
+
+end

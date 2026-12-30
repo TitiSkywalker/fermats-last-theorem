@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_MvFormalGroup_EndRingV2
 public import Definitions.Def_MvFormalGroup_TwoCocycle
-public import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+public import P2M.Sol.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

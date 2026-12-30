@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_RationalEnd
 public import Theorems.Thm_WeierstrassCurve_exists_polynomial_rep_of_injective_of_mem_rationalHomSet
-public import Theorems.Thm_WeierstrassCurve_finite_stabilizer_variableChange
+public import P2M.Sol.S_WeierstrassCurve_finite_stabilizer_variableChange
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

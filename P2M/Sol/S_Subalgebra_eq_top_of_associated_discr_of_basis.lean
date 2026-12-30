@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -48,3 +50,24 @@ theorem solution
   intro a _
   rw [← b'.sum_repr a]
   exact B.sum_mem fun j _ => B.smul_mem (hb' j) _
+
+end S_Subalgebra_eq_top_of_associated_discr_of_basis
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subalgebra_eq_top_of_associated_discr_of_basis.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+theorem Subalgebra.eq_top_of_associated_discr_of_basis
+    {R A ι : Type} [CommRing R] [IsDomain R] [CommRing A] [Algebra R A] [Fintype ι] [DecidableEq ι]
+    (b' : Module.Basis ι R A) (B : Subalgebra R A) (b : Module.Basis ι R ↥B)
+    (hdiscr : Associated (Algebra.discr R (fun i => ((b i : ↥B) : A))) (Algebra.discr R b'))
+    (hne : Algebra.discr R b' ≠ 0) : B = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_Subalgebra_eq_top_of_associated_discr_of_basis.solution
+
+end

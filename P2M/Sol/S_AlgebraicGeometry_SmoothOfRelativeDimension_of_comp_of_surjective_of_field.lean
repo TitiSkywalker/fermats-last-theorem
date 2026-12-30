@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective
-public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_smoothOfRelativeDimension_of_surjective
+public import P2M.Sol.S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective
+public import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_smoothOfRelativeDimension_of_surjective
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -24,3 +27,27 @@ theorem solution
   haveI : Smooth fQ := AlgebraicGeometry.Smooth.of_comp_of_smooth_of_surjective q fQ
   exact AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_of_smoothOfRelativeDimension_of_surjective q fQ g h
 
+end S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_surjective_of_field
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_surjective_of_field.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_of_surjective_of_field
+    {k : Type u} [Field k] {G Q : Scheme.{u}} [Nonempty G] (fQ : Q ⟶ Spec (CommRingCat.of k)) (q : G ⟶ Q)
+    (g h : ℕ) [SmoothOfRelativeDimension g (q ≫ fQ)] [SmoothOfRelativeDimension h q] [Surjective q]
+    [QuasiCompact q] : SmoothOfRelativeDimension (g - h) fQ ∧ h ≤ g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_surjective_of_field.solution
+
+end

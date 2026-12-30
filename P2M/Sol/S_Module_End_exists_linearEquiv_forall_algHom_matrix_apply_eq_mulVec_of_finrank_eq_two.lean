@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -100,3 +102,24 @@ theorem solution
   simp only [Pi.add_apply, Pi.smul_apply, Module.Basis.equivFun_self, Matrix.mulVec, dotProduct,
     Fin.sum_univ_two, smul_eq_mul]
   fin_cases i <;> fin_cases l <;> simp
+
+end S_Module_End_exists_linearEquiv_forall_algHom_matrix_apply_eq_mulVec_of_finrank_eq_two
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_End_exists_linearEquiv_forall_algHom_matrix_apply_eq_mulVec_of_finrank_eq_two.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Module.End.exists_linearEquiv_forall_algHom_matrix_apply_eq_mulVec_of_finrank_eq_two
+    (k : Type*) [Field k] (W : Type*) [AddCommGroup W] [Module k W] [Module.Finite k W]
+    (hW : Module.finrank k W = 2) (ψ : Matrix (Fin 2) (Fin 2) k →ₐ[k] (W →ₗ[k] W)) :
+    ∃ e : W ≃ₗ[k] (Fin 2 → k), ∀ (m : Matrix (Fin 2) (Fin 2) k) (w : W), e (ψ m w) = m.mulVec (e w) := by p2m_exact_reverting @_root_.P2MW.S_Module_End_exists_linearEquiv_forall_algHom_matrix_apply_eq_mulVec_of_finrank_eq_two.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -285,3 +287,29 @@ theorem solution
       MeasureTheory.volume (NumberField.mixedEmbedding.fundamentalCone.normLeOne K) *
         ENNReal.ofReal (Real.log (b / a)) :=
   NumberField.mixedEmbedding.fundamentalCone.ConeSlab.main K ha hab
+
+end S_NumberField_mixedEmbedding_fundamentalCone_setLIntegral_inv_norm_eq_volume_normLeOne_mul_log
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_mixedEmbedding_fundamentalCone_setLIntegral_inv_norm_eq_volume_normLeOne_mul_log.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory NumberField NumberField.mixedEmbedding
+open scoped Classical
+
+theorem NumberField.mixedEmbedding.fundamentalCone.setLIntegral_inv_norm_eq_volume_normLeOne_mul_log
+    (K : Type) [Field K] [NumberField K] (a b : ℝ) (ha : 0 < a) (hab : a ≤ b) :
+    ∫⁻ x in NumberField.mixedEmbedding.fundamentalCone K ∩
+        {x | NumberField.mixedEmbedding.norm x ∈ Set.Icc a b},
+        ENNReal.ofReal (NumberField.mixedEmbedding.norm x)⁻¹ =
+      volume (NumberField.mixedEmbedding.fundamentalCone.normLeOne K) * ENNReal.ofReal (Real.log (b / a)) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_mixedEmbedding_fundamentalCone_setLIntegral_inv_norm_eq_volume_normLeOne_mul_log.solution
+
+end

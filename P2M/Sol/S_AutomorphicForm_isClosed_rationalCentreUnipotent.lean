@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
-public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import P2M.Sol.S_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

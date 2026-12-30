@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_M4aLocalCFT_VocabDefs
-public import Theorems.Thm_M4aLocalCFT_herbrandQuotient_eq_one_of_cohTrivial_finiteIndex
+public import P2M.Sol.S_M4aLocalCFT_herbrandQuotient_eq_one_of_cohTrivial_finiteIndex
 public import Theorems.Thm_M4aLocalCFT_unitsDecomp_exists_cohTrivial_finiteIndex
 set_option backward.proofsInPublic true
 set_option Elab.async true

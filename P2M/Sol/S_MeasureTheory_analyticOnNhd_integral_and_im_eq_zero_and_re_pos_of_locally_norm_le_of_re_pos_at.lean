@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_MeasureTheory_differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le
+public import P2M.Sol.S_MeasureTheory_differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -62,3 +65,35 @@ theorem solution
       isOpen_Ioi.preimage (Complex.continuous_re.comp (hcont σ hσ))
     exact lt_of_lt_of_le (hopen _ hop (hpt σ hσ)) (measure_mono hsub)
 
+end S_MeasureTheory_analyticOnNhd_integral_and_im_eq_zero_and_re_pos_of_locally_norm_le_of_re_pos_at
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_analyticOnNhd_integral_and_im_eq_zero_and_re_pos_of_locally_norm_le_of_re_pos_at.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.analyticOnNhd_integral_and_im_eq_zero_and_re_pos_of_locally_norm_le_of_re_pos_at
+    {Y : Type*} [TopologicalSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] (μ : Measure Y)
+    (a : ℝ) (F : ℂ → Y → ℂ)
+    (hmeas : ∀ s : ℂ, AEStronglyMeasurable (F s) μ)
+    (hhol : ∀ y : Y, Differentiable ℂ (fun s => F s y))
+    (hdom : ∀ s₀ : ℂ, a < s₀.re → ∃ ε : ℝ, 0 < ε ∧ ∃ M : Y → ℝ, Integrable M μ ∧
+      ∀ s ∈ Metric.ball s₀ ε, ∀ y : Y, ‖F s y‖ ≤ M y)
+    (hreal : ∀ σ : ℝ, a < σ → ∀ y : Y, (F σ y).im = 0 ∧ 0 ≤ (F σ y).re)
+    (hcont : ∀ σ : ℝ, a < σ → Continuous (F σ))
+    (y₀ : Y) (hpt : ∀ σ : ℝ, a < σ → 0 < (F σ y₀).re)
+    (hopen : ∀ U : Set Y, IsOpen U → y₀ ∈ U → 0 < μ U) :
+    (∀ s : ℂ, a < s.re → Integrable (F s) μ) ∧
+      AnalyticOnNhd ℂ (fun s : ℂ => ∫ y, F s y ∂μ) {s : ℂ | a < s.re} ∧
+      (∀ σ : ℝ, a < σ → (∫ y, F σ y ∂μ).im = 0 ∧ 0 < (∫ y, F σ y ∂μ).re) := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_analyticOnNhd_integral_and_im_eq_zero_and_re_pos_of_locally_norm_le_of_re_pos_at.solution
+
+end

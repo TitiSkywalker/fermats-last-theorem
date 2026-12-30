@@ -30,8 +30,8 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 public import Mathlib.RingTheory.Ideal.GoingUp
-public import Theorems.Thm_CyclicPowerRelations_presentation
-public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import P2M.Sol.S_CyclicPowerRelations_presentation
+public import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

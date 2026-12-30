@@ -30,7 +30,7 @@ public import Mathlib.Algebra.CharP.Basic
 public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Data.Int.GCD
 public import Mathlib.FieldTheory.Galois.Profinite
-public import Theorems.Thm_ValuationSubring_exists_pow_eq_of_kummer_descent
+public import P2M.Sol.S_ValuationSubring_exists_pow_eq_of_kummer_descent
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

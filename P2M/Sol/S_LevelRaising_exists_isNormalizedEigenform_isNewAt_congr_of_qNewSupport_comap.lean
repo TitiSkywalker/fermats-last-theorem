@@ -6,7 +6,7 @@ public import Definitions.Def_CuspForm_AtkinLehnerOperator
 public import Definitions.Def_FreyPackage_LevelRaising
 public import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_isNewAt_of_heckeAlgebra_support
 public import Theorems.Thm_CuspForm_exists_conj_isNormalizedEigenform_isNewAt
-public import Theorems.Thm_integralClosure_exists_complex_ringEquiv_apply_eq
+public import P2M.Sol.S_integralClosure_exists_complex_ringEquiv_apply_eq
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true

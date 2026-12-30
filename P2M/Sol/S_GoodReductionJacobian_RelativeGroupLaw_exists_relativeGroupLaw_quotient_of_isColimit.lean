@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_JacJ1Iface
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
-public import Theorems.Thm_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

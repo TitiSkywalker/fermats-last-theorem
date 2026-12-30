@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -647,3 +649,25 @@ theorem solution
     (hle : Nat.card H ≤ 24) :
     Nat.card H ∣ 16 :=
   gapsw7_x2_card_dvd_sixteen_of_cartan_conj H (gapsw6_w4_census_cartan_containment H hirr hdet hle)
+
+end S_Matrix_GeneralLinearGroup_card_subgroup_dvd_sixteen_of_forall_det_of_card_le_fin_two_zmod_three
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_GeneralLinearGroup_card_subgroup_dvd_sixteen_of_forall_det_of_card_le_fin_two_zmod_three.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Matrix.GeneralLinearGroup.card_subgroup_dvd_sixteen_of_forall_det_of_card_le_fin_two_zmod_three
+    (H : Subgroup (GL (Fin 2) (ZMod 3)))
+    (hirr : ¬ ∃ v : Fin 2 → ZMod 3, v ≠ 0 ∧ ∀ h ∈ H, ∃ c : ZMod 3,
+      Matrix.mulVec (h : Matrix (Fin 2) (Fin 2) (ZMod 3)) v = c • v)
+    (hdet : ∀ d : (ZMod 3)ˣ, ∃ h ∈ H, Matrix.GeneralLinearGroup.det h = d)
+    (hle : Nat.card H ≤ 24) :
+    Nat.card H ∣ 16 := by p2m_exact_reverting @_root_.P2MW.S_Matrix_GeneralLinearGroup_card_subgroup_dvd_sixteen_of_forall_det_of_card_le_fin_two_zmod_three.solution
+
+end

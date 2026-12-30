@@ -2,7 +2,7 @@ module
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.LinearAlgebra.Determinant
 public import Definitions.Def_EllipticCurve_TateModule
-public import Theorems.Thm_PadicInt_natCard_quotient_range_eq_pow_valuation_det
+public import P2M.Sol.S_PadicInt_natCard_quotient_range_eq_pow_valuation_det
 public import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
 set_option backward.proofsInPublic true
 set_option Elab.async true

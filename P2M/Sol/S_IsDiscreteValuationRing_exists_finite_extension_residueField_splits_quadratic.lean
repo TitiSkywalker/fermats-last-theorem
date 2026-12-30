@@ -1,6 +1,15 @@
 module
-public import Theorems.Thm_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
+
+public import P2M.Sol.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
 public import Mathlib
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.Algebra.CharZero.Defs
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -282,3 +291,32 @@ theorem solution
         z ^ 2 - IsLocalRing.ResidueField.map (algebraMap 𝒪 𝒪') a * z + IsLocalRing.ResidueField.map (algebraMap 𝒪 𝒪') b =
           (z - x) * (z - y) :=
   K7Engine.main
+
+end S_IsDiscreteValuationRing_exists_finite_extension_residueField_splits_quadratic
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_exists_finite_extension_residueField_splits_quadratic.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsDiscreteValuationRing.exists_finite_extension_residueField_splits_quadratic
+    {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]
+    [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪] [Finite (IsLocalRing.ResidueField 𝒪)] [CharZero 𝒪] :
+    ∃ (𝒪' : Type) (_ : CommRing 𝒪') (_ : IsDomain 𝒪') (_ : IsDiscreteValuationRing 𝒪')
+      (_ : IsAdicComplete (IsLocalRing.maximalIdeal 𝒪') 𝒪')
+      (_ : Finite (IsLocalRing.ResidueField 𝒪')) (_ : CharZero 𝒪')
+      (_ : Algebra 𝒪 𝒪') (_ : Module.Finite 𝒪 𝒪') (_ : IsLocalHom (algebraMap 𝒪 𝒪')),
+    Function.Injective (algebraMap 𝒪 𝒪') ∧
+    ∀ a b : IsLocalRing.ResidueField 𝒪, ∃ x y : IsLocalRing.ResidueField 𝒪',
+      ∀ z : IsLocalRing.ResidueField 𝒪',
+        z ^ 2 - IsLocalRing.ResidueField.map (algebraMap 𝒪 𝒪') a * z + IsLocalRing.ResidueField.map (algebraMap 𝒪 𝒪') b =
+          (z - x) * (z - y) := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_exists_finite_extension_residueField_splits_quadratic.solution
+
+end

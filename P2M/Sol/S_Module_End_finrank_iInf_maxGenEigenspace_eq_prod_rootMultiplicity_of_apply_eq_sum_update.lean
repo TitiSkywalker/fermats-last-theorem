@@ -10,7 +10,7 @@ public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.Finsupp.Defs
 public import Mathlib.Data.Fintype.Option
-public import Theorems.Thm_Module_End_finrank_iInf_maxGenEigenspace_map_tensorProduct_eq_mul
+public import P2M.Sol.S_Module_End_finrank_iInf_maxGenEigenspace_map_tensorProduct_eq_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

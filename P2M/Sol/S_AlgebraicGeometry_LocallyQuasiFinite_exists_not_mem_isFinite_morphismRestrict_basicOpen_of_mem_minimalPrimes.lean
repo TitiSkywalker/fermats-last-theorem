@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes
+public import P2M.Sol.S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_HopfAlgebra_HopfKer
 public import Definitions.Def_HopfAlgebra_HopfKerHopf
-public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_mul_of_surjective
 public import Theorems.Thm_HopfAlgebra_finite_free_hopfKer_of_isPrincipalIdealRing
 set_option backward.proofsInPublic true

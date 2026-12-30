@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_MultCoveringCharts
 public import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff_of_perfectField
-public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

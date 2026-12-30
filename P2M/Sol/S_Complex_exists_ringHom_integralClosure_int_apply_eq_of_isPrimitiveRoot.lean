@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -115,3 +117,25 @@ theorem solution
       ∀ z : integralClosure ℤ ℂ,
         (z : ℂ) = Complex.exp (2 * Real.pi * Complex.I / M) → φ z = ζ :=
   RedIntClosure.main ℓ M hℓM K ζ hζ
+
+end S_Complex_exists_ringHom_integralClosure_int_apply_eq_of_isPrimitiveRoot
+end P2MW
+end
+
+-- merged from Theorems/Thm_Complex_exists_ringHom_integralClosure_int_apply_eq_of_isPrimitiveRoot.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Complex.exists_ringHom_integralClosure_int_apply_eq_of_isPrimitiveRoot
+    (ℓ : ℕ) [Fact ℓ.Prime] (M : ℕ) [NeZero M] (hℓM : ¬ ℓ ∣ M)
+    (K : Type*) [Field K] [IsAlgClosed K] [CharP K ℓ]
+    (ζ : K) (hζ : IsPrimitiveRoot ζ M) :
+    ∃ φ : integralClosure ℤ ℂ →+* K,
+      ∀ z : integralClosure ℤ ℂ,
+        (z : ℂ) = Complex.exp (2 * Real.pi * Complex.I / M) → φ z = ζ := by p2m_exact_reverting @_root_.P2MW.S_Complex_exists_ringHom_integralClosure_int_apply_eq_of_isPrimitiveRoot.solution
+
+end

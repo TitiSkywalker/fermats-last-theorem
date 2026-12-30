@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -26,3 +28,25 @@ theorem solution
     rw [h']; exact FiniteField.isSplittingField_sub L₂ K
   exact ⟨(Polynomial.IsSplittingField.algEquiv L₁ (Polynomial.X ^ Fintype.card L₁ - Polynomial.X)).trans
     (Polynomial.IsSplittingField.algEquiv L₂ (Polynomial.X ^ Fintype.card L₁ - Polynomial.X)).symm⟩
+
+end S_FiniteField_nonempty_algEquiv_of_card_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_FiniteField_nonempty_algEquiv_of_card_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem FiniteField.nonempty_algEquiv_of_card_eq
+    (K : Type) [Field K] (L₁ : Type) [Field L₁] [Algebra K L₁] [Finite L₁]
+    (L₂ : Type) [Field L₂] [Algebra K L₂] [Finite L₂]
+    (h : Nat.card L₁ = Nat.card L₂) :
+    Nonempty (L₁ ≃ₐ[K] L₂) := by p2m_exact_reverting @_root_.P2MW.S_FiniteField_nonempty_algEquiv_of_card_eq.solution
+
+end

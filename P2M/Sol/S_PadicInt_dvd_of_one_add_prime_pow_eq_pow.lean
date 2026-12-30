@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_PadicInt_toZModPow_two_pow_eq_one_of_toZMod_eq_one
+public import P2M.Sol.S_PadicInt_toZModPow_two_pow_eq_one_of_toZMod_eq_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

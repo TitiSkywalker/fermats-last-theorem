@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_HenselianLocalRing_moduleFinite_localization_atPrime_of_quasiFiniteAt
-public import Theorems.Thm_Algebra_QuasiFiniteAt_of_minimal_of_maximal
-public import Theorems.Thm_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
+public import P2M.Sol.S_HenselianLocalRing_moduleFinite_localization_atPrime_of_quasiFiniteAt
+public import P2M.Sol.S_Algebra_QuasiFiniteAt_of_minimal_of_maximal
+public import P2M.Sol.S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -200,3 +203,42 @@ theorem solution
     rw [hone, hone, mul_one] at h0
     exact (hbar 𝔪 inferInstance hI𝔪).ne_top ((Ideal.eq_top_iff_one _).mpr (by rw [h0]; exact Ideal.zero_mem _))
   exact ⟨I, hmemI, htI, hI𝔪, hfin, htors, hloc⟩
+
+end S_HenselianLocalRing_exists_ideal_moduleFinite_quotient_of_forall_isPrime_imp_eq_of_isDiscreteValuationRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_HenselianLocalRing_exists_ideal_moduleFinite_quotient_of_forall_isPrime_imp_eq_of_isDiscreteValuationRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+open IsLocalRing
+
+theorem HenselianLocalRing.exists_ideal_moduleFinite_quotient_of_forall_isPrime_imp_eq_of_isDiscreteValuationRing
+    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [HenselianLocalRing R]
+    (ϖ : R) (hϖ : maximalIdeal R = Ideal.span {ϖ})
+    {A : Type v} [CommRing A] [IsDomain A] [Algebra R A] [Algebra.FiniteType R A]
+    (hRA : Function.Injective (algebraMap R A))
+    (𝔪 : Ideal A) [𝔪.IsMaximal] (hϖ𝔪 : algebraMap R A ϖ ∈ 𝔪)
+    (t : A) (ht : t ∈ 𝔪)
+
+    (hisol : ∀ P : Ideal A, P.IsPrime → t ∈ P → algebraMap R A ϖ ∈ P → P ≤ 𝔪 → P = 𝔪)
+
+    (hreg : ∀ a : A, t * a ∈ Ideal.span {algebraMap R A ϖ} →
+      ∃ s : A, s ∉ 𝔪 ∧ s * a ∈ Ideal.span {algebraMap R A ϖ}) :
+    ∃ I : Ideal A,
+      (∀ a : A, a ∈ I ↔ ∃ s : A, s ∉ 𝔪 ∧ s * a ∈ Ideal.span {t}) ∧
+      t ∈ I ∧ I ≤ 𝔪 ∧
+      Module.Finite R (A ⧸ I) ∧
+      (∀ y : A ⧸ I, algebraMap R (A ⧸ I) ϖ * y = 0 → y = 0) ∧
+      (∀ P : Ideal A, P.IsPrime → I ≤ P → P ≤ 𝔪) := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_exists_ideal_moduleFinite_quotient_of_forall_isPrime_imp_eq_of_isDiscreteValuationRing.solution
+
+end

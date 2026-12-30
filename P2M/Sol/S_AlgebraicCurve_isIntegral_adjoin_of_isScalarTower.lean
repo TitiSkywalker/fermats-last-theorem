@@ -1,7 +1,9 @@
 module
+
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -22,3 +24,19 @@ theorem solution {K L F : Type*} [CommRing K] [CommRing L] [CommRing F] [Algebra
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
   exact IsIntegral.map_of_comp_eq φ' (RingHom.id F) (by ext a; rfl) hx
+
+end S_AlgebraicCurve_isIntegral_adjoin_of_isScalarTower
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicCurve_isIntegral_adjoin_of_isScalarTower.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem AlgebraicCurve.isIntegral_adjoin_of_isScalarTower {K L F : Type*} [CommRing K] [CommRing L] [CommRing F] [Algebra K L] [Algebra K F] [Algebra L F] [IsScalarTower K L F] {j x : F} (hx : IsIntegral (Algebra.adjoin K {j}) x) : IsIntegral (Algebra.adjoin L {j}) x := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_isIntegral_adjoin_of_isScalarTower.solution
+
+end

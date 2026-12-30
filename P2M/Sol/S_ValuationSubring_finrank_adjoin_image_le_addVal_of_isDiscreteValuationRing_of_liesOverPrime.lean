@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_FLTPrelim_Ramification
 public import Definitions.Def_PadicAlgCl_RingOfIntegers
 public import Theorems.Thm_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
-public import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+public import P2M.Sol.S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

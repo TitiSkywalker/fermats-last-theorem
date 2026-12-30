@@ -3,7 +3,7 @@ public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_GroupCohomology_DClassCoeff
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 public import Theorems.Thm_HeckeCohomology_heckeH1_eq_of_section
-public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

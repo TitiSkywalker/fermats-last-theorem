@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -167,3 +169,26 @@ theorem solution
     (lam : J → ℂ) (v : V) (hv0 : v ≠ 0) (hv : ∀ j : J, S j v = lam j • v) :
     Module.Finite ℤ (Algebra.adjoin ℤ (Set.range lam)) :=
   LatticeEigenInt.main Λ hΛfg hΛspan S hS lam v hv0 hv
+
+end S_Submodule_moduleFinite_adjoin_eigenvalues_of_map_le_of_span_eq_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_moduleFinite_adjoin_eigenvalues_of_map_le_of_span_eq_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Submodule.moduleFinite_adjoin_eigenvalues_of_map_le_of_span_eq_top
+    {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (Λ : Submodule ℤ V) (hΛfg : Λ.FG) (hΛspan : Submodule.span ℂ (Λ : Set V) = ⊤)
+    {J : Type*} (S : J → V →ₗ[ℂ] V) (hS : ∀ (j : J), ∀ x ∈ Λ, S j x ∈ Λ)
+    (lam : J → ℂ) (v : V) (hv0 : v ≠ 0) (hv : ∀ j : J, S j v = lam j • v) :
+    Module.Finite ℤ (Algebra.adjoin ℤ (Set.range lam)) := by p2m_exact_reverting @_root_.P2MW.S_Submodule_moduleFinite_adjoin_eigenvalues_of_map_le_of_span_eq_top.solution
+
+end

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_IrreducibleSpace_genericPoint_mem_range_of_denseRange
+public import P2M.Sol.S_IrreducibleSpace_genericPoint_mem_range_of_denseRange
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

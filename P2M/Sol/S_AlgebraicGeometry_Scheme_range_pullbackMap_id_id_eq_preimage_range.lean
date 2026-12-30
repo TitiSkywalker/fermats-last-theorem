@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -25,3 +27,29 @@ theorem solution
     exact ⟨fun _ => trivial, fun _ => ⟨x, rfl⟩⟩
   rw [h1, Set.preimage_univ, Set.univ_inter] at h
   exact h
+
+end S_AlgebraicGeometry_Scheme_range_pullbackMap_id_id_eq_preimage_range
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_range_pullbackMap_id_id_eq_preimage_range.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.Scheme.range_pullbackMap_id_id_eq_preimage_range
+    {X S T T' : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (g' : T' ⟶ S) (i : T' ⟶ T)
+    (e₁ : f ≫ 𝟙 S = 𝟙 X ≫ f) (e₂ : g' ≫ 𝟙 S = i ≫ g) :
+    Set.range (pullback.map f g' f g (𝟙 X) i (𝟙 S) e₁ e₂).base =
+      (pullback.snd f g).base ⁻¹' Set.range i.base := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_range_pullbackMap_id_id_eq_preimage_range.solution
+
+end

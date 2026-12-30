@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -473,3 +475,27 @@ theorem solution
   · exact congrArg Subtype.val h
   · obtain ⟨c, hc⟩ := hsurj s.1 s.2
     exact ⟨c, Subtype.ext hc⟩
+
+end S_PowerSeries_nonempty_algEquiv_of_forall_mem_iff_forall_apply_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_nonempty_algEquiv_of_forall_mem_iff_forall_apply_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem PowerSeries.nonempty_algEquiv_of_forall_mem_iff_forall_apply_eq
+    (W : Type) [CommRing W] [IsDomain W] [IsDiscreteValuationRing W]
+    [IsAdicComplete (IsLocalRing.maximalIdeal W) W]
+    (G : Type) [Group G] [Finite G]
+    (σ : G →* (PowerSeries W ≃ₐ[W] PowerSeries W))
+    (S : Subalgebra W (PowerSeries W)) (hS : ∀ f : PowerSeries W, f ∈ S ↔ ∀ g : G, σ g f = f) :
+    Nonempty (PowerSeries W ≃ₐ[W] ↥S) := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_nonempty_algEquiv_of_forall_mem_iff_forall_apply_eq.solution
+
+end

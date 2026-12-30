@@ -3,7 +3,7 @@ public import Definitions.Def_FullLevelTate_IsoHom
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
-public import Theorems.Thm_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
+public import P2M.Sol.S_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

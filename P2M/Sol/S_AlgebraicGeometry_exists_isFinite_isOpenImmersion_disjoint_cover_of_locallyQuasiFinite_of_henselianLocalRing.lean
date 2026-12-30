@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite
+public import P2M.Sol.S_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

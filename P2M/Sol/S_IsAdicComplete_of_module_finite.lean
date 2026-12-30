@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.RingTheory.AdicCompletion.Exactness
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
@@ -8,6 +9,8 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.Ideal.Over
 public import P2M.Util
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -82,3 +85,20 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R]
     (I : Ideal R) [IsAdicComplete I R] (M : Type v) [AddCommGroup M] [Module R M]
     [Module.Finite R M] : IsAdicComplete I M :=
   M4cP1X1.isAdicComplete_of_module_finite I
+
+end S_IsAdicComplete_of_module_finite
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsAdicComplete_of_module_finite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w
+theorem IsAdicComplete.of_module_finite {R : Type u} [CommRing R] [IsNoetherianRing R] (I : Ideal R) [IsAdicComplete I R] (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] : IsAdicComplete I M := by p2m_exact_reverting @_root_.P2MW.S_IsAdicComplete_of_module_finite.solution
+
+end

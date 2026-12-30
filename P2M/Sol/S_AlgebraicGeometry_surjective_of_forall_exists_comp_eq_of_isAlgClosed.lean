@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_surjective_of_closedPoints_subset_range
+public import P2M.Sol.S_AlgebraicGeometry_surjective_of_closedPoints_subset_range
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

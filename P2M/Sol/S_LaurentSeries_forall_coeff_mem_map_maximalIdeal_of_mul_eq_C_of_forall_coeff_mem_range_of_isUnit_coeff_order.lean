@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -88,3 +90,30 @@ theorem solution
   obtain ⟨a, ha⟩ := hWcoef n
   refine ⟨c * a, I.mul_mem_right _ hc, ?_⟩
   rw [hY, HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul, ha, smul_eq_mul, map_mul]
+
+end S_LaurentSeries_forall_coeff_mem_map_maximalIdeal_of_mul_eq_C_of_forall_coeff_mem_range_of_isUnit_coeff_order
+end P2MW
+end
+
+-- merged from Theorems/Thm_LaurentSeries_forall_coeff_mem_map_maximalIdeal_of_mul_eq_C_of_forall_coeff_mem_range_of_isUnit_coeff_order.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem LaurentSeries.forall_coeff_mem_map_maximalIdeal_of_mul_eq_C_of_forall_coeff_mem_range_of_isUnit_coeff_order
+    (A L : Type) [CommRing A] [Field L] [Algebra A L] (hinj : Function.Injective (algebraMap A L))
+    (I : Ideal A)
+    (Y Z : LaurentSeries L) (n₀ : ℤ) (c : A)
+    (hZA : ∀ n : ℤ, ∃ a : A, Z.coeff n = algebraMap A L a)
+    (hZ0 : ∀ n : ℤ, n < n₀ → Z.coeff n = 0)
+    (hZu : ∃ u : A, IsUnit u ∧ Z.coeff n₀ = algebraMap A L u)
+    (hYZ : Y * Z = HahnSeries.C (algebraMap A L c))
+    (hc : c ∈ I) :
+    ∀ n : ℤ, ∃ a ∈ I, Y.coeff n = algebraMap A L a := by p2m_exact_reverting @_root_.P2MW.S_LaurentSeries_forall_coeff_mem_map_maximalIdeal_of_mul_eq_C_of_forall_coeff_mem_range_of_isUnit_coeff_order.solution
+
+end

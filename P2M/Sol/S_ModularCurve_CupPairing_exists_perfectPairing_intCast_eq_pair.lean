@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_CupPairing
 public import Theorems.Thm_ModularCurve_CupPairing_mult_mul_pair_eq_neg_finsum
 public import Theorems.Thm_ModularCurve_CupPairing_exists_isParabolicHom_eq_sub_of_forall_finsum_eq_zero
-public import Theorems.Thm_Submodule_exists_isPerfPair_dotProduct_of_saturated
+public import P2M.Sol.S_Submodule_exists_isPerfPair_dotProduct_of_saturated
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

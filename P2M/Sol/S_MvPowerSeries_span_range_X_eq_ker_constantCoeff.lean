@@ -2,7 +2,7 @@ module
 public import Mathlib.RingTheory.Regular.RegularSequence
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import Mathlib.Data.Finsupp.Order
-public import Theorems.Thm_MvPowerSeries_mem_span_C_sup_ofList_take_iff
+public import P2M.Sol.S_MvPowerSeries_mem_span_C_sup_ofList_take_iff
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

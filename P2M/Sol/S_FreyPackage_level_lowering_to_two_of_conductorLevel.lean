@@ -2,8 +2,8 @@ module
 public import Theorems.Thm_FreyPackage_level_lowering_odd_prime_of_conductorLevel
 public import Theorems.Thm_FreyPackage_level_lowering_at_p_of_conductorLevel
 public import Theorems.Thm_FreyPackage_freyGaloisRep_isUnramifiedAt
-public import Theorems.Thm_ModularForm_S2_Gamma0_2_eq_zero
-public import Theorems.Thm_ModularForm_S2_Gamma0_one_eq_zero
+public import P2M.Sol.S_ModularForm_S2_Gamma0_2_eq_zero
+public import P2M.Sol.S_ModularForm_S2_Gamma0_one_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

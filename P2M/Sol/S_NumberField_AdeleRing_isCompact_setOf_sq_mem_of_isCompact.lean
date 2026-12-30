@@ -1,6 +1,8 @@
 module
+
 public import Definitions.Def_NumberField_AdelicHaar
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -177,3 +179,26 @@ theorem solution
   refine ⟨⟨u ^ 2, hu, ?_⟩, ⟨(↑u⁻¹ : AdeleRing (𝓞 K) K), ⟨u ^ 2, hu, ?_⟩, rfl⟩⟩
   · exact Units.val_pow_eq_pow_val u 2
   · rw [← inv_pow]; exact Units.val_pow_eq_pow_val u⁻¹ 2
+
+end S_NumberField_AdeleRing_isCompact_setOf_sq_mem_of_isCompact
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_AdeleRing_isCompact_setOf_sq_mem_of_isCompact.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open NumberField
+
+theorem NumberField.AdeleRing.isCompact_setOf_sq_mem_of_isCompact
+    (K : Type) [Field K] [NumberField K]
+    (C : Set (AdeleRing (𝓞 K) K)ˣ) (hC : IsCompact C) :
+    IsCompact {u : (AdeleRing (𝓞 K) K)ˣ | u ^ 2 ∈ C} := by p2m_exact_reverting @_root_.P2MW.S_NumberField_AdeleRing_isCompact_setOf_sq_mem_of_isCompact.solution
+
+end

@@ -4,7 +4,7 @@ public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
-public import Theorems.Thm_contDiff_top_and_hasCompactSupport_integral_comp_affine
+public import P2M.Sol.S_contDiff_top_and_hasCompactSupport_integral_comp_affine
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

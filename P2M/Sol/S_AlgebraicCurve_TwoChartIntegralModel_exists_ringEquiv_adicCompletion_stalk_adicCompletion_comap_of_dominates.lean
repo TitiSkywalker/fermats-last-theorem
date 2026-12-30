@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-public import Theorems.Thm_IsLocalization_AtPrime_exists_ringEquiv_adicCompletion_maximalIdeal
+public import P2M.Sol.S_IsLocalization_AtPrime_exists_ringEquiv_adicCompletion_maximalIdeal
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

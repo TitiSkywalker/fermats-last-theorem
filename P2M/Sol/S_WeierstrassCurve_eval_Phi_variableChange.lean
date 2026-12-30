@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -313,3 +315,22 @@ theorem solution {R : Type*} [CommRing R]
     ((C • W).Φ n).eval (((C.u⁻¹ : Rˣ) : R) ^ 2 * (x - C.r)) =
       ((C.u⁻¹ : Rˣ) : R) ^ (2 * n.natAbs ^ 2) * ((W.Φ n).eval x - C.r * (W.ΨSq n).eval x) :=
   KatzTransport.eval_Phi_vc W C n x
+
+end S_WeierstrassCurve_eval_Phi_variableChange
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_eval_Phi_variableChange.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem WeierstrassCurve.eval_Phi_variableChange {R : Type*} [CommRing R]
+    (W : WeierstrassCurve R) (C : WeierstrassCurve.VariableChange R) (n : ℤ) (x : R) :
+    ((C • W).Φ n).eval (((C.u⁻¹ : Rˣ) : R) ^ 2 * (x - C.r)) =
+      ((C.u⁻¹ : Rˣ) : R) ^ (2 * n.natAbs ^ 2) * ((W.Φ n).eval x - C.r * (W.ΨSq n).eval x) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_eval_Phi_variableChange.solution
+
+end

@@ -3,7 +3,7 @@ public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Definitions.Def_FLTPrelim_Ramification
 public import Theorems.Thm_NumberField_stabilizer_primitiveRoot_three_le_of_forall_inertia_inf_le
-public import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
+public import P2M.Sol.S_NumberField_exists_lift_mem_inertia_integralClosure
 public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
 set_option backward.proofsInPublic true
 set_option Elab.async true

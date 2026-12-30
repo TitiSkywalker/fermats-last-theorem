@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -31,3 +33,22 @@ theorem solution {R : Type*} [CommRing R] [IsLocalRing R]
   refine ⟨fun h => ?_, hmap σ⟩
   have h2 := hmap σ.symm h
   rwa [RingEquiv.symm_apply_apply] at h2
+
+end S_IsLocalRing_map_ringEquiv_mem_maximalIdeal_pow_iff
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_map_ringEquiv_mem_maximalIdeal_pow_iff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open IsLocalRing
+theorem IsLocalRing.map_ringEquiv_mem_maximalIdeal_pow_iff {R : Type*} [CommRing R] [IsLocalRing R]
+    (σ : R ≃+* R) {k : ℕ} {x : R} : σ x ∈ maximalIdeal R ^ k ↔ x ∈ maximalIdeal R ^ k := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_map_ringEquiv_mem_maximalIdeal_pow_iff.solution
+
+end

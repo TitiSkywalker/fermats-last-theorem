@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_exists_algHom_dualNumber_snd_ne_zero_of_sq_ne
-public import Theorems.Thm_Algebra_isReduced_and_finrank_eq_natCard_algHom_of_forall_isMaximal_sq_eq
+public import P2M.Sol.S_Algebra_exists_algHom_dualNumber_snd_ne_zero_of_sq_ne
+public import P2M.Sol.S_Algebra_isReduced_and_finrank_eq_natCard_algHom_of_forall_isMaximal_sq_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -75,3 +78,25 @@ theorem solution
           simp [toΩ, toF] }
     have h2 : Nat.card ((Ω ⊗[F] R) →ₐ[Ω] Ω) = Nat.card (R →ₐ[F] Ω) := Nat.card_congr e
     rw [← h1, hrankS, h2]
+
+end S_Algebra_isReduced_and_finrank_eq_natCard_algHom_of_forall_dualNumber_snd_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_isReduced_and_finrank_eq_natCard_algHom_of_forall_dualNumber_snd_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Algebra.isReduced_and_finrank_eq_natCard_algHom_of_forall_dualNumber_snd_eq_zero
+    (F R : Type) [Field F] [CommRing R] [Algebra F R] [Module.Finite F R]
+    (Ω : Type) [Field Ω] [IsAlgClosed Ω] [Algebra F Ω]
+    (h : ∀ (φ : R →ₐ[F] DualNumber Ω) (r : R), (φ r).snd = 0) :
+    IsReduced R ∧ Module.finrank F R = Nat.card (R →ₐ[F] Ω) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_isReduced_and_finrank_eq_natCard_algHom_of_forall_dualNumber_snd_eq_zero.solution
+
+end

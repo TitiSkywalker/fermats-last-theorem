@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedPoints_and_exists_uniformizer_and_residue_descent
+public import P2M.Sol.S_ValuationSubring_isDiscreteValuationRing_comap_fixedPoints_and_exists_uniformizer_and_residue_descent
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

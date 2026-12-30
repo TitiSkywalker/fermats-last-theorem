@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.RingTheory.DedekindDomain.Dvr
@@ -14,6 +15,9 @@ public import Mathlib.Algebra.Algebra.Rat
 public import Definitions.Def_EllipticCurve_PointReduction
 public import Theorems.Thm_WeierstrassCurve_reducePoint_add
 public import Theorems.Thm_WeierstrassCurve_eq_zero_of_smul_eq_zero_of_reducePoint_eq_zero
+public import Mathlib
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -230,3 +234,21 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_card_dvd_card_reduction_of_nsmul_eq_zero
 theorem solution (W : WeierstrassCurve ℤ) {p : ℕ} (hp : p.Prime) (hΔ : ¬ (p : ℤ) ∣ W.Δ) {V : WeierstrassCurve.Affine ℚ} (hV : W.map (Int.castRingHom ℚ) = V) {n : ℕ} (hn : ¬ p ∣ n) (H : AddSubgroup V.Point) (hH : ∀ P ∈ H, n • P = 0) : Nat.card H ∣ Nat.card (W.map (Int.castRingHom (ZMod p))).toAffine.Point := by
   subst hV
   exact M4cP1Torsion.card_dvd_card_reduction W hp hΔ hn H hH
+
+end S_WeierstrassCurve_card_dvd_card_reduction_of_nsmul_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_card_dvd_card_reduction_of_nsmul_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
+attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
+
+theorem WeierstrassCurve.card_dvd_card_reduction_of_nsmul_eq_zero (W : WeierstrassCurve ℤ) {p : ℕ} (hp : p.Prime) (hΔ : ¬ (p : ℤ) ∣ W.Δ) {V : WeierstrassCurve.Affine ℚ} (hV : W.map (Int.castRingHom ℚ) = V) {n : ℕ} (hn : ¬ p ∣ n) (H : AddSubgroup V.Point) (hH : ∀ P ∈ H, n • P = 0) : Nat.card H ∣ Nat.card (W.map (Int.castRingHom (ZMod p))).toAffine.Point := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_card_dvd_card_reduction_of_nsmul_eq_zero.solution
+
+end

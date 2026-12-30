@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -46,3 +48,27 @@ theorem solution
     (h : ∀ k < n, WittVector.ghostComponent k x = WittVector.ghostComponent k y) :
     ∀ k < n, x.coeff k = y.coeff k :=
   S17DW.coeff_eq_of_ghost_eq hp n x y h
+
+end S_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem WittVector.coeff_eq_coeff_of_forall_ghostComponent_eq
+    {R : Type u} [CommRing R] (p : ℕ) [Fact p.Prime] (hp : (p : R) ∈ nonZeroDivisors R)
+    (n : ℕ) (x y : WittVector p R)
+    (h : ∀ k < n, WittVector.ghostComponent k x = WittVector.ghostComponent k y) :
+    ∀ k < n, x.coeff k = y.coeff k := by p2m_exact_reverting @_root_.P2MW.S_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq.solution
+
+end

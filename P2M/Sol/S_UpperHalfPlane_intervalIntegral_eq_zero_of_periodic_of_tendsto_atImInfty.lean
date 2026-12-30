@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -230,3 +232,29 @@ theorem solution
     (y : ℝ) (hy : Y < y) :
     ∫ x in (0 : ℝ)..1, ω (ofComplex (x + y * Complex.I)) = 0 :=
   ConstantTermVanishing.main ω Y hY hper hcusp hhol y hy
+
+end S_UpperHalfPlane_intervalIntegral_eq_zero_of_periodic_of_tendsto_atImInfty
+end P2MW
+end
+
+-- merged from Theorems/Thm_UpperHalfPlane_intervalIntegral_eq_zero_of_periodic_of_tendsto_atImInfty.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open UpperHalfPlane Complex Filter
+open scoped Topology
+
+theorem UpperHalfPlane.intervalIntegral_eq_zero_of_periodic_of_tendsto_atImInfty
+    (ω : ℍ → ℂ) (Y : ℝ) (hY : 0 ≤ Y)
+    (hper : ∀ τ : ℍ, ω ((1 : ℝ) +ᵥ τ) = ω τ)
+    (hcusp : Tendsto ω atImInfty (𝓝 0))
+    (hhol : ∀ τ : ℍ, Y < τ.im → ∃ g : ℂ → ℂ, AnalyticAt ℂ g (τ : ℂ) ∧
+      ∀ᶠ z in 𝓝[≠] (τ : ℂ), ω (ofComplex z) = g z)
+    (y : ℝ) (hy : Y < y) :
+    ∫ x in (0 : ℝ)..1, ω (ofComplex (x + y * Complex.I)) = 0 := by p2m_exact_reverting @_root_.P2MW.S_UpperHalfPlane_intervalIntegral_eq_zero_of_periodic_of_tendsto_atImInfty.solution
+
+end

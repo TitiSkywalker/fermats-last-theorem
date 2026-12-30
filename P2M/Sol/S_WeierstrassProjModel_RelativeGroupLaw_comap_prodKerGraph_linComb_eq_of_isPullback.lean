@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
 public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

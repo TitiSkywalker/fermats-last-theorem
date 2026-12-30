@@ -78,11 +78,11 @@ public import Mathlib.Algebra.CharP.Basic
 public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Data.Int.GCD
 public import Mathlib.FieldTheory.Galois.Profinite
-public import Theorems.Thm_Module_length_quotient_le_of_inertia_leibniz_family
+public import P2M.Sol.S_Module_length_quotient_le_of_inertia_leibniz_family
 public import Theorems.Thm_GaloisRepAdic_conj_mul_conj_eq_pow_of_isUnipotentOnInertiaAt
 public import Theorems.Thm_GaloisRepAdic_det_eq_one_of_mem_inertiaSubgroupIn
-public import Theorems.Thm_Matrix_exists_adapted_basis_of_unipotent_family
-public import Theorems.Thm_Matrix_exists_adapted_frob_shape
+public import P2M.Sol.S_Matrix_exists_adapted_basis_of_unipotent_family
+public import P2M.Sol.S_Matrix_exists_adapted_frob_shape
 public import Theorems.Thm_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace
 set_option backward.proofsInPublic true
 set_option Elab.async true

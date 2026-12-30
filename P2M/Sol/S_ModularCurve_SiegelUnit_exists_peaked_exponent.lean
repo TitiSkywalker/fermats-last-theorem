@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
-public import Theorems.Thm_ModularCurve_SiegelUnit_sum_levelBernoulliWeight_add_mul
-public import Theorems.Thm_ModularCurve_SiegelUnit_sum_totient_mul_levelBernoulliWeight_dilate_eq_zero
+public import P2M.Sol.S_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
+public import P2M.Sol.S_ModularCurve_SiegelUnit_sum_levelBernoulliWeight_add_mul
+public import P2M.Sol.S_ModularCurve_SiegelUnit_sum_totient_mul_levelBernoulliWeight_dilate_eq_zero
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -376,3 +379,32 @@ theorem solution (N : ℕ) [NeZero N] (hN : 2 ≤ N) :
       have e2 : (2 * (N : ℤ) ^ 3 + 1) ≤ (D : ℤ) * (2 * (N : ℤ) ^ 3 + 1) :=
         le_mul_of_one_le_left (by positivity) hD1
       linarith
+
+end S_ModularCurve_SiegelUnit_exists_peaked_exponent
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularCurve_SiegelUnit_exists_peaked_exponent.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem ModularCurve.SiegelUnit.exists_peaked_exponent (N : ℕ) [NeZero N] (hN : 2 ≤ N) :
+    ∃ (m : ZMod N → ZMod N → ℕ) (Ord : ZMod N → ZMod N → ℤ),
+      (∀ x y : ZMod N, Ord x y =
+        ∑ r : ZMod N, ∑ s : ZMod N, (m r s : ℤ) *
+          (6 * (((r * x + s * y).val : ℕ) : ℤ) ^ 2
+            - 6 * (N : ℤ) * (((r * x + s * y).val : ℕ) : ℤ) + (N : ℤ) ^ 2)) ∧
+      m 0 0 = 0 ∧
+      (∀ r s : ZMod N, m r (s + r) = m r s) ∧
+      0 < Ord 1 0 ∧
+      ∀ x y : ZMod N, (∃ a b : ZMod N, a * x + b * y = 1) →
+        ¬ (y = 0 ∧ (x = 1 ∨ x = -1)) → ¬ (y = 1 ∨ y = -1) →
+        Ord 1 0 < Ord x y := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_SiegelUnit_exists_peaked_exponent.solution
+
+end

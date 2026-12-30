@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_PowerSeries_summable_and_norm_tsum_coeff_mul_pow_le
+public import P2M.Sol.S_PowerSeries_summable_and_norm_tsum_coeff_mul_pow_le
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -157,3 +160,24 @@ theorem solution {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUl
     rw [hs1.tsum_sub hs2, h z hz, sub_self])
   exact sub_eq_zero.mp h0
 
+end S_PowerSeries_eq_of_forall_tsum_coeff_mul_pow_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_eq_of_forall_tsum_coeff_mul_pow_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem PowerSeries.eq_of_forall_tsum_coeff_mul_pow_eq {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUltrametricDist L]
+    (F G : PowerSeries L) {ρ M M' : ℝ} (hρ : 0 < ρ)
+    (hF : ∀ n, ‖PowerSeries.coeff n F‖ * ρ ^ n ≤ M) (hG : ∀ n, ‖PowerSeries.coeff n G‖ * ρ ^ n ≤ M')
+    (h : ∀ z : L, ‖z‖ < ρ → ∑' n, PowerSeries.coeff n F * z ^ n = ∑' n, PowerSeries.coeff n G * z ^ n) :
+    F = G := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_eq_of_forall_tsum_coeff_mul_pow_eq.solution
+
+end

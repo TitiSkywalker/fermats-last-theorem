@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_X0
 public import Definitions.Def_HahnSeries_RamificationBound
 public import Definitions.Def_WeierstrassCurve_TorsionIntegral
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
 public import Theorems.Thm_HahnSeries_hasRamBound_one_of_forall_ringEquiv_apply_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true

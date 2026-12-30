@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -74,3 +76,29 @@ theorem solution
       exact ⟨inferInstance, inferInstance⟩
   · rw [hφ, ← Category.assoc]
     exact S.downward_closed (hTS _ _ (Presieve.ofArrows.mk (k z.1))) _
+
+end S_AlgebraicGeometry_Scheme_exists_ofArrows_mem_fppfPrecoverage_of_mem_fppfTopology
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_exists_ofArrows_mem_fppfPrecoverage_of_mem_fppfTopology.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.exists_ofArrows_mem_fppfPrecoverage_of_mem_fppfTopology
+    {R : CommRingCat.{u}} (S : Sieve (Spec R)) (hS : S ∈ Scheme.fppfTopology (Spec R)) :
+    ∃ (ι : Type u) (_ : Finite ι) (A : ι → CommRingCat.{u}) (φ : ∀ i, R ⟶ A i),
+      Presieve.ofArrows (fun i => Spec (A i)) (fun i => Spec.map (φ i)) ∈ Scheme.fppfPrecoverage (Spec R) ∧
+      ∀ i, S (Spec.map (φ i)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_exists_ofArrows_mem_fppfPrecoverage_of_mem_fppfTopology.solution
+
+end

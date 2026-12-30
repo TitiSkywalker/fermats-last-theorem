@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
 public import Theorems.Thm_AlgebraicGeometry_universallyClosed_of_forall_finite_isClosedMap_pullback_snd_mvPolynomial
-public import Theorems.Thm_IsConstructible_isClosed_of_forall_specializes_mem_of_jacobsonSpace
-public import Theorems.Thm_IsLocalRing_exists_isPrime_not_mem_ringKrullDim_quotient_eq_one
+public import P2M.Sol.S_IsConstructible_isClosed_of_forall_specializes_mem_of_jacobsonSpace
+public import P2M.Sol.S_IsLocalRing_exists_isPrime_not_mem_ringKrullDim_quotient_eq_one
 public import Theorems.Thm_AlgebraicGeometry_exists_valuativeCommSq_isDiscreteValuationRing_finite_residueField_of_specializes
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -335,3 +338,29 @@ theorem solution
   apply IsConstructible.isClosed_of_forall_specializes_mem_of_jacobsonSpace himg
   intro t' ht' t hst htc
   exact DVRValCritFin.mem_image_of_specializes_of_isClosed hfinC _ HC Z hZ himg ht' hst htc
+
+end S_AlgebraicGeometry_universallyClosed_of_forall_isDiscreteValuationRing_finite_residueField_hasLift
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_universallyClosed_of_forall_isDiscreteValuationRing_finite_residueField_hasLift.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.universallyClosed_of_forall_isDiscreteValuationRing_finite_residueField_hasLift
+    {B : Type u} [CommRing B] [Algebra.FiniteType ℤ B]
+    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of B)) [QuasiCompact f] [LocallyOfFiniteType f]
+    (H : ∀ (S : ValuativeCommSq f) [IsDiscreteValuationRing S.R] [Finite (IsLocalRing.ResidueField S.R)], S.commSq.HasLift) :
+    UniversallyClosed f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_universallyClosed_of_forall_isDiscreteValuationRing_finite_residueField_hasLift.solution
+
+end

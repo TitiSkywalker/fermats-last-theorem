@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one
+public import P2M.Sol.S_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -425,3 +428,30 @@ theorem solution
     (v : (V : Scheme.{u}) ⟶ Y) :
     ∃! φ : T ⟶ Y, V.ι ≫ φ = v :=
   AlgebraicGeometry.HartogsAffine.hartogs hT V hV v
+
+end S_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk
+    {T Y : Scheme.{u}} [IsLocallyNoetherian T]
+    (hT : ∀ x : T, IsDomain (T.presheaf.stalk x) ∧ IsIntegrallyClosed (T.presheaf.stalk x))
+    [IsAffine Y] (V : T.Opens) (hV : ∀ x : T, ringKrullDim (T.presheaf.stalk x) ≤ 1 → x ∈ V)
+    (v : (V : Scheme.{u}) ⟶ Y) :
+    ∃! φ : T ⟶ Y, V.ι ≫ φ = v := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk.solution
+
+end

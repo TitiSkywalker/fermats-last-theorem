@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_QMModuli
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-public import Theorems.Thm_AlgebraicGeometry_isClopen_preimage_diagonal_of_formallyUnramified_of_isSeparated
+public import P2M.Sol.S_AlgebraicGeometry_isClopen_preimage_diagonal_of_formallyUnramified_of_isSeparated
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -4,7 +4,7 @@ public import Definitions.Def_FLTPrelim_Ramification
 public import Definitions.Def_WeierstrassCurve_ReduceHom
 public import Theorems.Thm_WeierstrassCurve_exists_reductionKernel_absorbing_inertia
 public import Theorems.Thm_WeierstrassCurve_det_galoisRep_surjOn_inertia
-public import Theorems.Thm_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
+public import P2M.Sol.S_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

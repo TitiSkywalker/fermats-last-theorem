@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Real_poitouKernel_admissible_and_archBound
-public import Theorems.Thm_NumberField_archTermDerived_le_log_abs_discr
+public import P2M.Sol.S_Real_poitouKernel_admissible_and_archBound
+public import P2M.Sol.S_NumberField_archTermDerived_le_log_abs_discr
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -50,3 +53,22 @@ theorem solution
     calc (9805 : ℝ) ^ n = 1000 ^ n * ((9805 / 1000 : ℝ) ^ n) := by rw [← mul_pow]; norm_num
       _ ≤ 1000 ^ n * |(NumberField.discr K : ℝ)| := mul_le_mul_of_nonneg_left hle (by positivity)
   exact_mod_cast hreal
+
+end S_NumberField_odlyzko_bound_9805_of_isTotallyComplex_of_twentyfour_le_finrank
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_odlyzko_bound_9805_of_isTotallyComplex_of_twentyfour_le_finrank.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem NumberField.odlyzko_bound_9805_of_isTotallyComplex_of_twentyfour_le_finrank
+    (K : Type) [Field K] [NumberField K] [NumberField.IsTotallyComplex K]
+    (h24 : 24 ≤ Module.finrank ℚ K) :
+    (9805 : ℤ) ^ Module.finrank ℚ K ≤ 1000 ^ Module.finrank ℚ K * |NumberField.discr K| := by p2m_exact_reverting @_root_.P2MW.S_NumberField_odlyzko_bound_9805_of_isTotallyComplex_of_twentyfour_le_finrank.solution
+
+end

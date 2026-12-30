@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_NumberField_AdelicHaar
 public import Definitions.Def_NumberField_AdelicBox
-public import Definitions.Def_M4aHerbrand_OpenMappingBridge
+public import Definitions.Def_M4aHerbrand_ModuleTopologyBridge
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

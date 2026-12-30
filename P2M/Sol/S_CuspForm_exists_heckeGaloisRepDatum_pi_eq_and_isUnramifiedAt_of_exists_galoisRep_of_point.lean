@@ -13,7 +13,7 @@ public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Data.Matrix.Basis
-public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
 public import Mathlib.LinearAlgebra.Semisimple
 public import Mathlib.FieldTheory.Perfect
 public import Mathlib.RingTheory.Polynomial.GaussLemma
@@ -34,7 +34,7 @@ public import Definitions.Def_Deformations_LiftFunctor
 public import Theorems.Thm_GaloisRepAdic_continuous_unitsMap_toMatrix_of_isAdicContinuous
 public import Theorems.Thm_Deformation_TraceAlgebra_descends
 public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_matrixRepresentation
-public import Theorems.Thm_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
+public import P2M.Sol.S_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
 public import Theorems.Thm_CuspForm_isReduced_heckeAlgebra_of_primeFactors_subset
 public import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
 set_option backward.proofsInPublic true

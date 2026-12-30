@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -69,3 +71,27 @@ theorem solution
   calc Nat.card Z = Nat.card (PrimeSpectrum Γ(Z, ⊤)) := Nat.card_congr (Scheme.homeoOfIso Z.isoSpec).toEquiv
     _ ≤ Module.finrank k Γ(Z, ⊤) := natCard_primeSpectrum_le_finrank k Γ(Z, ⊤)
 
+end S_AlgebraicGeometry_Scheme_Hom_natCard_le_finrank_of_isFinite
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Hom_natCard_le_finrank_of_isFinite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Hom.natCard_le_finrank_of_isFinite
+    {k : Type u} [Field k] {Z : Scheme.{u}} (z : Z ⟶ Spec (CommRingCat.of k)) [IsFinite z]
+    (t : Spec (CommRingCat.of k)) :
+    Nat.card Z ≤ Scheme.Hom.finrank z t := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Hom_natCard_le_finrank_of_isFinite.solution
+
+end

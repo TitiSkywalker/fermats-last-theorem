@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -23,3 +25,20 @@ theorem solution {T : Type*} [CommRing T] [Module.Finite ℤ T] [Module.IsTorsio
   have : n ∈ P.under ℤ := hnP
   rw [← hPover.over] at this
   exact this
+
+end S_DeligneSerre_exists_minimalPrime_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_DeligneSerre_exists_minimalPrime_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem DeligneSerre.exists_minimalPrime_le {T : Type*} [CommRing T] [Module.Finite ℤ T] [Module.IsTorsionFree ℤ T]
+  (𝔪 : Ideal T) (h𝔪 : 𝔪.IsPrime) : ∃ 𝔭 ∈ minimalPrimes T, 𝔭 ≤ 𝔪 ∧ ∀ (n : ℤ), (algebraMap ℤ T) n ∈ 𝔭 → n = 0 := by p2m_exact_reverting @_root_.P2MW.S_DeligneSerre_exists_minimalPrime_le.solution
+
+end

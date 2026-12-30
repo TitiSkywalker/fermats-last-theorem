@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -142,3 +144,30 @@ theorem solution
   have hφinj : Function.Injective φ := fun a b h => by rw [← hψφ a, ← hψφ b, h]
   let e3 : ((ResidueField V) ⊗[V] D) ≃ₗ[(ResidueField V)] (ResidueField D) := LinearEquiv.ofBijective φ.toLinearMap ⟨hφinj, hφsurj⟩
   rw [← hb1, LinearEquiv.finrank_eq (e2.trans e3)]
+
+end S_Module_Flat_finite_free_finrank_quotient_tensorProduct_of_map_maximalIdeal_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Flat_finite_free_finrank_quotient_tensorProduct_of_map_maximalIdeal_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing TensorProduct
+
+theorem Module.Flat.finite_free_finrank_quotient_tensorProduct_of_map_maximalIdeal_eq
+    (V : Type) [CommRing V] [IsLocalRing V] [IsNoetherianRing V]
+    (D : Type) [CommRing D] [IsLocalRing D] [Algebra V D] [IsLocalHom (algebraMap V D)] [Module.Flat V D]
+    (hVD : (maximalIdeal V).map (algebraMap V D) = maximalIdeal D)
+    [Module.Finite (ResidueField V) (ResidueField D)]
+    (m : ℕ) (hm : 0 < m) :
+    Module.Finite (V ⧸ maximalIdeal V ^ m) ((V ⧸ maximalIdeal V ^ m) ⊗[V] D) ∧ Module.Free (V ⧸ maximalIdeal V ^ m) ((V ⧸ maximalIdeal V ^ m) ⊗[V] D) ∧
+      Module.finrank (V ⧸ maximalIdeal V ^ m) ((V ⧸ maximalIdeal V ^ m) ⊗[V] D) = Module.finrank (ResidueField V) (ResidueField D) := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_finite_free_finrank_quotient_tensorProduct_of_map_maximalIdeal_eq.solution
+
+end

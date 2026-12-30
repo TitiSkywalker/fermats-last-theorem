@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
+public import P2M.Sol.S_NumberField_exists_completedDedekindZeta_package
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -108,3 +111,27 @@ theorem solution
   ·
     intro n
     simp only [hE0 n, zero_mul, mul_zero]
+
+end S_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsDedekindDomain NumberField
+
+theorem NumberField.exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
+    (K : Type) [Field K] [NumberField K] :
+    ∃ R : ℂ → ℂ, Differentiable ℂ R ∧ R 1 ≠ 0 ∧
+      (∀ s : ℂ, 1 < s.re → R s = (s - 1) * NumberField.dedekindZeta K s) ∧
+      ∀ n : ℕ, R (-2 * (n + 1)) = 0 := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero.solution
+
+end

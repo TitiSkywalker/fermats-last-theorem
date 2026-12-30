@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -37,3 +39,25 @@ theorem solution
     exact Nat.Coprime.mul_right hcoq hcoℓ
   · simp [hdℓ']
   · simp [hdq']
+
+end S_Matrix_exists_det_map_eq_of_isUnit_of_ne
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_exists_det_map_eq_of_isUnit_of_ne.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Matrix.exists_det_map_eq_of_isUnit_of_ne
+    (ℓ q : ℕ) [Fact ℓ.Prime] [Fact q.Prime] (hℓq : ℓ ≠ q) (u : (ZMod ℓ)ˣ) (v : (ZMod q)ˣ) :
+    ∃ g : Matrix (Fin 2) (Fin 2) ℤ,
+      IsUnit (g.map (Int.castRingHom (ZMod (q * ℓ)))).det ∧
+      ((g.det : ℤ) : ZMod ℓ) = (u : ZMod ℓ) ∧ ((g.det : ℤ) : ZMod q) = (v : ZMod q) := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_det_map_eq_of_isUnit_of_ne.solution
+
+end

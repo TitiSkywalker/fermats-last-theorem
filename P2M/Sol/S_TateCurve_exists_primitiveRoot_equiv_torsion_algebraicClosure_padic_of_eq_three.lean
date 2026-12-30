@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
 public import Definitions.Def_TateCurve_TateParameter
 public import Definitions.Def_TateCurve_TorsionParametrization
-public import Theorems.Thm_Padic_exists_complete_algClosed_isometry_algebraicClosure
+public import P2M.Sol.S_Padic_exists_complete_algClosed_isometry_algebraicClosure
 public import Theorems.Thm_PadicInt_exists_finiteFlat_kummerHopf_withConv_equiv_of_nnnorm_eq_one
 set_option backward.proofsInPublic true
 set_option Elab.async true

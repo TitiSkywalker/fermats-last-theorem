@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -683,3 +685,26 @@ theorem solution
   rw [show (I ^ m • (⊤ : Submodule R X)) = P2MHilbertSamuel.F I X m from rfl,
     P2MHilbertSamuel.natCard_quotient_F_eq I X q hqI hRq m, ← pow_add]
   exact ⟨Nat.pow_le_pow_right hq (hC m).1, Nat.pow_le_pow_right hq (hC m).2⟩
+
+end S_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Submodule.natCard_quotient_pow_smul_top_linear_of_finite_quotient
+    (R : Type*) [CommRing R] [IsNoetherianRing R] (q : ℕ) [Fact q.Prime]
+    (hRq : Finite (R ⧸ Ideal.span {(q : R)}))
+    (I : Ideal R) (hqI : (q : R) ∈ I)
+    (X : Type*) [AddCommGroup X] [Module R X] [Module.Finite R X] :
+    ∃ e C : ℕ, ∀ m : ℕ,
+      Nat.card (X ⧸ (I ^ m • (⊤ : Submodule R X))) ≤ q ^ (m * e + C) ∧
+        q ^ (m * e) ≤ Nat.card (X ⧸ (I ^ m • (⊤ : Submodule R X))) * q ^ C := by p2m_exact_reverting @_root_.P2MW.S_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient.solution
+
+end

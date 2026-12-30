@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -66,3 +68,22 @@ theorem solution
     exact Subsingleton.elim _ _
   | succ m =>
     rw [hk m, map_mul, map_pow, map_pow, hm', zero_mul]
+
+end S_IsReduced_range_of_finiteDimensional
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsReduced_range_of_finiteDimensional.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+
+theorem IsReduced.range_of_finiteDimensional
+    {K A B : Type*} [Field K] [CommRing A] [Algebra K A] [FiniteDimensional K A] [IsReduced A] [Ring B] [Algebra K B]
+    (f : A →ₐ[K] B) : IsReduced ↥f.range := by p2m_exact_reverting @_root_.P2MW.S_IsReduced_range_of_finiteDimensional.solution
+
+end

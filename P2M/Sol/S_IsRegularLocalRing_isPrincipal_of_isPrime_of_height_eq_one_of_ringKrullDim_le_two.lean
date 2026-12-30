@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsRegularLocalRing_isDomain
-public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+public import P2M.Sol.S_IsRegularLocalRing_isDomain
+public import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -51,3 +54,24 @@ theorem solution
   haveI : UniqueFactorizationMonoid R :=
     IsRegularLocalRing.uniqueFactorizationMonoid_of_ringKrullDim_le_two R hdim
   exact isPrincipal_of_isPrime_of_height_eq_one_of_ufd P hP hP1
+
+end S_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open IsLocalRing
+
+theorem IsRegularLocalRing.isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
+    {R : Type*} [CommRing R] [IsRegularLocalRing R] (hdim : ringKrullDim R ≤ 2)
+    (P : Ideal R) (hP : P.IsPrime) (hP1 : P.height = 1) :
+    Submodule.IsPrincipal P := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two.solution
+
+end

@@ -5,9 +5,9 @@ public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Algebra.Rat
 public import Definitions.Def_FLTPrelim_GaloisRep
-public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-public import Theorems.Thm_Submodule_eq_span_singleton_of_card_eq_sq
+public import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import P2M.Sol.S_Submodule_eq_span_singleton_of_card_eq_sq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

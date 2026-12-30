@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -44,3 +46,24 @@ theorem solution {α : Type*} [MeasurableSpace α]
         mul_le_mul_of_nonneg_left (h4.trans (h2.trans h1)) (inv_nonneg.mpr hEr.le)
   obtain ⟨x, hx, hle⟩ := exists_setAverage_le hE0 hEtop hψE
   exact ⟨x, hx, h3.trans hle⟩
+
+end S_MeasureTheory_exists_div_le_of_le_setAverage_of_nonpos
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_exists_div_le_of_le_setAverage_of_nonpos.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem MeasureTheory.exists_div_le_of_le_setAverage_of_nonpos {α : Type*} [MeasurableSpace α]
+    {μ : MeasureTheory.Measure α} {s E : Set α} {ψ : α → ℝ} {A θ : ℝ}
+    (hsm : MeasurableSet s) (hψ : MeasureTheory.IntegrableOn ψ s μ) (hψ0 : ∀ x ∈ s, ψ x ≤ 0)
+    (hE : E ⊆ s) (hs0 : μ s ≠ 0) (hs : μ s ≠ ⊤) (hθ : 0 < θ) (hθE : θ * μ.real s ≤ μ.real E)
+    (hA : -A ≤ ⨍ x in s, ψ x ∂μ) :
+    ∃ x ∈ E, -A / θ ≤ ψ x := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_exists_div_le_of_le_setAverage_of_nonpos.solution
+
+end

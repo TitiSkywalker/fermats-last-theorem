@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_LocalRing_PrincipalUnits
 public import Theorems.Thm_IsLocalRing_finrank_invariants_linHom_units_modPow_eq
-public import Theorems.Thm_Representation_finrank_invariants_linHom_eq_add_of_exact_of_isUnit_card
+public import P2M.Sol.S_Representation_finrank_invariants_linHom_eq_add_of_exact_of_isUnit_card
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

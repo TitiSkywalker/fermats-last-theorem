@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
-public import Theorems.Thm_IsLocalRing_exists_isLocalRing_adicCompletion_tensorProduct_residueField_equiv
-public import Theorems.Thm_IsLocalRing_finrank_fractionRing_adicCompletion_tensorProduct_eq
-public import Theorems.Thm_IsLocalRing_etale_of_finite_of_finrank_eq_finrank_residueField_of_isAdicComplete
+public import P2M.Sol.S_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
+public import P2M.Sol.S_IsLocalRing_exists_isLocalRing_adicCompletion_tensorProduct_residueField_equiv
+public import P2M.Sol.S_IsLocalRing_finrank_fractionRing_adicCompletion_tensorProduct_eq
+public import P2M.Sol.S_IsLocalRing_etale_of_finite_of_finrank_eq_finrank_residueField_of_isAdicComplete
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -96,3 +99,37 @@ theorem solution
     exact Algebra.finrank_eq_of_equiv_equiv e₁ e₂ hsq
   exact IsLocalRing.etale_of_finite_of_finrank_eq_finrank_residueField_of_isAdicComplete
     (O := AdicCompletion (maximalIdeal O) O) (C := (AdicCompletion (maximalIdeal O) O) ⊗[O] C) L M hcount'
+
+end S_IsLocalRing_etale_adicCompletion_tensorProduct_of_finite_of_finrank_eq_finrank_residueField
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_etale_adicCompletion_tensorProduct_of_finite_of_finrank_eq_finrank_residueField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct in
+
+theorem IsLocalRing.etale_adicCompletion_tensorProduct_of_finite_of_finrank_eq_finrank_residueField
+    {O C : Type*} [CommRing O] [IsDomain O] [IsNoetherianRing O] [IsLocalRing O]
+    [CommRing C] [IsDomain C] [IsNoetherianRing C] [IsLocalRing C]
+    [Algebra O C] [Module.Finite O C] [FaithfulSMul O C] [IsLocalHom (algebraMap O C)]
+    (hO : IsDomain (AdicCompletion (IsLocalRing.maximalIdeal O) O) ∧
+      IsIntegrallyClosed (AdicCompletion (IsLocalRing.maximalIdeal O) O))
+    (hC : IsDomain (AdicCompletion (IsLocalRing.maximalIdeal C) C))
+    (K₁ K : Type*) [Field K₁] [Field K] [Algebra O K₁] [IsFractionRing O K₁]
+    [Algebra C K] [IsFractionRing C K] [Algebra K₁ K] [Algebra O K]
+    [IsScalarTower O C K] [IsScalarTower O K₁ K]
+    [Algebra.IsSeparable (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField C)]
+    (hcount : Module.finrank K₁ K =
+      Module.finrank (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField C)) :
+    Algebra.Etale (AdicCompletion (IsLocalRing.maximalIdeal O) O)
+      ((AdicCompletion (IsLocalRing.maximalIdeal O) O) ⊗[O] C) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_etale_adicCompletion_tensorProduct_of_finite_of_finrank_eq_finrank_residueField.solution
+
+end

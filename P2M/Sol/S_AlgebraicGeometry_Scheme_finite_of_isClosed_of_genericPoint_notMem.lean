@@ -1,8 +1,11 @@
 module
+
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -119,3 +122,28 @@ theorem solution {X : Scheme.{u}} [IsIntegral X]
       rcases hsub hy with h | h
       · exact Or.inl ⟨hy, h⟩
       · exact Or.inr ⟨hy, h⟩
+
+end S_AlgebraicGeometry_Scheme_finite_of_isClosed_of_genericPoint_notMem
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_finite_of_isClosed_of_genericPoint_notMem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry TopologicalSpace
+
+theorem AlgebraicGeometry.Scheme.finite_of_isClosed_of_genericPoint_notMem {X : Scheme.{u}} [IsIntegral X]
+    [IsLocallyNoetherian X] [CompactSpace X]
+    (hdim : ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ 1)
+    {Z : Set X} (hZ : IsClosed Z) (hη : genericPoint X ∉ Z) : Z.Finite := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_finite_of_isClosed_of_genericPoint_notMem.solution
+
+end

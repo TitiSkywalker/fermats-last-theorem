@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-public import Theorems.Thm_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_finset_of_twoCharts
+public import P2M.Sol.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_finset_of_twoCharts
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

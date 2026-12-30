@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -53,3 +55,27 @@ theorem solution
     (hspan : ∀ u : ℍ[ℚ, a, b], ∃ α β γ δ : ℚ, u = α • 1 + β • x + γ • w + δ • (x * w)) :
     ∃ e : ℍ[ℚ, t, s] ≃ₐ[ℚ] ℍ[ℚ, a, b], e ⟨0, 1, 0, 0⟩ = x ∧ e ⟨0, 0, 1, 0⟩ = w :=
   BasisEquiv.main t s x w hx hw hxw hspan
+
+end S_QuaternionAlgebra_exists_algEquiv_apply_eq_of_mul_self_eq_of_anticommute_of_forall_exists
+end P2MW
+end
+
+-- merged from Theorems/Thm_QuaternionAlgebra_exists_algEquiv_apply_eq_of_mul_self_eq_of_anticommute_of_forall_exists.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Quaternion
+
+theorem QuaternionAlgebra.exists_algEquiv_apply_eq_of_mul_self_eq_of_anticommute_of_forall_exists
+    {a b : ℚ} (t s : ℚ) (ht : t ≠ 0) (hs : s ≠ 0) (x w : ℍ[ℚ, a, b])
+    (hx : x * x = algebraMap ℚ ℍ[ℚ, a, b] t) (hw : w * w = algebraMap ℚ ℍ[ℚ, a, b] s) (hxw : x * w = -(w * x))
+    (hspan : ∀ u : ℍ[ℚ, a, b], ∃ α β γ δ : ℚ, u = α • 1 + β • x + γ • w + δ • (x * w)) :
+    ∃ e : ℍ[ℚ, t, s] ≃ₐ[ℚ] ℍ[ℚ, a, b], e ⟨0, 1, 0, 0⟩ = x ∧ e ⟨0, 0, 1, 0⟩ = w := by p2m_exact_reverting @_root_.P2MW.S_QuaternionAlgebra_exists_algEquiv_apply_eq_of_mul_self_eq_of_anticommute_of_forall_exists.solution
+
+end

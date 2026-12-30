@@ -4,7 +4,7 @@ public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 public import Mathlib.NumberTheory.RamificationInertia.Basic
 public import Mathlib.RingTheory.Valuation.RamificationGroup
 public import Mathlib.FieldTheory.Galois.Basic
-public import Theorems.Thm_ValuationSubring_exists_smul_eq_and_card_stabilizer_eq_ramificationIdx_mul_inertiaDeg
+public import P2M.Sol.S_ValuationSubring_exists_smul_eq_and_card_stabilizer_eq_ramificationIdx_mul_inertiaDeg
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

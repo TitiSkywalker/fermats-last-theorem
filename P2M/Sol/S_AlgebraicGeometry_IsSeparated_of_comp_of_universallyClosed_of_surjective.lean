@@ -1,9 +1,11 @@
 module
+
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -66,3 +68,27 @@ theorem solution
     exact ff.isClosedMap _ hRcl
   have : IsClosedImmersion (pullback.diagonal g) := .of_isPreimmersion _ hclosed
   exact ⟨‹_›⟩
+
+end S_AlgebraicGeometry_IsSeparated_of_comp_of_universallyClosed_of_surjective
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_IsSeparated_of_comp_of_universallyClosed_of_surjective.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.IsSeparated.of_comp_of_universallyClosed_of_surjective
+    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [IsSeparated (f ≫ g)] [UniversallyClosed f]
+    [Surjective f] : IsSeparated g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_IsSeparated_of_comp_of_universallyClosed_of_surjective.solution
+
+end

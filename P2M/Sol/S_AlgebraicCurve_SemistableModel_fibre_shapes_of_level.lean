@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_AlgebraicGeometry_exists_iso_pullback_residue_of_iso_pullback
+public import P2M.Sol.S_AlgebraicGeometry_exists_iso_pullback_residue_of_iso_pullback
 public import Definitions.Def_AlgebraicCurve_SemistableCharts
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Definitions.Def_AlgebraicCurve_SemistableModel

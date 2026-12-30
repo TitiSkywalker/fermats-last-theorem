@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+public import P2M.Sol.S_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -246,3 +249,33 @@ theorem solution
           simp only [Fin.sum_univ_two, Gc, ← Complex.ofReal_mul, ← Real.exp_add]
           congr 1; congr 1; ring
 
+end S_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
+end P2MW
+end
+
+-- merged from Theorems/Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem LanglandsTunnell.CubicInduction.integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
+    (m : ℕ) (ε : ℝ) (hε : ε = 1 ∨ ε = -1) (ξ : Fin 2 → ℝ) :
+    Integrable (fun u : Fin 2 → ℝ =>
+        (((u 0 : ℝ) : ℂ) + (ε : ℂ) * Complex.I * ((u 1 : ℝ) : ℂ)) ^ m *
+          (Real.exp (-(Real.pi * ∑ i : Fin 2, u i ^ 2)) : ℂ) *
+          Complex.exp (-(2 * Real.pi * Complex.I * ((∑ i : Fin 2, ξ i * u i : ℝ) : ℂ)))) ∧
+    (∫ u : Fin 2 → ℝ,
+        (((u 0 : ℝ) : ℂ) + (ε : ℂ) * Complex.I * ((u 1 : ℝ) : ℂ)) ^ m *
+          (Real.exp (-(Real.pi * ∑ i : Fin 2, u i ^ 2)) : ℂ) *
+          Complex.exp (-(2 * Real.pi * Complex.I * ((∑ i : Fin 2, ξ i * u i : ℝ) : ℂ))))
+      = (-Complex.I) ^ m * (((ξ 0 : ℝ) : ℂ) + (ε : ℂ) * Complex.I * ((ξ 1 : ℝ) : ℂ)) ^ m *
+          (Real.exp (-(Real.pi * ∑ i : Fin 2, ξ i ^ 2)) : ℂ) := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two.solution
+
+end

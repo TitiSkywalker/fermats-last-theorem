@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
+public import P2M.Sol.S_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -147,3 +150,24 @@ theorem solution
     _ = (w ℓ ^ (K₀ : ℤ)) ^ k₁ := by rw [← zpow_mul, ← zpow_mul, mul_comm]
     _ = (v π₀ ^ n₀) ^ k₁ := by rw [← hK₀, ← hk₀, hπ]
     _ = v π₀ ^ ((n₀ : ℤ) * k₁) := by rw [zpow_mul, zpow_natCast]
+
+end S_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem ValuationSubring.exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
+    {F : Type*} [Field F] [Algebra ℚ F] [Algebra.IsAlgebraic ℚ F] (O : ValuationSubring F)
+    {π₀ : F} (h0 : O.valuation π₀ ≠ 0) (h1 : O.valuation π₀ < 1) {x : F} (hx : x ≠ 0) :
+    ∃ m : ℕ, 0 < m ∧ ∃ k : ℤ, O.valuation x ^ m = O.valuation π₀ ^ k := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic.solution
+
+end

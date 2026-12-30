@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-public import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+public import P2M.Sol.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
 public import Theorems.Thm_ModularCurve_DRModelPackageLevel_finite_crossings
 public import Theorems.Thm_ModularCurve_DRModelPackageLevel_xiInf_ne_xiZero
 set_option backward.proofsInPublic true

@@ -1,10 +1,13 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsIntegralClosure_finite_of_finiteType
-public import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
-public import Theorems.Thm_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
-public import Theorems.Thm_Algebra_IsIntegral_ringKrullDim_le_of_injective
-public import Theorems.Thm_ringKrullDim_le_of_ringHom_isIntegral
+public import P2M.Sol.S_IsIntegralClosure_finite_of_finiteType
+public import P2M.Sol.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+public import P2M.Sol.S_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
+public import P2M.Sol.S_Algebra_IsIntegral_ringKrullDim_le_of_injective
+public import P2M.Sol.S_ringKrullDim_le_of_ringHom_isIntegral
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -513,3 +516,33 @@ theorem solution
         ringKrullDim (Y.presheaf.stalk (ν.base z))) ∧
       ∀ U : Y.Opens, (∀ z ∈ U, IsIntegrallyClosed (Y.presheaf.stalk z)) → IsIso (ν ∣_ U) :=
   AlgebraicGeometry.NormalizationOfVariety.main q
+
+end S_AlgebraicGeometry_exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral
+    (k : Type u) [Field k] {Y : Scheme.{u}} (q : Y ⟶ Spec (CommRingCat.of k))
+    [IsIntegral Y] [LocallyOfFiniteType q] :
+    ∃ (Y' : Scheme.{u}) (ν : Y' ⟶ Y), IsIntegral Y' ∧
+      (∀ z : Y', IsIntegrallyClosed (Y'.presheaf.stalk z)) ∧ IsFinite ν ∧
+      Function.Surjective ν.base ∧
+      (∀ z : Y', ringKrullDim (Y'.presheaf.stalk z) =
+        ringKrullDim (Y.presheaf.stalk (ν.base z))) ∧
+      ∀ U : Y.Opens, (∀ z ∈ U, IsIntegrallyClosed (Y.presheaf.stalk z)) → IsIso (ν ∣_ U) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral.solution
+
+end

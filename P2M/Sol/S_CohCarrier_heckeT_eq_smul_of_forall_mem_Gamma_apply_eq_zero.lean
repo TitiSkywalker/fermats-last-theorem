@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_CohCarrier_Lower
-public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 public import Theorems.Thm_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero_of_not_dvd
 public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
 public import Theorems.Thm_CohCarrier_heckeT_iDeg_interchange

@@ -1,7 +1,10 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
-public import Theorems.Thm_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
+public import P2M.Sol.S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
+public import P2M.Sol.S_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -52,3 +55,30 @@ theorem solution
       exact hη
     rw [hzero ω₁, hzero ω₂]
   exact Algebra.Etale.of_formallyUnramified_of_isStandardSmoothOfRelativeDimension (R := R) (Nat.card ι)
+
+end S_Algebra_Etale_of_basis_eq_D
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_Etale_of_basis_eq_D.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open KaehlerDifferential
+
+universe u v
+
+theorem Algebra.Etale.of_basis_eq_D
+    {R : Type u} [CommRing R] {S : Type u} [CommRing S] [Algebra R S] [Algebra.Smooth R S]
+    {ι : Type v} [Finite ι] (x : ι → S) (b : Module.Basis ι S Ω[S⁄R]) (hb : ∀ i, b i = D R S (x i))
+    [Algebra (MvPolynomial ι R) S] [IsScalarTower R (MvPolynomial ι R) S]
+    (hx : ∀ i, algebraMap (MvPolynomial ι R) S (MvPolynomial.X i) = x i) :
+    Algebra.Etale (MvPolynomial ι R) S := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_of_basis_eq_D.solution
+
+end

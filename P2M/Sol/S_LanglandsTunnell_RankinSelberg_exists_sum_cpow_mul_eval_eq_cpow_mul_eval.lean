@@ -1,8 +1,10 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -41,3 +43,25 @@ theorem solution
       push_cast
       ring]
   ring
+
+end S_LanglandsTunnell_RankinSelberg_exists_sum_cpow_mul_eval_eq_cpow_mul_eval
+end P2MW
+end
+
+-- merged from Theorems/Thm_LanglandsTunnell_RankinSelberg_exists_sum_cpow_mul_eval_eq_cpow_mul_eval.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem LanglandsTunnell.RankinSelberg.exists_sum_cpow_mul_eval_eq_cpow_mul_eval
+    (N : ℕ) (hN : N ≠ 0) (ι : Type) [Fintype ι] (m : ι → ℤ) (P : ι → Polynomial ℂ) :
+    ∃ (m₀ : ℤ) (P₀ : Polynomial ℂ), ∀ s : ℂ,
+      ∑ i, (N : ℂ) ^ ((m i : ℂ) * s) * (P i).eval ((N : ℂ) ^ (-s)) =
+        (N : ℂ) ^ ((m₀ : ℂ) * s) * P₀.eval ((N : ℂ) ^ (-s)) := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_RankinSelberg_exists_sum_cpow_mul_eval_eq_cpow_mul_eval.solution
+
+end

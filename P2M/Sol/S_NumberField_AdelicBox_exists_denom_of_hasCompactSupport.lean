@@ -1,6 +1,8 @@
 module
+
 public import Definitions.Def_NumberField_AdelicBox
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -74,3 +76,24 @@ theorem solution
       simp only [hTempty, Finset.notMem_empty, Set.mem_iUnion, exists_prop,
         false_and, exists_false] at this
     exact image_eq_zero_of_notMem_tsupport (fun hmem => hsupp_empty hmem)
+
+end S_NumberField_AdelicBox_exists_denom_of_hasCompactSupport
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_AdelicBox_exists_denom_of_hasCompactSupport.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open NumberField NumberField.AdelicBox IsDedekindDomain
+theorem NumberField.AdelicBox.exists_denom_of_hasCompactSupport
+    {F : Type*} [Field F] [NumberField F]
+    {h : FiniteAdeleRing (𝓞 F) F → ℂ} (hcs : HasCompactSupport h) :
+    ∃ d : 𝓞 F, d ≠ 0 ∧ ∀ κ : F, h (algebraMap F (FiniteAdeleRing (𝓞 F) F) κ) ≠ 0 →
+      ∃ a : 𝓞 F, (d : F) * κ = a := by p2m_exact_reverting @_root_.P2MW.S_NumberField_AdelicBox_exists_denom_of_hasCompactSupport.solution
+
+end

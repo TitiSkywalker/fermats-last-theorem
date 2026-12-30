@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -49,3 +51,22 @@ theorem solution
   haveI : Module.IsTorsionFree A K :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr Subtype.val_injective
   exact ⟨(IsAlgClosed.lift (R := A) (S := K) (M := ℂ)).toRingHom⟩
+
+end S_Field_nonempty_ringHom_complex_of_countable
+end P2MW
+end
+
+-- merged from Theorems/Thm_Field_nonempty_ringHom_complex_of_countable.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+theorem Field.nonempty_ringHom_complex_of_countable
+    (K : Type u) [Field K] [CharZero K] [Countable K] : Nonempty (K →+* ℂ) := by p2m_exact_reverting @_root_.P2MW.S_Field_nonempty_ringHom_complex_of_countable.solution
+
+end

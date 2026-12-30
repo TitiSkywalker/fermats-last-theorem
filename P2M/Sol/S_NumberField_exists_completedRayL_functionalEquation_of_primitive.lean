@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_NumberField_CompletedRayL
 public import Definitions.Def_NumberField_RayCharacterData
 public import Theorems.Thm_M4aTorus_completedRayL_fe
-public import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
+public import P2M.Sol.S_NumberField_exists_completedDedekindZeta_package
 public import Theorems.Thm_NumberField_exists_isGaussDatum
 public import Theorems.Thm_NumberField_exists_completedRayL_functionalEquation_of_modulus_top
 set_option backward.proofsInPublic true

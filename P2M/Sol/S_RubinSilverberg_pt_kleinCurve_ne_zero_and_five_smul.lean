@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
 public import Theorems.Thm_RubinSilverberg_kleinCurve_prePsi_five_eval_kleinX
 public import Theorems.Thm_RubinSilverberg_kleinY_sq
 public import Theorems.Thm_RubinSilverberg_kleinCurve_Delta

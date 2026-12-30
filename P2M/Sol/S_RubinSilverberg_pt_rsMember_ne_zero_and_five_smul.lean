@@ -1,7 +1,7 @@
 module
 public import Theorems.Thm_RubinSilverberg_exists_variableChange_kleinCurve_eq_rsMember
 public import Theorems.Thm_RubinSilverberg_pt_kleinCurve_ne_zero_and_five_smul
-public import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
+public import P2M.Sol.S_WeierstrassCurve_exists_addEquiv_point_variableChange
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

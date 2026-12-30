@@ -1,5 +1,5 @@
 module
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_mem_valuationSubring_of_nsmul_eq_zero
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_mem_valuationSubring_of_nsmul_eq_zero
 public import Theorems.Thm_FreyPackage_freyCurve_discriminant
 public import Definitions.Def_FLTPrelim_GaloisRep
 public import Definitions.Def_FLTPrelim_Ramification

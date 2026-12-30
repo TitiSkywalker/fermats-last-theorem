@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_etale_of_forall_dualNumber_eq_comp
+public import P2M.Sol.S_AlgebraicGeometry_etale_of_forall_dualNumber_eq_comp
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -58,3 +61,35 @@ theorem solution
   · rw [hPQ]; simp only [Category.assoc]
   · simp only [Category.assoc]
     rw [hv, hπε, Category.comp_id]
+
+end S_AlgebraicGeometry_etale_pullback_snd_of_forall_dualNumber_comp_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_etale_pullback_snd_of_forall_dualNumber_comp_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.etale_pullback_snd_of_forall_dualNumber_comp_eq
+    (k : Type u) [Field k] [IsAlgClosed k] {X Y : Scheme.{u}}
+    (f : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType f]
+    (g : Y ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType g]
+    (φ : X ⟶ Y) (hφ : φ ≫ g = f)
+    (hinj : ∀ P Q : Spec (CommRingCat.of (DualNumber k)) ⟶ X,
+      P ≫ f = Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k))) →
+      Q ≫ f = Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k))) →
+      P ≫ φ = Q ≫ φ → P = Q)
+    (y : Spec (CommRingCat.of k) ⟶ Y) (hy : y ≫ g = 𝟙 _) :
+    Etale (pullback.snd φ y) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_etale_pullback_snd_of_forall_dualNumber_comp_eq.solution
+
+end

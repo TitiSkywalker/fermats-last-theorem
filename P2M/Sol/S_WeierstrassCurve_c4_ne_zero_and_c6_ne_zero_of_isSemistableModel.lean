@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_FLTPrelim_Modularity
-public import Theorems.Thm_WeierstrassCurve_Delta_ne_one_and_Delta_ne_neg_one
+public import P2M.Sol.S_WeierstrassCurve_Delta_ne_one_and_Delta_ne_neg_one
 public import Mathlib.Data.Nat.Prime.Int
 set_option backward.proofsInPublic true
 set_option Elab.async true

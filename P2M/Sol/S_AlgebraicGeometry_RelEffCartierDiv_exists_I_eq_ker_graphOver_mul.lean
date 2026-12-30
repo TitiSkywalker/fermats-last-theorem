@@ -4,8 +4,8 @@ public import Definitions.Def_AlgebraicCurve_RelCartier
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.Algebra.Module.LocalizedModule.Exact
 public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
-public import Theorems.Thm_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
-public import Theorems.Thm_Module_finitePresentation_of_rankAtStalk_eq
+public import P2M.Sol.S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
+public import P2M.Sol.S_Module_finitePresentation_of_rankAtStalk_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AutomorphicForm_AdelicLsXi
 public import Definitions.Def_NumberField_TateGlobalZeta
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true

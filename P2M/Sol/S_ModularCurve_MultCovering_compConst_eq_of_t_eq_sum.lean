@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_MultCoveringFamily
 public import Definitions.Def_ModularCurve_MultCoveringLink
-public import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
+public import P2M.Sol.S_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

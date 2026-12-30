@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.RingTheory.LocalRing.Defs
 public import Mathlib.RingTheory.Polynomial.Dickson
@@ -9,6 +10,7 @@ public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.Tactic.ComputeDegree
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -106,3 +108,25 @@ theorem solution (O' : Type) [CommRing O'] [IsDomain O'] [IsLocalRing O'] :
       RingHom.comp_apply]
   rw [h1, hR]
   simp only [Polynomial.map_mul, Polynomial.map_sub, map_X, map_C]
+
+end S_InertiaOrderTransport_exists_localDomain_splits
+end P2MW
+end
+
+-- merged from Theorems/Thm_InertiaOrderTransport_exists_localDomain_splits.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+open Polynomial
+
+theorem InertiaOrderTransport.exists_localDomain_splits (O' : Type) [CommRing O'] [IsDomain O'] [IsLocalRing O'] :
+    ∃ (O'' : Type) (_ : CommRing O'') (_ : IsDomain O'') (_ : IsLocalRing O'') (j : O' →+* O'')
+      (_ : IsLocalHom j) (_ : Function.Injective j),
+      ∀ t d : O', ∃ r s : O'', (X ^ 2 - C t * X + C d).map j = (X - C r) * (X - C s) := by p2m_exact_reverting @_root_.P2MW.S_InertiaOrderTransport_exists_localDomain_splits.solution
+
+end

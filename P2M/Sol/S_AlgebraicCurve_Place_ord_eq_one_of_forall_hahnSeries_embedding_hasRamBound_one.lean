@@ -5,7 +5,7 @@ public import Definitions.Def_AlgebraicCurve_DivisorPushPull
 public import Definitions.Def_HahnSeries_RamificationBound
 public import Theorems.Thm_AlgebraicCurve_Place_ord_eq_one_of_hahnSeries_embedding_of_isGalois
 public import Theorems.Thm_AlgebraicCurve_Place_exists_restrict_eq
-public import Theorems.Thm_HahnSeries_isAlgClosed_rat
+public import P2M.Sol.S_HahnSeries_isAlgClosed_rat
 public import Theorems.Thm_HahnSeries_mem_puiseuxRamSubfield_iff
 set_option backward.proofsInPublic true
 set_option Elab.async true

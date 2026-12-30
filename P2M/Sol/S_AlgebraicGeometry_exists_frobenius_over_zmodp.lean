@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -142,3 +144,28 @@ theorem solution
         x ≫ f = Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) B)) →
         Spec.map (CommRingCat.ofHom (frobenius B p)) ≫ x = x ≫ F :=
   Ws23.FrobExists.main p f
+
+end S_AlgebraicGeometry_exists_frobenius_over_zmodp
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_frobenius_over_zmodp.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_frobenius_over_zmodp
+    (p : ℕ) [Fact p.Prime] {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of (ZMod p))) :
+    ∃ F : X ⟶ X, F ≫ f = f ∧
+      ∀ (B : Type) [CommRing B] [Algebra (ZMod p) B] [CharP B p] (x : Spec (CommRingCat.of B) ⟶ X),
+        x ≫ f = Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) B)) →
+        Spec.map (CommRingCat.ofHom (frobenius B p)) ≫ x = x ≫ F := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_frobenius_over_zmodp.solution
+
+end

@@ -1,10 +1,13 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_PowerSeries_tsum_coeff_mul_mul_pow_eq_of_norm_lt
-public import Theorems.Thm_PowerSeries_norm_coeff_mul_mul_pow_le
-public import Theorems.Thm_PowerSeries_norm_coeff_taylorShift_mul_pow_le
-public import Theorems.Thm_PowerSeries_tsum_coeff_taylorShift_mul_pow_eq
-public import Theorems.Thm_PowerSeries_eq_of_forall_tsum_coeff_mul_pow_eq
+public import P2M.Sol.S_PowerSeries_tsum_coeff_mul_mul_pow_eq_of_norm_lt
+public import P2M.Sol.S_PowerSeries_norm_coeff_mul_mul_pow_le
+public import P2M.Sol.S_PowerSeries_norm_coeff_taylorShift_mul_pow_le
+public import P2M.Sol.S_PowerSeries_tsum_coeff_taylorShift_mul_pow_eq
+public import P2M.Sol.S_PowerSeries_eq_of_forall_tsum_coeff_mul_pow_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -47,3 +50,26 @@ theorem solution {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUl
   have hab : ‖a + b‖ < ρ := lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max a b) (max_lt ha hb)
   exact tsum_coeff_mul_mul_pow_eq_of_norm_lt F G hρ hF hG (a + b) hab
 
+end S_PowerSeries_taylorShift_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_taylorShift_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem PowerSeries.taylorShift_mul {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUltrametricDist L]
+    (F G : PowerSeries L) {ρ M M' : ℝ} (hρ : 0 < ρ)
+    (hF : ∀ n, ‖PowerSeries.coeff n F‖ * ρ ^ n ≤ M) (hG : ∀ n, ‖PowerSeries.coeff n G‖ * ρ ^ n ≤ M')
+    (a : L) (ha : ‖a‖ < ρ) :
+    (PowerSeries.mk fun n => ∑' k : ℕ, PowerSeries.coeff (n + k) (F * G) * ((n + k).choose n : L) * a ^ k)
+      = (PowerSeries.mk fun n => ∑' k : ℕ, PowerSeries.coeff (n + k) F * ((n + k).choose n : L) * a ^ k)
+        * (PowerSeries.mk fun n => ∑' k : ℕ, PowerSeries.coeff (n + k) G * ((n + k).choose n : L) * a ^ k) := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_taylorShift_mul.solution
+
+end

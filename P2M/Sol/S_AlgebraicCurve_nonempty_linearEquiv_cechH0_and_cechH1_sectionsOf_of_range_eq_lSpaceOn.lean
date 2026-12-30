@@ -6,7 +6,7 @@ public import Definitions.Def_AlgebraicCurve_PlacesOf
 public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
 public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-public import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
+public import P2M.Sol.S_AlgebraicCurve_eq_of_range_stalk_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -84,3 +86,26 @@ theorem solution
   have hPa : P ≤ Ideal.span {a} :=
     Submodule.le_of_le_smul_of_le_jacobson_bot hfg (IsLocalRing.maximalIdeal_le_jacobson ⊥) hle
   exact ⟨a, le_antisymm hPa ((Ideal.span_singleton_le_iff_mem P).mpr haP)⟩
+
+end S_Ideal_isPrincipal_of_surjective_of_isDiscreteValuationRing_of_ker_eq_span_singleton_of_forall_mul_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ideal_isPrincipal_of_surjective_of_isDiscreteValuationRing_of_ker_eq_span_singleton_of_forall_mul_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Ideal.isPrincipal_of_surjective_of_isDiscreteValuationRing_of_ker_eq_span_singleton_of_forall_mul_mem
+    {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
+    {S : Type*} [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
+    (f : R →+* S) (hf : Function.Surjective f) (t : R) (hker : RingHom.ker f = Ideal.span {t})
+    (P : Ideal R) (hP : ∀ r : R, t * r ∈ P → r ∈ P) :
+    Submodule.IsPrincipal P := by p2m_exact_reverting @_root_.P2MW.S_Ideal_isPrincipal_of_surjective_of_isDiscreteValuationRing_of_ker_eq_span_singleton_of_forall_mul_mem.solution
+
+end

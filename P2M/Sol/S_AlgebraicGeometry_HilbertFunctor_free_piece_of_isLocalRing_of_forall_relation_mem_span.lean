@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-public import Theorems.Thm_Module_free_quotient_range_of_ker_baseChange_residueField_le
+public import P2M.Sol.S_Module_free_quotient_range_of_ker_baseChange_residueField_le
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

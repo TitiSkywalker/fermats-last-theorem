@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_GaloisRep_GlobalUnramifiedAt
 public import Definitions.Def_EllipticCurve_FrobeniusTrace
-public import Theorems.Thm_ValuationSubring_exists_inertiaSubgroup_restrictNormal_eq
+public import P2M.Sol.S_ValuationSubring_exists_inertiaSubgroup_restrictNormal_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

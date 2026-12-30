@@ -6,7 +6,7 @@ public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange_modularFunctionFieldFull
 public import Theorems.Thm_ModularCurve_relfinrank_full_eq_dedekindPsi
 public import Theorems.Thm_ModularCurve_dedekindPsi_pos
-public import Theorems.Thm_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
+public import P2M.Sol.S_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
 public import Mathlib.FieldTheory.Minpoly.Basic
 public import Mathlib.RingTheory.Algebraic.Integral
 set_option backward.proofsInPublic true

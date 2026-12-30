@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -39,3 +41,29 @@ theorem solution
       exact closure_mono (Set.singleton_subset_iff.2 hξy)
     exact Set.Subset.antisymm hZle (hZ.2 hS' hZle)
   exact hne ((key Z₁ hZ₁ hy₁).trans (key Z₂ hZ₂ hy₂).symm)
+
+end S_AlgebraicGeometry_not_isDomain_stalk_of_mem_irreducibleComponents_of_ne
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_not_isDomain_stalk_of_mem_irreducibleComponents_of_ne.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
+
+theorem AlgebraicGeometry.not_isDomain_stalk_of_mem_irreducibleComponents_of_ne
+    (Y : Scheme.{u}) (y : ↥Y) (Z₁ Z₂ : Set ↥Y)
+    (hZ₁ : Z₁ ∈ irreducibleComponents ↥Y) (hZ₂ : Z₂ ∈ irreducibleComponents ↥Y)
+    (hne : Z₁ ≠ Z₂) (hy₁ : y ∈ Z₁) (hy₂ : y ∈ Z₂) :
+    ¬ IsDomain (Y.presheaf.stalk y) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_not_isDomain_stalk_of_mem_irreducibleComponents_of_ne.solution
+
+end

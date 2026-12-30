@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -131,3 +133,25 @@ theorem solution
     [Algebra.FormallyUnramified S T] :
     Algebra.Etale S T :=
   R1NeronObjE2.etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension (R := R) n
+
+end S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Algebra.Etale.of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
+    {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
+    [Algebra R S] [Algebra R T] [Algebra S T] [IsScalarTower R S T] (n : ℕ)
+    [Algebra.IsStandardSmoothOfRelativeDimension n R S]
+    [Algebra.IsStandardSmoothOfRelativeDimension n R T]
+    [Algebra.FormallyUnramified S T] :
+    Algebra.Etale S T := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension.solution
+
+end

@@ -1,5 +1,5 @@
 module
-public import Definitions.Def_NumberField_InfiniteAdeleRing_BaseChangeData
+public import Definitions.Def_NumberField_Extension
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

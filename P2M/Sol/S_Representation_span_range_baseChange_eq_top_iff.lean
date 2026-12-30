@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
@@ -9,6 +10,7 @@ public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Algebra.Rat
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -131,3 +133,24 @@ theorem solution
     Submodule.span K (Set.range fun g => (ρ g).baseChange K) = ⊤ ↔
       Submodule.span k (Set.range ⇑ρ) = ⊤ :=
   ⟨span_eq_top_of_span_baseChange_eq_top (K := K) ⇑ρ, span_baseChange_eq_top_of_span_eq_top (K := K) ⇑ρ⟩
+
+end S_Representation_span_range_baseChange_eq_top_iff
+end P2MW
+end
+
+-- merged from Theorems/Thm_Representation_span_range_baseChange_eq_top_iff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open Module LinearMap
+theorem Representation.span_range_baseChange_eq_top_iff
+    {k K G V : Type*} [Field k] [Field K] [Algebra k K] [Monoid G] [AddCommGroup V] [Module k V]
+    [FiniteDimensional k V] (ρ : Representation k G V) :
+    Submodule.span K (Set.range fun g => (ρ g).baseChange K) = ⊤ ↔
+      Submodule.span k (Set.range ⇑ρ) = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_Representation_span_range_baseChange_eq_top_iff.solution
+
+end

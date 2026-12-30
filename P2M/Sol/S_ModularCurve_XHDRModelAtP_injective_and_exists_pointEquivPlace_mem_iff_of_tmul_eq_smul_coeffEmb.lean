@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_XHDRModelAtP
-public import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+public import P2M.Sol.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
 public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
 set_option backward.proofsInPublic true
 set_option Elab.async true

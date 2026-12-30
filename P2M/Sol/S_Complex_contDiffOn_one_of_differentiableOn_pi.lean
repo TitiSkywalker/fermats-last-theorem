@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -132,3 +134,23 @@ theorem solution {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E
     [CompleteSpace E] {f : (Fin n → ℂ) → E} {U : Set (Fin n → ℂ)} (hU : IsOpen U)
     (hf : DifferentiableOn ℂ f U) : ContDiffOn ℂ 1 f U :=
   BenchNOsgood.main hU hf
+
+end S_Complex_contDiffOn_one_of_differentiableOn_pi
+end P2MW
+end
+
+-- merged from Theorems/Thm_Complex_contDiffOn_one_of_differentiableOn_pi.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Complex.contDiffOn_one_of_differentiableOn_pi {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] {f : (Fin n → ℂ) → E} {U : Set (Fin n → ℂ)} (hU : IsOpen U)
+    (hf : DifferentiableOn ℂ f U) : ContDiffOn ℂ 1 f U := by p2m_exact_reverting @_root_.P2MW.S_Complex_contDiffOn_one_of_differentiableOn_pi.solution
+
+end

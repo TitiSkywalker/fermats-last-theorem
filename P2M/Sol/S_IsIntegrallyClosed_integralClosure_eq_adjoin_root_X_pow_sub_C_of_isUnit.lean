@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit
+public import P2M.Sol.S_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -173,3 +176,28 @@ theorem solution
     integralClosure A (AdjoinRoot (X ^ n - C (algebraMap A K u) : K[X])) =
       Algebra.adjoin A {AdjoinRoot.root (X ^ n - C (algebraMap A K u) : K[X])} :=
   integralClosure_eq_adjoin n u hn hu
+
+end S_IsIntegrallyClosed_integralClosure_eq_adjoin_root_X_pow_sub_C_of_isUnit
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_integralClosure_eq_adjoin_root_X_pow_sub_C_of_isUnit.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Polynomial
+
+theorem IsIntegrallyClosed.integralClosure_eq_adjoin_root_X_pow_sub_C_of_isUnit
+    {A K : Type*} [CommRing A] [IsDomain A] [IsIntegrallyClosed A]
+    [Field K] [Algebra A K] [IsFractionRing A K]
+    (n : ℕ) (u : A) (hn : IsUnit (n : A)) (hu : IsUnit u) :
+    integralClosure A (AdjoinRoot (X ^ n - C (algebraMap A K u) : K[X])) =
+      Algebra.adjoin A {AdjoinRoot.root (X ^ n - C (algebraMap A K u) : K[X])} := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_integralClosure_eq_adjoin_root_X_pow_sub_C_of_isUnit.solution
+
+end

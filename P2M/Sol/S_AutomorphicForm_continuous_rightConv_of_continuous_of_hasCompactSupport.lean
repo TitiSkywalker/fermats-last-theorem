@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_RightConvolution
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

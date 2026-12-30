@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_EMD
-public import Theorems.Thm_WeierstrassCurve_variableChange_smul_eq_self_iff_of_c4_ne_zero_of_c6_ne_zero
+public import P2M.Sol.S_WeierstrassCurve_variableChange_smul_eq_self_iff_of_c4_ne_zero_of_c6_ne_zero
 public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_neg_heq_neg
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -3,7 +3,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Data.Matrix.Basic
-public import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_first_order_system_of_diag
+public import P2M.Sol.S_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_first_order_system_of_diag
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -194,3 +196,28 @@ theorem solution
   have hC0 : (C (algebraMap ℚ ℚ_[ℓ] (b : ℚ)) : ℚ_[ℓ][X]) ≠ 0 := by
     rw [Ne, C_eq_zero]; exact hβ0
   exact mul_left_cancel₀ hC0 key
+
+end S_Polynomial_map_eq_C_mul_X_add_C_pow_of_forall_dvd_eval
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_map_eq_C_mul_X_add_C_pow_of_forall_dvd_eval.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open Polynomial
+
+theorem Polynomial.map_eq_C_mul_X_add_C_pow_of_forall_dvd_eval
+    (ℓ : ℕ) [Fact ℓ.Prime] (g : ℕ) (P : ℚ[X]) (hdeg : P.natDegree ≤ g)
+    (χ : ℕ → ℤ) (hχ : ∀ m : ℕ, P.eval (m : ℚ) = (χ m : ℚ)) (c : ℤ_[ℓ])
+    (hval : ∀ m : ℕ, (m : ℤ_[ℓ]) + c ≠ 0 → ((m : ℤ_[ℓ]) + c) ^ g ∣ (χ m : ℤ_[ℓ])) :
+    P.map (algebraMap ℚ ℚ_[ℓ]) =
+      C (algebraMap ℚ ℚ_[ℓ] (P.coeff g)) * (X + C (c : ℚ_[ℓ])) ^ g := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_map_eq_C_mul_X_add_C_pow_of_forall_dvd_eval.solution
+
+end

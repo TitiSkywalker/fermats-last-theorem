@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -129,3 +131,25 @@ theorem solution
     rw [← Localization.AtPrime.map_eq_maximalIdeal]
     exact Ideal.mem_map_of_mem _ ha
   exact (IsLocalRing.mem_maximalIdeal _).1 hmem hunit
+
+end S_Module_Invertible_range_le_smul_top_or_of_comp_eq_smul
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Invertible_range_le_smul_top_or_of_comp_eq_smul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Module.Invertible.range_le_smul_top_or_of_comp_eq_smul
+    {R : Type*} [CommRing R] {P Q : Type*} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    [Module.Invertible R P] [Module.Invertible R Q] (f : P →ₗ[R] Q) (g : Q →ₗ[R] P) (a : R)
+    (hfg : g ∘ₗ f = a • LinearMap.id) (x : PrimeSpectrum R) (ha : a ∈ x.asIdeal) :
+    LinearMap.range f ≤ x.asIdeal • (⊤ : Submodule R Q) ∨ LinearMap.range g ≤ x.asIdeal • (⊤ : Submodule R P) := by p2m_exact_reverting @_root_.P2MW.S_Module_Invertible_range_le_smul_top_or_of_comp_eq_smul.solution
+
+end

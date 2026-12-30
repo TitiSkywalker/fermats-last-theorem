@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -123,3 +125,28 @@ theorem solution
   refine ⟨n z₀, fun z hz => ?_⟩
   rw [← hS.constant hcont hz hz₀]
   exact hn z hz
+
+end S_IsPreconnected_exists_forall_eq_sum_zsmul_of_continuousOn_of_linearIndependent
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsPreconnected_exists_forall_eq_sum_zsmul_of_continuousOn_of_linearIndependent.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsPreconnected.exists_forall_eq_sum_zsmul_of_continuousOn_of_linearIndependent
+    {X : Type*} [TopologicalSpace X] {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    {k : ℕ} {S : Set X} (hS : IsPreconnected S)
+    (v : Fin k → X → V) (hv : ∀ i, ContinuousOn (v i) S)
+    (hlin : ∀ z ∈ S, LinearIndependent ℝ (fun i => v i z))
+    (x : X → V) (hx : ContinuousOn x S)
+    (hmem : ∀ z ∈ S, ∃ n : Fin k → ℤ, x z = ∑ i, n i • v i z) :
+    ∃ n : Fin k → ℤ, ∀ z ∈ S, x z = ∑ i, n i • v i z := by p2m_exact_reverting @_root_.P2MW.S_IsPreconnected_exists_forall_eq_sum_zsmul_of_continuousOn_of_linearIndependent.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -75,3 +77,30 @@ theorem solution
   rw [IsZariskiLocalAtSource.iff_of_openCover (P := @FormallyUnramified) H.affineCover]
   intro i
   exact UnramCrit.of_affine q (H.affineCover.f i) huniq
+
+end S_AlgebraicGeometry_formallyUnramified_of_forall_specMap_comp_eq_imp_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_formallyUnramified_of_forall_specMap_comp_eq_imp_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+universe u
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.formallyUnramified_of_forall_specMap_comp_eq_imp_eq
+    {S : Type u} [CommRing S] {H : Scheme.{u}} (q : H ⟶ Spec (CommRingCat.of S))
+    (huniq : ∀ (S' S'' : Type u) [CommRing S'] [CommRing S''] (ψ : S' →+* S''), Function.Surjective ψ →
+      RingHom.ker ψ ^ 2 = ⊥ →
+      ∀ (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (x₁ x₂ : Spec (CommRingCat.of S') ⟶ H),
+        x₁ ≫ q = s → x₂ ≫ q = s →
+        Spec.map (CommRingCat.ofHom ψ) ≫ x₁ = Spec.map (CommRingCat.ofHom ψ) ≫ x₂ → x₁ = x₂) :
+    FormallyUnramified q := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_formallyUnramified_of_forall_specMap_comp_eq_imp_eq.solution
+
+end

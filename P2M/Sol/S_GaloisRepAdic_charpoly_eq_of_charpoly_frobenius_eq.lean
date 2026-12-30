@@ -2,7 +2,7 @@ module
 public import Definitions.Def_GaloisRep_Adic
 public import Theorems.Thm_FrobeniusDensity_statement
 public import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
-public import Theorems.Thm_Matrix_trace_pow_eq_of_trace_eq_of_det_eq
+public import P2M.Sol.S_Matrix_trace_pow_eq_of_trace_eq_of_det_eq
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 public import Mathlib.RingTheory.Filtration

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.RingTheory.Noetherian.Basic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -22,3 +24,19 @@ theorem solution {R : Type*} [CommRing R] [IsNoetherianRing R] {M N₁ N₂ : Ty
     have hcomap : ((LinearMap.ker β).comap (LinearMap.range α).subtype).FG := IsNoetherian.noetherian _
     have hmap := hcomap.map (LinearMap.range α).subtype
     rwa [Submodule.map_comap_subtype, inf_eq_right.mpr h] at hmap
+
+end S_Module_Finite_of_ker_le_range_of_isNoetherianRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Finite_of_ker_le_range_of_isNoetherianRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Module.Finite.of_ker_le_range_of_isNoetherianRing {R : Type*} [CommRing R] [IsNoetherianRing R] {M N₁ N₂ : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N₁] [Module R N₁] [AddCommGroup N₂] [Module R N₂] [Module.Finite R N₁] [Module.Finite R N₂] (α : N₁ →ₗ[R] M) (β : M →ₗ[R] N₂) (h : LinearMap.ker β ≤ LinearMap.range α) : Module.Finite R M := by p2m_exact_reverting @_root_.P2MW.S_Module_Finite_of_ker_le_range_of_isNoetherianRing.solution
+
+end

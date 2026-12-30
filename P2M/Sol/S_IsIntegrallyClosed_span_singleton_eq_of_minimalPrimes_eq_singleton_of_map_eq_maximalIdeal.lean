@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
+public import P2M.Sol.S_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -91,3 +94,27 @@ theorem solution
       IsLocalRing.maximalIdeal (Localization.AtPrime P)) :
     Ideal.span {x} = P :=
   SpanSingletonEqOfMinimalPrimes.main x P hmin hunif
+
+end S_IsIntegrallyClosed_span_singleton_eq_of_minimalPrimes_eq_singleton_of_map_eq_maximalIdeal
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_span_singleton_eq_of_minimalPrimes_eq_singleton_of_map_eq_maximalIdeal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsIntegrallyClosed.span_singleton_eq_of_minimalPrimes_eq_singleton_of_map_eq_maximalIdeal
+    {A : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsIntegrallyClosed A]
+    (x : A) (P : Ideal A) [P.IsPrime]
+    (hmin : (Ideal.span {x}).minimalPrimes = {P})
+    (hunif : Ideal.map (algebraMap A (Localization.AtPrime P)) (Ideal.span {x}) =
+      IsLocalRing.maximalIdeal (Localization.AtPrime P)) :
+    Ideal.span {x} = P := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_span_singleton_eq_of_minimalPrimes_eq_singleton_of_map_eq_maximalIdeal.solution
+
+end

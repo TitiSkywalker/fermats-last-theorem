@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -138,3 +140,24 @@ theorem solution
   rw [RingTheory.Sequence.isRegular_iff_isWeaklyRegular_of_subset_jacobson_annihilator hjac,
     RingTheory.Sequence.isWeaklyRegular_cons_iff, RingTheory.Sequence.isWeaklyRegular_singleton_iff]
   exact ⟨htreg, hreg⟩
+
+end S_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsIntegrallyClosed.exists_isRegular_pair_of_two_le_ringKrullDim
+    {B : Type*} [CommRing B] [IsDomain B] [IsNoetherianRing B] [IsLocalRing B] [IsIntegrallyClosed B]
+    (hdim : 2 ≤ ringKrullDim B) (t : B) (ht : t ∈ IsLocalRing.maximalIdeal B) (ht0 : t ≠ 0) :
+    ∃ b : B, b ∈ IsLocalRing.maximalIdeal B ∧ RingTheory.Sequence.IsRegular B [t, b] := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim.solution
+
+end

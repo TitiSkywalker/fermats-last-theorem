@@ -1,6 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
+public import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -104,3 +109,26 @@ theorem solution
   have hxy : (⟨x, hxV⟩ : V) = ⟨y, hyV⟩ := hinj hqq
   rw [Set.mem_singleton_iff]
   exact (congrArg Subtype.val hxy).symm
+
+end S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicCurve.isClosed_singleton_of_ne_genericPoint
+    {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of K))
+    [IsIntegral C] [SmoothOfRelativeDimension 1 c]
+    (x : C) (hx : x ≠ genericPoint C) : IsClosed ({x} : Set C) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint.solution
+
+end

@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_HopfAlgebra_CartierDual
 public import Definitions.Def_HopfAlgebra_CartierDualMap
 public import Definitions.Def_HopfAlgebra_CartierDualInstances
-public import Theorems.Thm_Algebra_Etale_algHom_ext_of_forall_sub_mem_map_maximalIdeal_of_henselianLocalRing
+public import P2M.Sol.S_Algebra_Etale_algHom_ext_of_forall_sub_mem_map_maximalIdeal_of_henselianLocalRing
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

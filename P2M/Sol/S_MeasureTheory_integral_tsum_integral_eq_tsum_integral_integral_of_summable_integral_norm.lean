@@ -1,9 +1,11 @@
 module
+
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -73,3 +75,33 @@ theorem solution
   congr 1
   funext i
   rw [← integral_prod_symm (H i) (hH i), integral_prod (H i) (hH i)]
+
+end S_MeasureTheory_integral_tsum_integral_eq_tsum_integral_integral_of_summable_integral_norm
+end P2MW
+end
+
+-- merged from Theorems/Thm_MeasureTheory_integral_tsum_integral_eq_tsum_integral_integral_of_summable_integral_norm.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.integral_tsum_integral_eq_tsum_integral_integral_of_summable_integral_norm
+    {X Y ι : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    (μ : Measure X) (ν : Measure Y) [SFinite μ] [SFinite ν] [Countable ι]
+    (H : ι → X × Y → ℂ) (hH : ∀ i, Integrable (H i) (μ.prod ν))
+    (hS : Summable fun i => ∫ p, ‖H i p‖ ∂(μ.prod ν)) :
+    (∀ i, Integrable (fun x => ∫ y, H i (x, y) ∂ν) μ) ∧
+    (∀ i, Integrable (fun y => ∫ x, H i (x, y) ∂μ) ν) ∧
+    (Summable fun i => ∫ x, ‖∫ y, H i (x, y) ∂ν‖ ∂μ) ∧
+    (Summable fun i => ∫ y, ‖∫ x, H i (x, y) ∂μ‖ ∂ν) ∧
+    Integrable (fun y => ∑' i, ∫ x, H i (x, y) ∂μ) ν ∧
+    ∫ y, ∑' i, ∫ x, H i (x, y) ∂μ ∂ν = ∑' i, ∫ x, ∫ y, H i (x, y) ∂ν ∂μ := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_integral_tsum_integral_eq_tsum_integral_integral_of_summable_integral_norm.solution
+
+end

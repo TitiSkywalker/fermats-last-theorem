@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.NumberTheory.ModularForms.DedekindEta
 public import Mathlib.Analysis.SpecialFunctions.Log.Summable
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
@@ -7,9 +8,11 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.RCLike.Sqrt
-public import Theorems.Thm_ModularForm_eta_modular_S_smul
-public import Theorems.Thm_ModularForm_exp_logEta
-public import Theorems.Thm_ModularForm_continuous_logEta
+public import P2M.Sol.S_ModularForm_eta_modular_S_smul
+public import P2M.Sol.S_ModularForm_exp_logEta
+public import P2M.Sol.S_ModularForm_continuous_logEta
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -95,3 +98,19 @@ end
 
 theorem solution (z : UpperHalfPlane) : (Real.pi * Complex.I * ((ModularGroup.S • z : UpperHalfPlane) : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n ((ModularGroup.S • z : UpperHalfPlane) : ℂ))) = (Real.pi * Complex.I * (z : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (z : ℂ))) + Complex.log (-Complex.I * z) / 2 :=
   DedekindEtaLog.logEta_S_smul z
+
+end S_ModularForm_logEta_modular_S_smul
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_logEta_modular_S_smul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ModularForm.logEta_modular_S_smul (z : UpperHalfPlane) : (Real.pi * Complex.I * ((ModularGroup.S • z : UpperHalfPlane) : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n ((ModularGroup.S • z : UpperHalfPlane) : ℂ))) = (Real.pi * Complex.I * (z : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (z : ℂ))) + Complex.log (-Complex.I * z) / 2 := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_logEta_modular_S_smul.solution
+
+end

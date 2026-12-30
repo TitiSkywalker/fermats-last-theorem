@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
+public import P2M.Sol.S_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -206,3 +209,25 @@ theorem solution
   have hfield : IsField (↥S ⧸ P) :=
     isField_of_isIntegral_of_isField' (R := ↥k) (S := ↥S ⧸ P) (Field.toIsField ↥k)
   exact Ideal.Quotient.maximal_of_isField P hfield
+
+end S_Subalgebra_isMaximal_of_isPrime_of_ne_bot_of_isAlgebraic_adjoin_singleton
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subalgebra_isMaximal_of_isPrime_of_ne_bot_of_isAlgebraic_adjoin_singleton.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v
+
+theorem Subalgebra.isMaximal_of_isPrime_of_ne_bot_of_isAlgebraic_adjoin_singleton
+    {A : Type u} [CommRing A] {F : Type v} [Field F] [Algebra A F]
+    (t : F) [Algebra.IsAlgebraic ↥(Algebra.adjoin A ({t} : Set F)) F]
+    (S : Subalgebra A F) (hS : ∀ a : A, algebraMap A F a ≠ 0 → (algebraMap A F a)⁻¹ ∈ S)
+    (P : Ideal ↥S) [P.IsPrime] (hP : P ≠ ⊥) : P.IsMaximal := by p2m_exact_reverting @_root_.P2MW.S_Subalgebra_isMaximal_of_isPrime_of_ne_bot_of_isAlgebraic_adjoin_singleton.solution
+
+end

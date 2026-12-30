@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_CommRing_Pic_exists_boundaryHom_conductorSquare_exact
+public import P2M.Sol.S_CommRing_Pic_exists_boundaryHom_conductorSquare_exact
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

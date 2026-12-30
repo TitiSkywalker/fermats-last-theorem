@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -338,3 +340,32 @@ theorem solution
     (x : S →+* K) (hx : RingHom.ker x = maximalIdeal S) :
     ∃ ψ : S →+* D, πD.comp ψ = x :=
   P2M.WittTwoLift.main hq hD πD hπD x hx
+
+end S_IsLocalRing_exists_ringHom_comp_eq_of_natCast_notMem_maximalIdeal_sq
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_exists_ringHom_comp_eq_of_natCast_notMem_maximalIdeal_sq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v w
+
+open IsLocalRing
+
+theorem IsLocalRing.exists_ringHom_comp_eq_of_natCast_notMem_maximalIdeal_sq
+    {q : ℕ} [Fact q.Prime] {S : Type u} [CommRing S] [IsLocalRing S]
+    [Finite (ResidueField S)] [CharP (ResidueField S) q]
+    (hq : ((q : ℕ) : S) ∉ maximalIdeal S ^ 2)
+    {D : Type v} [CommRing D] [IsLocalRing D] (hD : maximalIdeal D ^ 2 = ⊥)
+    {K : Type w} [Field K] (πD : D →+* K) (hπD : Function.Surjective πD)
+    (x : S →+* K) (hx : RingHom.ker x = maximalIdeal S) :
+    ∃ ψ : S →+* D, πD.comp ψ = x := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_ringHom_comp_eq_of_natCast_notMem_maximalIdeal_sq.solution
+
+end

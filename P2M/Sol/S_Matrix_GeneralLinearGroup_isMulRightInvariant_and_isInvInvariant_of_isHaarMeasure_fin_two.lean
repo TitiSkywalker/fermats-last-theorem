@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Matrix_GeneralLinearGroup_modularCharacter_fin_two_eq_one
+public import P2M.Sol.S_Matrix_GeneralLinearGroup_modularCharacter_fin_two_eq_one
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -57,3 +60,28 @@ theorem solution
     (μ : Measure (GL (Fin 2) F)) [μ.IsHaarMeasure] :
     μ.IsMulRightInvariant ∧ μ.IsInvInvariant :=
   ⟨SolGL2HaarRightInv.isMulRightInvariant μ, SolGL2HaarRightInv.isInvInvariant μ⟩
+
+end S_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem Matrix.GeneralLinearGroup.isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+    {F : Type*} [Field F] [TopologicalSpace F] [IsTopologicalRing F]
+    [LocallyCompactSpace (GL (Fin 2) F)] [SecondCountableTopology (GL (Fin 2) F)]
+    [MeasurableSpace (GL (Fin 2) F)] [BorelSpace (GL (Fin 2) F)]
+    (μ : Measure (GL (Fin 2) F)) [μ.IsHaarMeasure] :
+    μ.IsMulRightInvariant ∧ μ.IsInvInvariant := by p2m_exact_reverting @_root_.P2MW.S_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_PadicAlgCl_RingOfIntegers
-public import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -3,7 +3,7 @@ public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 public import Mathlib.RingTheory.Bialgebra.Convolution
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.TensorProduct.Finite
-public import Theorems.Thm_HopfAlgebra_finiteFlat_tensorProduct
+public import P2M.Sol.S_HopfAlgebra_finiteFlat_tensorProduct
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -99,3 +101,26 @@ theorem solution
     · intro r h
       have := congrArg QuaternionAlgebra.imJ h
       simp at this
+
+end S_QuaternionAlgebra_exists_ne_zero_and_not_isUnit_of_forall_map_mul_of_forall_pos
+end P2MW
+end
+
+-- merged from Theorems/Thm_QuaternionAlgebra_exists_ne_zero_and_not_isUnit_of_forall_map_mul_of_forall_pos.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Quaternion
+
+theorem QuaternionAlgebra.exists_ne_zero_and_not_isUnit_of_forall_map_mul_of_forall_pos
+    {a b : ℚ} (hab : 0 < a ∨ 0 < b) (Q : QuadraticMap ℚ ℍ[ℚ, a, b] ℚ)
+    (hmul : ∀ x y : ℍ[ℚ, a, b], Q (x * y) = Q x * Q y) (hpos : ∀ x : ℍ[ℚ, a, b], x ≠ 0 → 0 < Q x) :
+    ∃ x : ℍ[ℚ, a, b], x ≠ 0 ∧ ¬ IsUnit x := by p2m_exact_reverting @_root_.P2MW.S_QuaternionAlgebra_exists_ne_zero_and_not_isUnit_of_forall_map_mul_of_forall_pos.solution
+
+end

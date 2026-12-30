@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_exists_algHom_forall_apply_mem_iff_of_isAlgebraic
+public import P2M.Sol.S_ValuationSubring_exists_algHom_forall_apply_mem_iff_of_isAlgebraic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_Algebra_trdeg_quotient_lt
+public import P2M.Sol.S_Algebra_trdeg_quotient_lt
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -63,3 +66,25 @@ theorem solution {k A B K : Type u} [Field k]
   have hlt : Algebra.trdeg k (A ⧸ I) < Algebra.trdeg k A := Algebra.trdeg_quotient_lt (K := k) I hI hI'
   rw [h3, ← hAB] at hlt
   exact lt_irrefl _ hlt
+
+end S_AlgHom_injective_of_finite_of_isFractionRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgHom_injective_of_finite_of_isFractionRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+theorem AlgHom.injective_of_finite_of_isFractionRing {k A B K : Type u} [Field k]
+    [CommRing A] [IsDomain A] [Algebra k A] [Algebra.FiniteType k A]
+    [CommRing B] [IsDomain B] [Algebra k B] [Algebra.FiniteType k B]
+    [Field K] [Algebra k K] [Algebra A K] [IsFractionRing A K] [IsScalarTower k A K]
+    [Algebra B K] [IsFractionRing B K] [IsScalarTower k B K]
+    (φ : A →ₐ[k] B) (hφ : φ.toRingHom.Finite) : Function.Injective φ := by p2m_exact_reverting @_root_.P2MW.S_AlgHom_injective_of_finite_of_isFractionRing.solution
+
+end

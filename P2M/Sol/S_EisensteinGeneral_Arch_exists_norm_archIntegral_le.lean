@@ -1,8 +1,10 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -236,3 +238,24 @@ theorem solution (c : ℂ) (hc : 0 < c.re) (M : ℝ) :
 
 end Solution
 
+end S_EisensteinGeneral_Arch_exists_norm_archIntegral_le
+end P2MW
+end
+
+-- merged from Theorems/Thm_EisensteinGeneral_Arch_exists_norm_archIntegral_le.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open Set MeasureTheory
+set_option autoImplicit false
+
+theorem EisensteinGeneral.Arch.exists_norm_archIntegral_le (c : ℂ) (hc : 0 < c.re) (M : ℝ) :
+    ∃ C c' : ℝ, ∃ N : ℕ, 0 < C ∧ 0 < c' ∧ ∀ (z : ℂ) (r : ℝ), |z.re| ≤ M → r ≠ 0 →
+      ‖∫ u in Ioi (0 : ℝ), (u : ℂ) ^ z * Complex.exp (-c * (u + r ^ 2 / u))‖
+        ≤ C * max 1 (|r| ^ (-(N : ℝ))) * Real.exp (-c' * |r|) := by p2m_exact_reverting @_root_.P2MW.S_EisensteinGeneral_Arch_exists_norm_archIntegral_le.solution
+
+end

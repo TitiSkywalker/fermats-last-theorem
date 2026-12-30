@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_QMModuli
-public import Theorems.Thm_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed
-public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_over_field
+public import P2M.Sol.S_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed
+public import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_over_field
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

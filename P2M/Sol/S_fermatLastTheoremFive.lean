@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Algebra.Ring.Associated
 public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Data.ZMod.Basic
@@ -7,6 +8,8 @@ public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.Tactic
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -1858,3 +1861,19 @@ p2m_reactivate "P2MW.S_fermatLastTheoremFive.FLT5.Zphi P2MW.S_fermatLastTheoremF
 theorem solution : FermatLastTheoremFor 5 := by
   rw [fermatLastTheoremFor_iff_int]
   exact FLT5.flt_five_int
+
+end S_fermatLastTheoremFive
+end P2MW
+end
+
+-- merged from Theorems/Thm_fermatLastTheoremFive.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem fermatLastTheoremFive : FermatLastTheoremFor 5 := by p2m_exact_reverting @_root_.P2MW.S_fermatLastTheoremFive.solution
+
+end

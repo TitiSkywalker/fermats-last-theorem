@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.Algebra.Support
-public import Theorems.Thm_DixmierMalliavin_exists_contDiff_tendsto_integral_mul
+public import P2M.Sol.S_DixmierMalliavin_exists_contDiff_tendsto_integral_mul
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Analysis.SpecificLimits.Basic

@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-public import Theorems.Thm_ClassGroup_exists_finset_forall_exists_mk0_eq_of_dvd
+public import P2M.Sol.S_ClassGroup_exists_finset_forall_exists_mk0_eq_of_dvd
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

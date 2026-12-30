@@ -1,10 +1,14 @@
 module
+
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 public import P2M.Util
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import Mathlib.RingTheory.Algebraic.Defs
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -58,3 +62,21 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (x : F)
     [Algebra.IsAlgebraic (IntermediateField.adjoin K ({x} : Set F)) F] {t : F} (ht : Transcendental K t) :
     Algebra.IsAlgebraic (IntermediateField.adjoin K ({t} : Set F)) F :=
   AlgebraicCurve.FF2KE3.isAlgebraic_adjoin_of_transcendental' x ht
+
+end S_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem AlgebraicCurve.isAlgebraic_adjoin_of_transcendental {K F : Type*} [Field K] [Field F] [Algebra K F] (x : F)
+    [Algebra.IsAlgebraic (IntermediateField.adjoin K ({x} : Set F)) F] {t : F} (ht : Transcendental K t) :
+    Algebra.IsAlgebraic (IntermediateField.adjoin K ({t} : Set F)) F := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental.solution
+
+end

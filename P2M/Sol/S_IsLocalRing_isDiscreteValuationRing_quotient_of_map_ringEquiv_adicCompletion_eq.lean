@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AdicCompletionLocalRing
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -252,3 +254,30 @@ theorem solution
   haveI : Nontrivial (R ⧸ Q) := Ideal.Quotient.nontrivial_iff.mpr (Ideal.IsPrime.ne_top inferInstance)
   haveI : IsLocalRing (R ⧸ Q) := IsLocalRing.of_surjective' (Ideal.Quotient.mk Q) Ideal.Quotient.mk_surjective
   exact B1bSol.main Q S e P hP
+
+end S_IsLocalRing_isDiscreteValuationRing_quotient_of_map_ringEquiv_adicCompletion_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_isDiscreteValuationRing_quotient_of_map_ringEquiv_adicCompletion_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem IsLocalRing.isDiscreteValuationRing_quotient_of_map_ringEquiv_adicCompletion_eq
+    (R : Type) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
+    (S : Type) [CommRing S] (e : AdicCompletion (maximalIdeal R) R ≃+* S)
+    (Q : Ideal R) [Q.IsPrime] (P : Ideal S) [P.IsPrime]
+    (hP : Q.map ((e : AdicCompletion (maximalIdeal R) R →+* S).comp (algebraMap R (AdicCompletion (maximalIdeal R) R))) = P)
+    [IsDiscreteValuationRing (S ⧸ P)] :
+    IsDiscreteValuationRing (R ⧸ Q) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isDiscreteValuationRing_quotient_of_map_ringEquiv_adicCompletion_eq.solution
+
+end

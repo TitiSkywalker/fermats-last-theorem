@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -233,3 +235,31 @@ theorem solution
   · apply BialgHom.ext
     intro a
     exact hiq a
+
+end S_HopfAlgebra_exists_bialgHom_surjective_comp_eq_id_comp_eq_of_comp_eq_self_of_isLocalRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_bialgHom_surjective_comp_eq_id_comp_eq_of_comp_eq_self_of_isLocalRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem HopfAlgebra.exists_bialgHom_surjective_comp_eq_id_comp_eq_of_comp_eq_self_of_isLocalRing
+    (R : Type) [CommRing R] [IsLocalRing R]
+    (A : Type) [CommRing A] [HopfAlgebra R A] [Coalgebra.IsCocomm R A]
+    [Module.Finite R A] [Module.Free R A]
+    (ε : A →ₐc[R] A) (hε : ε.comp ε = ε) :
+    ∃ (C : Type) (_ : CommRing C) (_ : HopfAlgebra R C) (_ : Coalgebra.IsCocomm R C)
+      (_ : Module.Finite R C) (_ : Module.Free R C)
+      (q : A →ₐc[R] C) (i : C →ₐc[R] A),
+      Function.Surjective q ∧ q.comp i = BialgHom.id R C ∧ i.comp q = ε := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_bialgHom_surjective_comp_eq_id_comp_eq_of_comp_eq_self_of_isLocalRing.solution
+
+end

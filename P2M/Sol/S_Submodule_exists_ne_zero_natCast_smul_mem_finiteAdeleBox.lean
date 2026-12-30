@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_Submodule_FiniteAdeleBox
-public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_mem_nonZeroDivisors_forall_mul_apply_mem_adicCompletionIntegers
+public import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_mem_nonZeroDivisors_forall_mul_apply_mem_adicCompletionIntegers
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

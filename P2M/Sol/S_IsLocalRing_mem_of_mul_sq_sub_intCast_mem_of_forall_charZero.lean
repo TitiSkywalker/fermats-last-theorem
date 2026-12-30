@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -57,3 +59,26 @@ theorem solution
     subst hp0
     haveI : CharZero (R ⧸ 𝔭) := CharP.charP_to_charZero (R ⧸ 𝔭)
     exact hzero 𝔭 h𝔭 inferInstance
+
+end S_IsLocalRing_mem_of_mul_sq_sub_intCast_mem_of_forall_charZero
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_mem_of_mul_sq_sub_intCast_mem_of_forall_charZero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsLocalRing.mem_of_mul_sq_sub_intCast_mem_of_forall_charZero
+    {R : Type} [CommRing R] [IsLocalRing R] (r : R) (d : ℤ)
+    (hmax : r ∈ IsLocalRing.maximalIdeal R)
+    (hquad : ∀ 𝔭 : Ideal R, 𝔭.IsPrime → r * (r ^ 2 - (d : R)) ∈ 𝔭)
+    (hzero : ∀ 𝔭 : Ideal R, 𝔭.IsPrime → CharZero (R ⧸ 𝔭) → r ∈ 𝔭)
+    (𝔭 : Ideal R) (h𝔭 : 𝔭.IsPrime) : r ∈ 𝔭 := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_mem_of_mul_sq_sub_intCast_mem_of_forall_charZero.solution
+
+end

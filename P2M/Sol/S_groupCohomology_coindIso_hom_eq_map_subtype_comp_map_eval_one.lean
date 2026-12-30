@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -280,3 +282,31 @@ theorem solution
       groupCohomology.map S.subtype (𝟙 (Rep.res S.subtype (Rep.coind S.subtype A))) n ≫
         groupCohomology.map (MonoidHom.id S) ev n :=
   ShapiroRes.coindIso_hom_eq A n ev hev
+
+end S_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory
+
+theorem groupCohomology.coindIso_hom_eq_map_subtype_comp_map_eval_one
+    {k G : Type u} [CommRing k] [Group G] {S : Subgroup G} (A : Rep k S) (n : ℕ)
+    (ev : Rep.res S.subtype (Rep.coind S.subtype A) ⟶ A)
+    (hev : ∀ f : Rep.res S.subtype (Rep.coind S.subtype A), ev.hom f = (f : G → A) 1) :
+    (groupCohomology.coindIso A n).hom =
+      groupCohomology.map S.subtype (𝟙 (Rep.res S.subtype (Rep.coind S.subtype A))) n ≫
+        groupCohomology.map (MonoidHom.id S) ev n := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one.solution
+
+end

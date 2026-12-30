@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-public import Theorems.Thm_AlgebraicGeometry_eq_of_forall_specMap_comp_eq_of_smooth_of_isSeparated
+public import P2M.Sol.S_AlgebraicGeometry_eq_of_forall_specMap_comp_eq_of_smooth_of_isSeparated
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

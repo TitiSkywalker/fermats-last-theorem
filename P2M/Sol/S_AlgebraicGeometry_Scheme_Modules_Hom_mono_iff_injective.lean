@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -34,3 +36,27 @@ theorem solution
     apply h U
     have := congr(($w).app U x)
     simpa using this
+
+end S_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+
+theorem AlgebraicGeometry.Scheme.Modules.Hom.mono_iff_injective
+    {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) :
+    Mono φ ↔ ∀ U : X.Opens, Function.Injective (φ.app U) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective.solution
+
+end

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Algebra.Constructions
 public import Mathlib.Topology.Instances.Complex
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
-public import Theorems.Thm_MeasureTheory_L2_exists_convolutionCLM_isCompactOperator_of_compactSpace
+public import P2M.Sol.S_MeasureTheory_L2_exists_convolutionCLM_isCompactOperator_of_compactSpace
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_and_etale_schemeKerStr_of_isUnit
-public import Theorems.Thm_AlgebraicGeometry_isFinite_and_etale_comp_of_isOpenImmersion_of_isClosed_range
+public import P2M.Sol.S_AlgebraicGeometry_isFinite_and_etale_comp_of_isOpenImmersion_of_isClosed_range
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_MvFormalGroup_NegV2
 public import Definitions.Def_MvFormalGroup_OfFormalGroupV2
-public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
 public import Theorems.Thm_FormalGroup_evalSeries_nthSeries
 public import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
 public import Theorems.Thm_FormalGroup_evalSeries_map_algebraMap_eq_subst

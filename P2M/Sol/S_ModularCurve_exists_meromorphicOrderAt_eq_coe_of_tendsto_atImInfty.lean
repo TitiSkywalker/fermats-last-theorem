@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -95,3 +97,28 @@ theorem solution
   obtain ⟨L, hL, hT⟩ := hcusp 1
   simp only [one_smul] at hT
   exact ⟨_, (WithTop.coe_untop _ (meromorphicOrderAt_ne_top F hF hL hT τ)).symm⟩
+
+end S_ModularCurve_exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularCurve_exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open UpperHalfPlane
+open scoped MatrixGroups Topology
+
+theorem ModularCurve.exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty
+    (F : ℍ → ℂ)
+    (hF : ∀ τ : ℍ, MeromorphicAt (fun z : ℂ => F (ofComplex z)) (τ : ℂ))
+    (hcusp : ∀ σ : SL(2, ℤ), ∃ L : ℂ, L ≠ 0 ∧
+      Filter.Tendsto (fun τ : ℍ => F (σ • τ)) atImInfty (𝓝 L)) :
+    ∀ τ : ℍ, ∃ n : ℤ,
+      meromorphicOrderAt (fun z : ℂ => F (ofComplex z)) (τ : ℂ) = (n : WithTop ℤ) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty.solution
+
+end

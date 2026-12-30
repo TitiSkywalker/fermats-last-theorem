@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -129,3 +131,27 @@ theorem solution
   haveI hD : IsDomain 𝓞 := isDomain_of_isAdicComplete hp ‹_›
   haveI hDVR : IsDiscreteValuationRing 𝓞 := isDiscreteValuationRing_of_isAdicComplete hp ‹_›
   exact ⟨hD, hDVR, irreducible_gen hp ‹_›, (IsLocalRing.eq_maximalIdeal ‹_›).symm⟩
+
+end S_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_singleton_isMaximal
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_singleton_isMaximal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+theorem IsAdicComplete.exists_isDomain_isDiscreteValuationRing_of_span_singleton_isMaximal
+    {𝓞 : Type u} [CommRing 𝓞] (ϖ : 𝓞) (hϖ : ϖ ∈ nonZeroDivisors 𝓞)
+    [(Ideal.span {ϖ}).IsMaximal] [IsAdicComplete (Ideal.span {ϖ}) 𝓞] :
+    ∃ (_ : IsDomain 𝓞) (_ : IsDiscreteValuationRing 𝓞),
+      Irreducible ϖ ∧ IsLocalRing.maximalIdeal 𝓞 = Ideal.span {ϖ} := by p2m_exact_reverting @_root_.P2MW.S_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_singleton_isMaximal.solution
+
+end

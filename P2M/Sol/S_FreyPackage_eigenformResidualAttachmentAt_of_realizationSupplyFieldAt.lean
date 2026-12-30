@@ -4,7 +4,7 @@ public import Definitions.Def_FreyPackage_EigenformRealizationSupplyField
 public import Definitions.Def_FreyPackage_EigenformResidualAttachment
 public import Definitions.Def_ModularCurve_AttachmentConcrete
 public import Definitions.Def_ModularCurve_HeckeModule
-public import Theorems.Thm_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero
+public import P2M.Sol.S_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

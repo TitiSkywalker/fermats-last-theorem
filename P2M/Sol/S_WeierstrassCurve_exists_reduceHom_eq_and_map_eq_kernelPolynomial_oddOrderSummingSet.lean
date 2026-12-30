@@ -4,7 +4,7 @@ public import Definitions.Def_WeierstrassCurve_ReduceHom
 public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
 public import Definitions.Def_WeierstrassCurve_KernelPolynomial
 public import Theorems.Thm_WeierstrassCurve_bijective_reduceHom_restrict_torsion
-public import Theorems.Thm_WeierstrassCurve_separable_prePsi_of_isUnit
+public import P2M.Sol.S_WeierstrassCurve_separable_prePsi_of_isUnit
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,10 +1,13 @@
 module
+
 public import Mathlib
 public import Definitions.Def_DrinfeldCurve_LocalChart
 public import Definitions.Def_FormalGroup_NSeries
 public import Definitions.Def_FormalGroup_DrinfeldBasis
 public import Definitions.Def_FormalGroup_PointTransport
-public import Theorems.Thm_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
+public import P2M.Sol.S_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -38,3 +41,34 @@ theorem solution
   rw [RingHom.comp_apply] at hw
   rw [← Ideal.Quotient.mk_eq_mk_iff_sub_mem]
   exact hw.symm
+
+end S_IsLocalRing_exists_isDiscreteValuationRing_ringHom_comp_eq_of_pow_sub_one_eq_mul_natCast
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_exists_isDiscreteValuationRing_ringHom_comp_eq_of_pow_sub_one_eq_mul_natCast.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+open IsLocalRing FormalGroup
+
+theorem IsLocalRing.exists_isDiscreteValuationRing_ringHom_comp_eq_of_pow_sub_one_eq_mul_natCast
+    (q : ℕ) [Fact q.Prime] (hq : 3 ≤ q)
+    (R : Type) [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [IsAdicComplete (maximalIdeal R) R]
+    [Finite (ResidueField R)] (hchar : CharP (ResidueField R) q)
+    (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    (ϖ : A) (hϖ : maximalIdeal A = Ideal.span {ϖ}) (ε : A) (hε : IsUnit ε) (hϖq : ϖ ^ (q - 1) = ε * (q : A))
+    (ι : A →+* R) [IsLocalHom ι] :
+    ∃ (W : Type) (_ : CommRing W) (_ : IsDomain W) (_ : IsDiscreteValuationRing W)
+      (_ : IsAdicComplete (maximalIdeal W) W) (σ : A →+* W) (_ : maximalIdeal W = Ideal.span {σ ϖ})
+      (g : W →+* R) (_ : IsLocalHom g),
+      g.comp σ = ι ∧ ∀ r : R, ∃ w : W, r - g w ∈ maximalIdeal R := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_isDiscreteValuationRing_ringHom_comp_eq_of_pow_sub_one_eq_mul_natCast.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GroupCohomology_TateCohomology
-public import Theorems.Thm_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
+public import P2M.Sol.S_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

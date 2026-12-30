@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -54,3 +56,23 @@ theorem solution
           rw [hs]
           congr 1
           exact (pow_add _ _ _).symm
+
+end S_Equiv_Perm_exists_comp_succAbove_eq_succAbove_comp_and_sign_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Equiv_Perm_exists_comp_succAbove_eq_succAbove_comp_and_sign_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+theorem Equiv.Perm.exists_comp_succAbove_eq_succAbove_comp_and_sign_eq
+    {n : ℕ} (σ : Equiv.Perm (Fin (n + 1))) (j : Fin (n + 1)) :
+    ∃ τ : Equiv.Perm (Fin n), (∀ k : Fin n, σ (j.succAbove k) = (σ j).succAbove (τ k)) ∧
+      Equiv.Perm.sign σ = (-1) ^ ((j : ℕ) + ((σ j) : ℕ)) * Equiv.Perm.sign τ := by p2m_exact_reverting @_root_.P2MW.S_Equiv_Perm_exists_comp_succAbove_eq_succAbove_comp_and_sign_eq.solution
+
+end

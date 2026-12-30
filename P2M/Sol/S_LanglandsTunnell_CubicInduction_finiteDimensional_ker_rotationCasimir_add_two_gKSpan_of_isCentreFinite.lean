@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_KFinite3
-public import Theorems.Thm_LanglandsTunnell_CubicInduction_tmul_mem_span_invariant_mul_sup_span_diagCasimir_of_isHomogeneous
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_tmul_mem_span_invariant_mul_sup_span_diagCasimir_of_isHomogeneous
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.FreeAlgebra

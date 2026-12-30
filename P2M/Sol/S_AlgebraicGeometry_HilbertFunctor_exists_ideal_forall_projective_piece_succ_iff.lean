@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
 public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
-public import Theorems.Thm_Module_exists_ideal_forall_projective_and_rankAtStalk_eq_iff
+public import P2M.Sol.S_Module_exists_ideal_forall_projective_and_rankAtStalk_eq_iff
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

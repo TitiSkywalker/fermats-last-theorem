@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_ringAut_galois_sections_of_free_of_quotient
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_ringAut_galois_sections_of_free_of_quotient
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -304,3 +307,36 @@ theorem solution
   refine ⟨⟨fun U hU => (key U hU).1⟩, hP @Flat (fun f => f.Flat) (fun U hU => (key U hU).2.1),
     hP @Etale (fun f => f.Etale) (fun U hU => (key U hU).2.2.1),
     hP @LocallyOfFinitePresentation (fun f => f.FinitePresentation) (fun U hU => (key U hU).2.2.2)⟩
+
+end S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open scoped TensorProduct
+
+theorem AlgebraicGeometry.Scheme.isFinite_flat_etale_of_free_of_quotient
+    {X Y : Scheme.{u}} {G : Type v} [Group G] [Finite G] (ρ : G →* Aut X)
+    (hadm : ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U)
+    (π : X ⟶ Y) (hπ : ∀ g : G, (ρ g).hom ≫ π = π)
+    (haff : IsAffineHom π) (hsurj : Function.Surjective π.base)
+    (hfib : ∀ x x' : X, π.base x = π.base x' ↔ ∃ g : G, (ρ g).hom.base x = x')
+    (hinj : ∀ V : Y.Opens, Function.Injective (π.app V))
+    (hrange : ∀ V : Y.Opens, Set.range (π.app V) =
+      {s | ∀ g : G, (ρ g).hom.appLE (π ⁻¹ᵁ V) (π ⁻¹ᵁ V) (by rw [← Scheme.Hom.comp_preimage, hπ g]) s = s})
+    (hfree : ∀ (K : Type u) [Field K] (x : Spec (CommRingCat.of K) ⟶ X) (g : G), x ≫ (ρ g).hom = x → g = 1) :
+    IsFinite π ∧ Flat π ∧ Etale π ∧ LocallyOfFinitePresentation π := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.solution
+
+end

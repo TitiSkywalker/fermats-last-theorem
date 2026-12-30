@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CuspidalType_IsCuspidalOfType
-public import Theorems.Thm_CuspidalType_pow_add_one_eq_one_iff_forall_theta_scalarUnit_eq_one
+public import P2M.Sol.S_CuspidalType_pow_add_one_eq_one_iff_forall_theta_scalarUnit_eq_one
 public import Theorems.Thm_CuspidalType_theta_scalarUnit_eq_one_of_isCuspidalOfType
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -7,7 +7,7 @@ public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.NumberTheory.NumberField.Units.Basic
-public import Theorems.Thm_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
+public import P2M.Sol.S_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -9,7 +9,7 @@ public import Theorems.Thm_ModularCurve_JZero_naiveHeight_northcott
 public import Theorems.Thm_ModularCurve_JZero_finiteIndex_range_nsmul_two_invariants
 public import Theorems.Thm_ModularCurve_JZero_exists_finiteDimensional_torsion_two_le_invariants
 public import Theorems.Thm_ModularCurve_JZero_invariants_le_invariants_of_le
-public import Theorems.Thm_AddSubgroup_addGroup_fg_of_le_of_addGroup_fg
+public import P2M.Sol.S_AddSubgroup_addGroup_fg_of_le_of_addGroup_fg
 public import Mathlib.GroupTheory.Descent
 public import Mathlib.Data.Real.Archimedean
 public import Mathlib.Data.Int.Interval

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_WeierstrassCurve_exists_mul_Psi3_add_mul_derivative_Psi3
+public import P2M.Sol.S_WeierstrassCurve_exists_mul_Psi3_add_mul_derivative_Psi3
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

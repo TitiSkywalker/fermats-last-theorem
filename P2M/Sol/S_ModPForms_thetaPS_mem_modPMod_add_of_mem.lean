@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_CuspForm_ModPForms
 public import Theorems.Thm_ModularForm_exists_gamma0_qCoeff_intCast_and_dvd_sub_one_of_five_le
-public import Theorems.Thm_ModularForm_exists_gamma0_coe_eq_serreDerivative
+public import P2M.Sol.S_ModularForm_exists_gamma0_coe_eq_serreDerivative
 public import Mathlib.Analysis.Complex.TaylorSeries
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 set_option backward.proofsInPublic true

@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_AlgebraicGeometry_exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing
-public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_SpecMap_comp_eq_of_isAlgClosed_of_isClosed_singleton
-public import Theorems.Thm_AlgebraicGeometry_exists_section_comp_eq_iff_factors_of_universallyClosed_of_valuationRing
+public import P2M.Sol.S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_SpecMap_comp_eq_of_isAlgClosed_of_isClosed_singleton
+public import P2M.Sol.S_AlgebraicGeometry_exists_section_comp_eq_iff_factors_of_universallyClosed_of_valuationRing
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -95,3 +98,31 @@ theorem solution
   obtain ⟨s, hs, -⟩ := (exists_section_comp_eq_iff_factors_of_universallyClosed_of_valuationRing R K g i j hcov hcl
     xK hxK).mpr ⟨zK ≫ pullback.fst (i ≫ g) ιK, rfl⟩
   exact ⟨s, hs⟩
+
+end S_AlgebraicGeometry_exists_section_of_flat_of_locallyQuasiFinite_of_henselianLocalRing_of_isAlgClosed
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_section_of_flat_of_locallyQuasiFinite_of_henselianLocalRing_of_isAlgClosed.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing~exists_section_comp_eq_iff_factors_of_universallyClosed_of_valuationRing"
+
+theorem AlgebraicGeometry.exists_section_of_flat_of_locallyQuasiFinite_of_henselianLocalRing_of_isAlgClosed
+    (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R] [HenselianLocalRing R]
+    (K : Type u) [Field K] [IsAlgClosed K] [Algebra R K] [IsFractionRing R K]
+    {X : Scheme.{u}} (g : X ⟶ Spec (.of R))
+    [LocallyOfFiniteType g] [LocallyQuasiFinite g] [IsSeparated g] [QuasiCompact g] [Flat g]
+    (x : X) (hx : g.base x = IsLocalRing.closedPoint R) :
+    ∃ s : Spec (.of R) ⟶ X, s ≫ g = 𝟙 _ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_section_of_flat_of_locallyQuasiFinite_of_henselianLocalRing_of_isAlgClosed.solution
+
+end

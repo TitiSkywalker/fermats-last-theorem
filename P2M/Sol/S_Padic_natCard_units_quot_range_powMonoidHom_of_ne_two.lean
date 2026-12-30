@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Padic_index_range_powMonoidHom_units_of_ne_two
+public import P2M.Sol.S_Padic_index_range_powMonoidHom_units_of_ne_two
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

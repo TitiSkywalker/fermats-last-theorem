@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_LinearMap_BilinForm_orthogonal_le_sup_of_restrict_nondegenerate_of_forall_sub_mem_sup
+public import P2M.Sol.S_LinearMap_BilinForm_orthogonal_le_sup_of_restrict_nondegenerate_of_forall_sub_mem_sup
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

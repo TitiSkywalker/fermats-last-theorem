@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
+public import P2M.Sol.S_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -105,3 +108,27 @@ theorem solution
       exact FltWs21.Pkt.isPrecomplete_quotient _ _
     exact ⟨⟩
   exact ⟨hdom, hdvr, hcomplete, hirr⟩
+
+end S_PowerSeries_isAdicComplete_quotient_span_X_sub_C_of_irreducible
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_isAdicComplete_quotient_span_X_sub_C_of_irreducible.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+
+theorem PowerSeries.isAdicComplete_quotient_span_X_sub_C_of_irreducible
+    {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] (ϖ : O) (hϖ : Irreducible ϖ) :
+    ∃ (_ : IsDomain (PowerSeries O ⧸ Ideal.span {(PowerSeries.X : PowerSeries O) - PowerSeries.C ϖ}))
+      (_ : IsDiscreteValuationRing (PowerSeries O ⧸ Ideal.span {(PowerSeries.X : PowerSeries O) - PowerSeries.C ϖ}))
+      (_ : IsAdicComplete
+        (IsLocalRing.maximalIdeal (PowerSeries O ⧸ Ideal.span {(PowerSeries.X : PowerSeries O) - PowerSeries.C ϖ}))
+        (PowerSeries O ⧸ Ideal.span {(PowerSeries.X : PowerSeries O) - PowerSeries.C ϖ})),
+      Irreducible (Ideal.Quotient.mk (Ideal.span {(PowerSeries.X : PowerSeries O) - PowerSeries.C ϖ}) (PowerSeries.C ϖ)) := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_isAdicComplete_quotient_span_X_sub_C_of_irreducible.solution
+
+end

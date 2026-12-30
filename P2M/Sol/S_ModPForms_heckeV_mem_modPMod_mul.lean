@@ -6,7 +6,7 @@ public import Definitions.Def_ModularForm_HeckeOperator
 public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
 public import Theorems.Thm_ModularForm_rescaleSlash_slash_eq_self_of_mem_Gamma0
 public import Theorems.Thm_ModularForm_mdifferentiable_slash_heckeDiagMatrix
-public import Theorems.Thm_ModularFormClass_isBoundedAt_slash_ratCast
+public import P2M.Sol.S_ModularFormClass_isBoundedAt_slash_ratCast
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

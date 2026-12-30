@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
-public import Theorems.Thm_AlgebraicCurve_exists_separating_transcendental_of_perfectField
+public import P2M.Sol.S_AlgebraicCurve_exists_separating_transcendental_of_perfectField
 public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
 set_option backward.proofsInPublic true
 set_option Elab.async true

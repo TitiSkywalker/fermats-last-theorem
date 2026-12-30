@@ -4,7 +4,7 @@ public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 public import Definitions.Def_NumberField_PlaceDecompositionAction
 public import Definitions.Def_NumberField_ArchimedeanIdeleModule
 public import Definitions.Def_NumberField_SIdeleModule
-public import Theorems.Thm_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul
+public import P2M.Sol.S_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

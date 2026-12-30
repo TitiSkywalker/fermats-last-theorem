@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_PadicComplex_GaloisAction
 public import Definitions.Def_PadicComplex_TateTrace
-public import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
+public import P2M.Sol.S_PadicComplex_forall_smul_eq_self_iff_mem_closure
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

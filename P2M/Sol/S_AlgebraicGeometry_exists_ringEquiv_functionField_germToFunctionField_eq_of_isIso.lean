@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -38,3 +40,28 @@ theorem solution
     rw [← CommRingCat.comp_apply, TopCat.Presheaf.germ_stalkSpecializes]
   rw [h1, Scheme.Hom.germ_stalkMap_apply]
 
+end S_AlgebraicGeometry_exists_ringEquiv_functionField_germToFunctionField_eq_of_isIso
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_ringEquiv_functionField_germToFunctionField_eq_of_isIso.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.exists_ringEquiv_functionField_germToFunctionField_eq_of_isIso
+    {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) [IsIso f] :
+    ∃ ι : Y.functionField ≃+* X.functionField,
+      ∀ (V : Y.Opens) [Nonempty (V : Scheme.{u})] [Nonempty ((f ⁻¹ᵁ V : X.Opens) : Scheme.{u})] (t : Γ(Y, V)),
+        ι (Y.germToFunctionField V t) = X.germToFunctionField (f ⁻¹ᵁ V) (f.app V t) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_ringEquiv_functionField_germToFunctionField_eq_of_isIso.solution
+
+end

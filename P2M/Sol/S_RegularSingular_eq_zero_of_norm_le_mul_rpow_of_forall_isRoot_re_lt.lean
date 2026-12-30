@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_mul_lt
+public import P2M.Sol.S_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_mul_lt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

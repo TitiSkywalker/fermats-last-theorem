@@ -1,10 +1,12 @@
 module
+
 public import Mathlib.RingTheory.Frobenius
 public import Mathlib.RingTheory.Ideal.Pointwise
 public import Mathlib.FieldTheory.Galois.IsGaloisGroup
 public import Mathlib.NumberTheory.RamificationInertia.Galois
 public import Definitions.Def_ArithFrobResidue
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -57,3 +59,30 @@ theorem solution {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     [Fintype (A ⧸ P.under A)] [Finite (B ⧸ P)]
     {σ₁ σ₂ : G} (h₁ : IsArithFrobAt A σ₁ P) (h₂ : IsArithFrobAt A σ₂ P)
     (hin : P.inertia G = ⊥) : σ₁ = σ₂ := LanglandsTunnell.P0RowsLabel.isArithFrobAt_unique_impl h₁ h₂ hin
+
+end
+end S_ArithFrob_isArithFrobAt_unique
+end P2MW
+end
+
+-- merged from Theorems/Thm_ArithFrob_isArithFrobAt_unique.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open MulAction
+open scoped Pointwise
+
+theorem ArithFrob.isArithFrobAt_unique {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
+    {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
+    {P : Ideal B} [P.IsMaximal] [(P.under A).IsMaximal]
+    [Fintype (A ⧸ P.under A)] [Finite (B ⧸ P)]
+    {σ₁ σ₂ : G} (h₁ : IsArithFrobAt A σ₁ P) (h₂ : IsArithFrobAt A σ₂ P)
+    (hin : P.inertia G = ⊥) : σ₁ = σ₂:= by p2m_exact_reverting @_root_.P2MW.S_ArithFrob_isArithFrobAt_unique.solution
+
+end

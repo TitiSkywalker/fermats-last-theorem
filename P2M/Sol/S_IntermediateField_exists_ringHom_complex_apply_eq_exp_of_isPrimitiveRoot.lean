@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -46,3 +48,24 @@ theorem solution
   have h2 : ι ξ = algebraMap ↥(IntermediateField.adjoin ℚ ({ξ} : Set ↥k₀)) ℂ (IntermediateField.AdjoinSimple.gen ℚ ξ) :=
     ι.commutes (IntermediateField.AdjoinSimple.gen ℚ ξ)
   exact h2.trans hφ₀
+
+end S_IntermediateField_exists_ringHom_complex_apply_eq_exp_of_isPrimitiveRoot
+end P2MW
+end
+
+-- merged from Theorems/Thm_IntermediateField_exists_ringHom_complex_apply_eq_exp_of_isPrimitiveRoot.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IntermediateField.exists_ringHom_complex_apply_eq_exp_of_isPrimitiveRoot
+    (k₀ : IntermediateField ℚ (AlgebraicClosure ℚ)) (q : ℕ) [NeZero q]
+    (ξ : ↥k₀) (hξ : IsPrimitiveRoot ξ q) :
+    ∃ ι : ↥k₀ →+* ℂ, ι ξ = Complex.exp (2 * Real.pi * Complex.I / q) := by p2m_exact_reverting @_root_.P2MW.S_IntermediateField_exists_ringHom_complex_apply_eq_exp_of_isPrimitiveRoot.solution
+
+end

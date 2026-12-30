@@ -3,7 +3,7 @@ public import Definitions.Def_CuspForm_HeckeAlgebra
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
 public import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.MellinTransform
 public import Mathlib.MeasureTheory.Function.JacobianOneDim
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-public import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+public import P2M.Sol.S_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
 public import Definitions.Def_LanglandsTunnell_ArchBaseChange
 set_option backward.proofsInPublic true
 set_option Elab.async true

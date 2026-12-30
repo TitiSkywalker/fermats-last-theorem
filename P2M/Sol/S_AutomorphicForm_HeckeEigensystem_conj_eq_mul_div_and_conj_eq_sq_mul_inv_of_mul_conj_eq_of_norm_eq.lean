@@ -1,6 +1,8 @@
 module
+
 public import Mathlib.Analysis.Complex.Norm
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -39,3 +41,24 @@ theorem solution
     starRingEnd ℂ a = (c : ℂ) * (a / b) ∧ starRingEnd ℂ b = (c : ℂ) ^ 2 * b⁻¹ :=
   (conj_eq_div_of_mul_conj_eq_of_mul_conj_eq h1 (mul_conj_eq_of_norm_eq h2)
     (Complex.ofReal_ne_zero.mpr hc.ne')).2
+
+end S_AutomorphicForm_HeckeEigensystem_conj_eq_mul_div_and_conj_eq_sq_mul_inv_of_mul_conj_eq_of_norm_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_AutomorphicForm_HeckeEigensystem_conj_eq_mul_div_and_conj_eq_sq_mul_inv_of_mul_conj_eq_of_norm_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem AutomorphicForm.HeckeEigensystem.conj_eq_mul_div_and_conj_eq_sq_mul_inv_of_mul_conj_eq_of_norm_eq
+    (a b : ℂ) (c : ℝ) (hc : 0 < c)
+    (h1 : a * starRingEnd ℂ b = (c : ℂ) * starRingEnd ℂ a) (h2 : ‖b‖ = c) :
+    starRingEnd ℂ a = (c : ℂ) * (a / b) ∧ starRingEnd ℂ b = (c : ℂ) ^ 2 * b⁻¹ := by p2m_exact_reverting @_root_.P2MW.S_AutomorphicForm_HeckeEigensystem_conj_eq_mul_div_and_conj_eq_sq_mul_inv_of_mul_conj_eq_of_norm_eq.solution
+
+end

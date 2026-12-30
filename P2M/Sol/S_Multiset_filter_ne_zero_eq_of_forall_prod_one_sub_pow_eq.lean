@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -529,3 +531,25 @@ theorem solution
       (s.map fun z => 1 - z ^ n).prod = (t.map fun z => 1 - z ^ n).prod) :
     s.filter (fun z => z ≠ 0) = t :=
   P2mRigid.filter_ne_zero_eq s t c hc ht h
+
+end S_Multiset_filter_ne_zero_eq_of_forall_prod_one_sub_pow_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Multiset_filter_ne_zero_eq_of_forall_prod_one_sub_pow_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Multiset.filter_ne_zero_eq_of_forall_prod_one_sub_pow_eq
+    (s t : Multiset ℂ) (c : ℝ) (hc : 1 < c) (ht : ∀ z ∈ t, ‖z‖ = c)
+    (h : ∀ n : ℕ, 0 < n →
+      (s.map fun z => 1 - z ^ n).prod = (t.map fun z => 1 - z ^ n).prod) :
+    s.filter (fun z => z ≠ 0) = t := by p2m_exact_reverting @_root_.P2MW.S_Multiset_filter_ne_zero_eq_of_forall_prod_one_sub_pow_eq.solution
+
+end

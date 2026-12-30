@@ -1,10 +1,13 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_MvPolynomial_formallySmooth_localization_atPrime_quotient_of_forall_pderiv_mem
-public import Theorems.Thm_AlgebraicGeometry_Scheme_forall_exists_algHom_lift_of_forall_exists_lift_of_isOpenImmersion_of_isAlgClosed
-public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_chart_formallySmooth_stalkMap_of_formallySmooth_localization
+public import P2M.Sol.S_MvPolynomial_formallySmooth_localization_atPrime_quotient_of_forall_pderiv_mem
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_forall_exists_algHom_lift_of_forall_exists_lift_of_isOpenImmersion_of_isAlgClosed
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_chart_formallySmooth_stalkMap_of_formallySmooth_localization
 public import Theorems.Thm_MvPolynomial_exists_faithfullyFlat_algHom_lift_family_of_forall_isArtinianRing_exists_algHom_lift_of_isNoetherianRing
-public import Theorems.Thm_MvPolynomial_mem_mul_of_forall_pderiv_mem_of_forall_exists_algHom_lift
+public import P2M.Sol.S_MvPolynomial_mem_mul_of_forall_pderiv_mem_of_forall_exists_algHom_lift
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -80,3 +83,31 @@ theorem solution
   haveI : IsAffine (M.affineCover.X i) := inferInstance
   haveI : CompactSpace ↥(M.affineCover.X i) := inferInstance
   exact SmoothArtinNoethAux.piece ϖ h (M.affineCover.f i) (M.affineCover.f i ≫ ϖ) rfl
+
+end S_AlgebraicGeometry_Smooth_of_forall_exists_lift_of_isArtinianRing_of_isNoetherianRing
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_of_forall_exists_lift_of_isArtinianRing_of_isNoetherianRing.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
+
+theorem AlgebraicGeometry.Smooth.of_forall_exists_lift_of_isArtinianRing_of_isNoetherianRing
+    {R : Type} [CommRing R] [IsNoetherianRing R] {M : Scheme.{0}} (ϖ : M ⟶ Spec (CommRingCat.of R))
+    [LocallyOfFinitePresentation ϖ]
+    (h : ∀ (T' T : Type) [CommRing T'] [IsLocalRing T'] [IsArtinianRing T'] [IsAlgClosed (ResidueField T')]
+      [CommRing T] [Nontrivial T] (p : T' →+* T), Function.Surjective p → RingHom.ker p * maximalIdeal T' = ⊥ →
+      ∀ (s : Spec (CommRingCat.of T') ⟶ Spec (CommRingCat.of R)) (m : Spec (CommRingCat.of T) ⟶ M),
+        m ≫ ϖ = Spec.map (CommRingCat.ofHom p) ≫ s →
+        ∃ m' : Spec (CommRingCat.of T') ⟶ M, m' ≫ ϖ = s ∧ Spec.map (CommRingCat.ofHom p) ≫ m' = m) :
+    Smooth ϖ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_of_forall_exists_lift_of_isArtinianRing_of_isNoetherianRing.solution
+
+end

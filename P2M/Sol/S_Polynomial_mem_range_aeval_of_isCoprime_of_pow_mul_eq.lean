@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -43,3 +45,26 @@ theorem solution
     show Polynomial.aeval x P' = z
     apply mul_left_cancel₀ h0
     rw [hf, hP', map_mul, map_pow]
+
+end S_Polynomial_mem_range_aeval_of_isCoprime_of_pow_mul_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_mem_range_aeval_of_isCoprime_of_pow_mul_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option synthInstance.maxHeartbeats 400000
+set_option autoImplicit false
+
+theorem Polynomial.mem_range_aeval_of_isCoprime_of_pow_mul_eq
+    {F A : Type*} [Field F] [CommRing A] [IsDomain A] [Algebra F A]
+    (x : A) (hx : Transcendental F x) {f g : Polynomial F} (hfg : IsCoprime f g) (z : A) (m n : ℕ)
+    (P Q : Polynomial F) (hf : Polynomial.aeval x f ^ m * z = Polynomial.aeval x P)
+    (hg : Polynomial.aeval x g ^ n * z = Polynomial.aeval x Q) :
+    z ∈ (Polynomial.aeval (R := F) x).range := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_mem_range_aeval_of_isCoprime_of_pow_mul_eq.solution
+
+end

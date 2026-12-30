@@ -25,7 +25,7 @@ public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
 public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
 public import Definitions.Def_AlgebraicCurve_GluedPic0
-public import Theorems.Thm_AlgebraicGeometry_IsSeparated_eq_of_spec_map_subtype_comp_eq
+public import P2M.Sol.S_AlgebraicGeometry_IsSeparated_eq_of_spec_map_subtype_comp_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

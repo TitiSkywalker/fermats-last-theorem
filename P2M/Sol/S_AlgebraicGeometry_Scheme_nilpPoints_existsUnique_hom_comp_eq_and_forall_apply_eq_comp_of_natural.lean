@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 public import Theorems.Thm_AlgebraicGeometry_Scheme_nilpPoints_exists_subalgebra_fg_map_eq_of_locallyOfFiniteType
-public import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_hom_spec_comp_eq_of_natural
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_existsUnique_hom_spec_comp_eq_of_natural
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

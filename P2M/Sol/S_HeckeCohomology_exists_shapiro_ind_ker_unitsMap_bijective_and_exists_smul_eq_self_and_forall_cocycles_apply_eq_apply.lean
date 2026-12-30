@@ -3,7 +3,7 @@ public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_GroupCohomology_DClassCoeff
 public import Definitions.Def_CuspidalType_IsCuspidalOfType
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 public import Theorems.Thm_CohCarrier_gammaH_inf_gamma0_mul_eq_gammaH_comap_unitsMap
 set_option backward.proofsInPublic true
 set_option Elab.async true

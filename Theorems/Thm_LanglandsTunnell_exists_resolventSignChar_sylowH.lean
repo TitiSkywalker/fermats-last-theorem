@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_SylowH
 public import P2M.Util
 public import P2M.Sol.S_LanglandsTunnell_exists_resolventSignChar_sylowH
 set_option backward.proofsInPublic true

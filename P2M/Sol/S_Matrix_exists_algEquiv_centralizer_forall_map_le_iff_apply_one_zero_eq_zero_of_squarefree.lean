@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -457,3 +459,32 @@ theorem solution
     obtain ⟨s, rfl⟩ := Submodule.mem_span_singleton.mp hr
     rw [Matrix.smul_vecMul]
     exact Submodule.smul_mem _ s h
+
+end S_Matrix_exists_algEquiv_centralizer_forall_map_le_iff_apply_one_zero_eq_zero_of_squarefree
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_exists_algEquiv_centralizer_forall_map_le_iff_apply_one_zero_eq_zero_of_squarefree.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Matrix.exists_algEquiv_centralizer_forall_map_le_iff_apply_one_zero_eq_zero_of_squarefree
+    (N : ℕ) [NeZero N] (hN : Squarefree N)
+    (α : Matrix (Fin 2) (Fin 2) (ZMod N) →+* Module.End (ZMod N) (Fin 2 → Fin 2 → ZMod N))
+    (hfree : ∃ v₀ : Fin 2 → Fin 2 → ZMod N, ∀ w : Fin 2 → Fin 2 → ZMod N,
+      ∃! a : Matrix (Fin 2) (Fin 2) (ZMod N), w = α a v₀)
+    (W : Submodule (ZMod N) (Fin 2 → Fin 2 → ZMod N))
+    (hWstab : ∀ (a : Matrix (Fin 2) (Fin 2) (ZMod N)) (w : Fin 2 → Fin 2 → ZMod N), w ∈ W → α a w ∈ W)
+    (hWcard : Nat.card ↥W = N ^ 2) :
+    ∃ θ : ↥(Subalgebra.centralizer (ZMod N) (Set.range α)) ≃ₐ[ZMod N] Matrix (Fin 2) (Fin 2) (ZMod N),
+      ∀ (β : Module.End (ZMod N) (Fin 2 → Fin 2 → ZMod N))
+        (hβ : β ∈ Subalgebra.centralizer (ZMod N) (Set.range α)),
+        Submodule.map β W ≤ W ↔ θ ⟨β, hβ⟩ 1 0 = 0 := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_algEquiv_centralizer_forall_map_le_iff_apply_one_zero_eq_zero_of_squarefree.solution
+
+end

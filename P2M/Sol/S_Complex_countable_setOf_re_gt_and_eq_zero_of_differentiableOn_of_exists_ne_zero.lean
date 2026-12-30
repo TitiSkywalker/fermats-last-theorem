@@ -1,10 +1,12 @@
 module
+
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Complex.Convex
 public import Mathlib.Topology.Bases
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -63,3 +65,23 @@ theorem solution
       exact hball z hz z' hmem (Ne.symm hzz') hz'.2
   exact hdisj.countable_of_isOpen (fun z hz => by simp only [dif_pos hz]; exact Metric.isOpen_ball)
     (fun z hz => by simp only [dif_pos hz]; exact Metric.nonempty_ball.2 (half_pos (hε z hz)))
+
+end S_Complex_countable_setOf_re_gt_and_eq_zero_of_differentiableOn_of_exists_ne_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_Complex_countable_setOf_re_gt_and_eq_zero_of_differentiableOn_of_exists_ne_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Complex.countable_setOf_re_gt_and_eq_zero_of_differentiableOn_of_exists_ne_zero
+    (f : ℂ → ℂ) (σ : ℝ)
+    (hf : DifferentiableOn ℂ f {s : ℂ | σ < s.re})
+    (hne : ∃ s : ℂ, σ < s.re ∧ f s ≠ 0) :
+    Set.Countable {s : ℂ | σ < s.re ∧ f s = 0} := by p2m_exact_reverting @_root_.P2MW.S_Complex_countable_setOf_re_gt_and_eq_zero_of_differentiableOn_of_exists_ne_zero.solution
+
+end

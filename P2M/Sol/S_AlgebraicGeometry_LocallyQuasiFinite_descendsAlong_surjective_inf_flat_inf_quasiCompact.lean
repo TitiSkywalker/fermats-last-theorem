@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_RingHom_QuasiFinite_codescendsAlong_faithfullyFlat
+public import P2M.Sol.S_RingHom_QuasiFinite_codescendsAlong_faithfullyFlat
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

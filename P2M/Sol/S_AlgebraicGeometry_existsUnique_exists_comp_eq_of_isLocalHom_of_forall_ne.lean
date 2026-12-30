@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -47,3 +49,32 @@ theorem solution
   have hnk : n ∈ Set.range (𝒰.f k).base := ⟨s'.base x₀, by rw [hn, ← hs']; rfl⟩
   exact hne k i hki n ⟨hnk, hni⟩ hgn
 
+end S_AlgebraicGeometry_existsUnique_exists_comp_eq_of_isLocalHom_of_forall_ne
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_existsUnique_exists_comp_eq_of_isLocalHom_of_forall_ne.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.existsUnique_exists_comp_eq_of_isLocalHom_of_forall_ne
+    {R A' : Type u} [CommRing R] [IsLocalRing R] [CommRing A'] [IsLocalRing A']
+    (φ : R →+* A') [IsLocalHom φ]
+    {N : Scheme.{u}} (g : N ⟶ Spec (CommRingCat.of R))
+    (𝒰 : Scheme.OpenCover.{v} N)
+    (hne : ∀ i k : 𝒰.I₀, i ≠ k → ∀ n ∈ Set.range (𝒰.f i).base ∩ Set.range (𝒰.f k).base,
+      g.base n ≠ IsLocalRing.closedPoint R)
+    (s : Spec (CommRingCat.of A') ⟶ N) (hs : s ≫ g = Spec.map (CommRingCat.ofHom φ)) :
+    ∃! i : 𝒰.I₀, ∃ s' : Spec (CommRingCat.of A') ⟶ 𝒰.X i, s' ≫ 𝒰.f i = s := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_existsUnique_exists_comp_eq_of_isLocalHom_of_forall_ne.solution
+
+end

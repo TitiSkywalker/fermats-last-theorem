@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -61,3 +63,29 @@ theorem solution
     rw [hc, AlgHom.commutes]
     ext i j
     simp [Matrix.diagonal_apply, Matrix.algebraMap_matrix_apply]
+
+end S_QuaternionAlgebra_projGenLinGroup_mk_unitsMap_eq_one_iff
+end P2MW
+end
+
+-- merged from Theorems/Thm_QuaternionAlgebra_projGenLinGroup_mk_unitsMap_eq_one_iff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Quaternion MatrixGroups
+
+theorem QuaternionAlgebra.projGenLinGroup_mk_unitsMap_eq_one_iff
+    {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0)
+    (L : Type) [Field L] [Algebra ℚ L]
+    (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) L) (hι : Function.Injective ι)
+    (ρ : (ℍ[ℚ, a, b])ˣ →* PGL(2, L))
+    (hρ : ∀ x : (ℍ[ℚ, a, b])ˣ, ρ x = Matrix.ProjGenLinGroup.mk (Units.map (ι : ℍ[ℚ, a, b] →* Matrix (Fin 2) (Fin 2) L) x)) :
+    ∀ x : (ℍ[ℚ, a, b])ˣ, ρ x = 1 ↔ ∃ c : ℚ, c ≠ 0 ∧ (x : ℍ[ℚ, a, b]) = algebraMap ℚ ℍ[ℚ, a, b] c := by p2m_exact_reverting @_root_.P2MW.S_QuaternionAlgebra_projGenLinGroup_mk_unitsMap_eq_one_iff.solution
+
+end

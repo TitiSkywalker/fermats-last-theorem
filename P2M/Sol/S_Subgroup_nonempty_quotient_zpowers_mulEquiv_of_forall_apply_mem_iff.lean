@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -59,3 +61,26 @@ theorem solution
       rfl
   exact ⟨(QuotientGroup.quotientMulEquivOfEq hkerH.symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective ψH hsurj)⟩
+
+end S_Subgroup_nonempty_quotient_zpowers_mulEquiv_of_forall_apply_mem_iff
+end P2MW
+end
+
+-- merged from Theorems/Thm_Subgroup_nonempty_quotient_zpowers_mulEquiv_of_forall_apply_mem_iff.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Subgroup.nonempty_quotient_zpowers_mulEquiv_of_forall_apply_mem_iff
+    {U G : Type*} [CommGroup U] [Group G] [Finite U]
+    (Ψ : U →* G) (hΨ : Function.Surjective Ψ)
+    (c : U) (hc : Ψ c = 1) (hcard : Nat.card G = (Subgroup.zpowers c).index)
+    (H : Subgroup U) (hcH : c ∈ H) (I : Subgroup G) (hI : ∀ u : U, Ψ u ∈ I ↔ u ∈ H) :
+    Nonempty (↥H ⧸ Subgroup.zpowers (⟨c, hcH⟩ : ↥H) ≃* ↥I) := by p2m_exact_reverting @_root_.P2MW.S_Subgroup_nonempty_quotient_zpowers_mulEquiv_of_forall_apply_mem_iff.solution
+
+end

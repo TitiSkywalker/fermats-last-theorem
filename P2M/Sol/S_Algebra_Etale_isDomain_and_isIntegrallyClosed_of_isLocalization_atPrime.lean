@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -229,3 +231,25 @@ theorem solution
   rw [IsLocalization.lift_mk'_spec]
   change ρ a₀ = ρ m * z
   rw [hρa₀, hmu]
+
+end S_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+theorem Algebra.Etale.isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+    (P : Type u) [CommRing P] [IsDomain P] [IsIntegrallyClosed P]
+    (A : Type u) [CommRing A] [Algebra P A] [Algebra.Etale P A]
+    (q : Ideal A) [q.IsPrime] (A_q : Type u) [CommRing A_q] [Algebra A A_q] [IsLocalization.AtPrime A_q q] :
+    IsDomain A_q ∧ IsIntegrallyClosed A_q := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime.solution
+
+end

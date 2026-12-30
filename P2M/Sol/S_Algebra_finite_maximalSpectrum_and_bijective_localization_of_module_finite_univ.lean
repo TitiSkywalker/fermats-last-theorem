@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.RingTheory.Spectrum.Maximal.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.RingTheory.Idempotents
@@ -10,8 +11,10 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.Tactic.LinearCombination
-public import Theorems.Thm_IsAdicComplete_of_module_finite
-public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import P2M.Sol.S_IsAdicComplete_of_module_finite
+public import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -498,3 +501,30 @@ theorem solution
       exact h2 ha
     exact IsLocalRing.isAdicComplete_of_module_finite (𝒪 := 𝒪)
       (T := Localization.AtPrime P.asIdeal)
+
+end S_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite_univ
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite_univ.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Algebra.finite_maximalSpectrum_and_bijective_localization_of_module_finite_univ
+    {𝒪 : Type*} [CommRing 𝒪] [IsLocalRing 𝒪] [IsNoetherianRing 𝒪]
+    [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪]
+    (A : Type*) [CommRing A] [Algebra 𝒪 A] [Module.Finite 𝒪 A] :
+    Finite (MaximalSpectrum A) ∧
+    Function.Bijective
+      (RingHom.pi fun I : MaximalSpectrum A =>
+        algebraMap A (Localization.AtPrime I.asIdeal)) ∧
+    (∀ I : MaximalSpectrum A, Module.Finite 𝒪 (Localization.AtPrime I.asIdeal)) ∧
+    (∀ I : MaximalSpectrum A,
+      IsAdicComplete (IsLocalRing.maximalIdeal (Localization.AtPrime I.asIdeal))
+        (Localization.AtPrime I.asIdeal)) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite_univ.solution
+
+end

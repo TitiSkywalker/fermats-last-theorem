@@ -1,5 +1,5 @@
 module
-public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_SylowH
 public import Definitions.Def_LanglandsTunnell_DetDictionaryRow
 public import Definitions.Def_LanglandsTunnell_BcWeight
 public import Definitions.Def_LanglandsTunnell_P52Interface

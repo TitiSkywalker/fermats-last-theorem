@@ -6,7 +6,7 @@ public import Definitions.Def_CohCarrier_Lower
 public import Definitions.Def_CohCarrier_Inst
 public import Definitions.Def_GaloisRep_LocalConditions
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Theorems.Thm_Submodule_mem_ideal_smul_top_of_smul_mem_of_free_of_noZeroSMulDivisors_quotient
+public import P2M.Sol.S_Submodule_mem_ideal_smul_top_of_smul_mem_of_free_of_noZeroSMulDivisors_quotient
 public import Theorems.Thm_CohCarrier_free_ordinary_sigmaCorner_level_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true

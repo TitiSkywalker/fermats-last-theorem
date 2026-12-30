@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_AdicCompletionLocalRing
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -171,3 +173,36 @@ theorem solution
     (P.comap ((e : AdicCompletion (maximalIdeal R) R →+* S).comp (algebraMap R (AdicCompletion (maximalIdeal R) R)))).map
       ((e : AdicCompletion (maximalIdeal R) R →+* S).comp (algebraMap R (AdicCompletion (maximalIdeal R) R))) = P :=
   B1aSol.main R S e r π hπ hrad P hP huniq
+
+end S_IsLocalRing_map_comap_eq_of_minimalPrimes_span_of_ringEquiv_adicCompletion
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_map_comap_eq_of_minimalPrimes_span_of_ringEquiv_adicCompletion.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem IsLocalRing.map_comap_eq_of_minimalPrimes_span_of_ringEquiv_adicCompletion
+    (R : Type) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
+    (S : Type) [CommRing S] [IsNoetherianRing S]
+    (e : AdicCompletion (maximalIdeal R) R ≃+* S)
+    (r : R) (π : S) (hπ : e (algebraMap R (AdicCompletion (maximalIdeal R) R) r) = π)
+    (hrad : (Ideal.span {π}).IsRadical)
+    (P : Ideal S) (hP : P ∈ (Ideal.span {π}).minimalPrimes)
+    (huniq : ∀ P' ∈ (Ideal.span {π}).minimalPrimes,
+      P'.comap ((e : AdicCompletion (maximalIdeal R) R →+* S).comp (algebraMap R (AdicCompletion (maximalIdeal R) R))) =
+        P.comap ((e : AdicCompletion (maximalIdeal R) R →+* S).comp (algebraMap R (AdicCompletion (maximalIdeal R) R))) →
+      P' = P) :
+    (P.comap ((e : AdicCompletion (maximalIdeal R) R →+* S).comp (algebraMap R (AdicCompletion (maximalIdeal R) R)))).map
+      ((e : AdicCompletion (maximalIdeal R) R →+* S).comp (algebraMap R (AdicCompletion (maximalIdeal R) R))) = P := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_map_comap_eq_of_minimalPrimes_span_of_ringEquiv_adicCompletion.solution
+
+end

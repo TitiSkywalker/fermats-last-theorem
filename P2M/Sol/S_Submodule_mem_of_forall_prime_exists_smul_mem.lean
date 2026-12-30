@@ -1,9 +1,11 @@
 module
+
 public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.Algebra.Module.Submodule.Ker
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -31,3 +33,21 @@ theorem solution
   · obtain ⟨ℓ, hℓp, hℓd⟩ := Int.exists_prime_and_dvd h1
     obtain ⟨s, hs, hsx⟩ := h ℓ.natAbs (Int.prime_iff_natAbs_prime.mp hℓp)
     exact (hs (Int.natAbs_dvd.mpr (hℓd.trans ((hdI s).1 ((hI s).2 hsx))))).elim
+
+end S_Submodule_mem_of_forall_prime_exists_smul_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_mem_of_forall_prime_exists_smul_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Submodule.mem_of_forall_prime_exists_smul_mem
+    {V : Type*} [AddCommGroup V] (M : Submodule ℤ V) (x : V)
+    (h : ∀ ℓ : ℕ, ℓ.Prime → ∃ s : ℤ, ¬ (ℓ : ℤ) ∣ s ∧ s • x ∈ M) : x ∈ M := by p2m_exact_reverting @_root_.P2MW.S_Submodule_mem_of_forall_prime_exists_smul_mem.solution
+
+end

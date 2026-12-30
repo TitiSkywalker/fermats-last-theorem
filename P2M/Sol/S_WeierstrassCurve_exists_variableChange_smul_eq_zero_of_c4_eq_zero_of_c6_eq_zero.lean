@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -46,3 +48,23 @@ theorem solution
     have h864 : (-864:L) ≠ 0 := by norm_num
     exact (mul_eq_zero.mp hc6').resolve_left h864
   ext <;> simp only [ha1, ha2, ha3, ha4, ha6]
+
+end S_WeierstrassCurve_exists_variableChange_smul_eq_zero_of_c4_eq_zero_of_c6_eq_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_exists_variableChange_smul_eq_zero_of_c4_eq_zero_of_c6_eq_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem WeierstrassCurve.exists_variableChange_smul_eq_zero_of_c4_eq_zero_of_c6_eq_zero
+    {L : Type*} [Field L] [CharZero L] (W : WeierstrassCurve L)
+    (hc4 : W.c₄ = 0) (hc6 : W.c₆ = 0) :
+    ∃ C : WeierstrassCurve.VariableChange L,
+      C • W = (⟨0, 0, 0, 0, 0⟩ : WeierstrassCurve L) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_zero_of_c4_eq_zero_of_c6_eq_zero.solution
+
+end

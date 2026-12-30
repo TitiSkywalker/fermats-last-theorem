@@ -3,7 +3,7 @@ public import Definitions.Def_CohCarrier_HeckeData
 public import Definitions.Def_IharaLemma_IdempotentSplitting
 public import Theorems.Thm_IharaLemma_nonempty_idempotentSplitting_of_finite
 public import Theorems.Thm_IharaLemma_IdempotentSplitting_isLocalizedModule_toCorner_maximalIdeal
-public import Theorems.Thm_IharaLemma_isLocalizedModule_comap_primeCompl
+public import P2M.Sol.S_IharaLemma_isLocalizedModule_comap_primeCompl
 public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 set_option backward.proofsInPublic true

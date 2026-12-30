@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -71,3 +73,32 @@ theorem solution
     (fun g => Algebra.linearMap R (Rₚ g)) (contractLeft R M) (fun g => ?_)⟩
   haveI := h g
   exact bijective_map_contractLeft (Submonoid.powers g.val) (Rₚ g) (ϕ g)
+
+end S_Module_Invertible_of_isLocalizedModule_of_span_eq_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_Invertible_of_isLocalizedModule_of_span_eq_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open TensorProduct
+
+theorem Module.Invertible.of_isLocalizedModule_of_span_eq_top
+    {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
+    (s : Set R) (hs : Ideal.span s = ⊤)
+    {Mₚ : ∀ (_ : s), Type*} [∀ (g : s), AddCommGroup (Mₚ g)] [∀ (g : s), Module R (Mₚ g)]
+    {Rₚ : ∀ (_ : s), Type*} [∀ (g : s), CommRing (Rₚ g)] [∀ (g : s), Algebra R (Rₚ g)]
+    [∀ (g : s), IsLocalization.Away g.val (Rₚ g)]
+    [∀ (g : s), Module (Rₚ g) (Mₚ g)] [∀ (g : s), IsScalarTower R (Rₚ g) (Mₚ g)]
+    (ϕ : ∀ (g : s), M →ₗ[R] Mₚ g) [∀ (g : s), IsLocalizedModule (Submonoid.powers g.val) (ϕ g)]
+    (h : ∀ (g : s), Module.Invertible (Rₚ g) (Mₚ g)) :
+    Module.Invertible R M := by p2m_exact_reverting @_root_.P2MW.S_Module_Invertible_of_isLocalizedModule_of_span_eq_top.solution
+
+end

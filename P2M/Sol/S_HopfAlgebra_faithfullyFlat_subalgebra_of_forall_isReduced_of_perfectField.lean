@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_HopfAlgebra_exists_subalgebra_pow_char_pow_isReduced
-public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
+public import P2M.Sol.S_HopfAlgebra_exists_subalgebra_pow_char_pow_isReduced
+public import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
 public import Theorems.Thm_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit
-public import Theorems.Thm_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
+public import P2M.Sol.S_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -228,3 +231,37 @@ theorem solution
     rw [← he, AlgEquiv.symm_apply_apply]
   rw [hEq] at h1
   exact h1
+
+end S_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u v w
+
+theorem HopfAlgebra.faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
+    {k : Type u} [Field k] [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    {H : Type v} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
+    (hred : ∀ K' : Subalgebra k H,
+      (∀ x ∈ K', Coalgebra.comul (R := k) x ∈
+        Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K', ∃ b ∈ K', t = a ⊗ₜ[k] b}) →
+      (∀ x ∈ K', HopfAlgebra.antipode k x ∈ K') → K'.FG → IsReduced ↥K' →
+      Module.FaithfullyFlat ↥K' H)
+    (K : Subalgebra k H)
+    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
+      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
+    (hS : ∀ x ∈ K, HopfAlgebra.antipode k x ∈ K) (hfg : K.FG) :
+    Module.FaithfullyFlat ↥K H := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField.solution
+
+end

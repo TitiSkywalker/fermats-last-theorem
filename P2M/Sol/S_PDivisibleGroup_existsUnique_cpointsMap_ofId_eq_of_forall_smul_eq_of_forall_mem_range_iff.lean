@@ -3,8 +3,8 @@ public import Mathlib
 public import Definitions.Def_PadicComplex_GaloisAction
 public import Definitions.Def_PDivisibleGroup_CompletedPoints
 public import Definitions.Def_PadicAlgCl_RingOfIntegers
-public import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
-public import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+public import P2M.Sol.S_PadicComplex_forall_smul_eq_self_iff_mem_closure
+public import P2M.Sol.S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

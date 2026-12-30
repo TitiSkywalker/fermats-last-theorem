@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -64,3 +66,27 @@ theorem solution
     rw [eq_div_iff (pow_ne_zero _ hP), hb]
   rw [ha, map_mul, map_pow, zpow_sub₀ hP, zpow_natCast, zpow_natCast, div_eq_mul_inv, div_eq_mul_inv]
   ring
+
+end S_IsNoetherianRing_exists_unit_mul_zpow_eq_of_span_singleton_isPrime
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsNoetherianRing_exists_unit_mul_zpow_eq_of_span_singleton_isPrime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsNoetherianRing.exists_unit_mul_zpow_eq_of_span_singleton_isPrime
+    {A : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A]
+    {K : Type*} [Field K] [Algebra A K] [IsFractionRing A K]
+    (π : A) (hπ : (Ideal.span {π}).IsPrime) (hπ0 : π ≠ 0)
+    (a : K) (hab : ∃ (m : ℕ) (b : A), a * algebraMap A K π ^ m = algebraMap A K b)
+    (hac : ∃ (m : ℕ) (c : A), a⁻¹ * algebraMap A K π ^ m = algebraMap A K c) (ha0 : a ≠ 0) :
+    ∃ (n : ℤ) (u : Aˣ), a = algebraMap A K (u : A) * algebraMap A K π ^ n := by p2m_exact_reverting @_root_.P2MW.S_IsNoetherianRing_exists_unit_mul_zpow_eq_of_span_singleton_isPrime.solution
+
+end

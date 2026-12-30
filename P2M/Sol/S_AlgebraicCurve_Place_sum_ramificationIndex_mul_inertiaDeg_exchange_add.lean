@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-public import Theorems.Thm_Algebra_algebraMap_norm_eq_norm_mul_norm_of_adjoin_eq_top
+public import P2M.Sol.S_Algebra_algebraMap_norm_eq_norm_mul_norm_of_adjoin_eq_top
 public import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
 public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
 set_option backward.proofsInPublic true

@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
 public import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -51,3 +54,27 @@ theorem solution
     rw [IsLocalRing.comap_map_adicCompletion_eq] at h1
     exact (Ideal.ne_top_iff_one _).mp (IsLocalRing.maximalIdeal.isMaximal B).ne_top h1
   exact ⟨htu.unit, by rw [IsUnit.unit_spec, mul_comm, ht]⟩
+
+end S_IsLocalRing_exists_units_eq_mul_of_algebraMap_adicCompletion_eq_mul_units
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_exists_units_eq_mul_of_algebraMap_adicCompletion_eq_mul_units.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsLocalRing.exists_units_eq_mul_of_algebraMap_adicCompletion_eq_mul_units
+    {B : Type*} [CommRing B] [IsDomain B] [IsNoetherianRing B] [IsLocalRing B]
+    [IsDomain (AdicCompletion (IsLocalRing.maximalIdeal B) B)]
+    (r s : B) (hs : s ≠ 0) (w : (AdicCompletion (IsLocalRing.maximalIdeal B) B)ˣ)
+    (h : algebraMap B (AdicCompletion (IsLocalRing.maximalIdeal B) B) r =
+      algebraMap B (AdicCompletion (IsLocalRing.maximalIdeal B) B) s * (w : AdicCompletion (IsLocalRing.maximalIdeal B) B)) :
+    ∃ t : Bˣ, r = s * (t : B) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_units_eq_mul_of_algebraMap_adicCompletion_eq_mul_units.solution
+
+end

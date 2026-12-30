@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_NarrowRayClassGroup
-public import Theorems.Thm_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
+public import P2M.Sol.S_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

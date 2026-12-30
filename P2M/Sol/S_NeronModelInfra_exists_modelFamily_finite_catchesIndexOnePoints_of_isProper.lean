@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_NeronModelInfra_WeakNeronModel
-public import Theorems.Thm_AlgebraicGeometry_exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper
+public import P2M.Sol.S_AlgebraicGeometry_exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

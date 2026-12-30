@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_MultCoveringCharts
 public import Theorems.Thm_ModularCurve_zero_mem_ssJSet_iff
 public import Theorems.Thm_ModularCurve_ofNat_1728_mem_ssJSet_eleven
-public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+public import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

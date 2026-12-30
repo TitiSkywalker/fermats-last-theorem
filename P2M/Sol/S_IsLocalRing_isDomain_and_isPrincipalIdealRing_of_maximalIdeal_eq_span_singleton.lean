@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -77,3 +79,22 @@ theorem solution
     IsDomain R ∧ IsPrincipalIdealRing R :=
   ⟨HartogsAbs.isDomain_of_maximalIdeal_eq_span_of_forall_pow_ne_zero τ hmax hτ,
    HartogsAbs.isPrincipalIdealRing_of_maximalIdeal_eq_span_of_forall_pow_ne_zero τ hmax hτ⟩
+
+end S_IsLocalRing_isDomain_and_isPrincipalIdealRing_of_maximalIdeal_eq_span_singleton
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_isDomain_and_isPrincipalIdealRing_of_maximalIdeal_eq_span_singleton.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem IsLocalRing.isDomain_and_isPrincipalIdealRing_of_maximalIdeal_eq_span_singleton
+    {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] (τ : R)
+    (hmax : IsLocalRing.maximalIdeal R = Ideal.span {τ}) (hτ : ∀ n : ℕ, τ ^ n ≠ 0) :
+    IsDomain R ∧ IsPrincipalIdealRing R := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isDomain_and_isPrincipalIdealRing_of_maximalIdeal_eq_span_singleton.solution
+
+end

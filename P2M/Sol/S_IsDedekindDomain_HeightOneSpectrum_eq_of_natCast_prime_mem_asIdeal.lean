@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -30,3 +32,25 @@ theorem solution
   have : Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) w = Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) v :=
     Subtype.ext (e1.trans e2.symm)
   exact (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).injective this
+
+end S_IsDedekindDomain_HeightOneSpectrum_eq_of_natCast_prime_mem_asIdeal
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsDedekindDomain_HeightOneSpectrum_eq_of_natCast_prime_mem_asIdeal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsDedekindDomain NumberField
+
+theorem IsDedekindDomain.HeightOneSpectrum.eq_of_natCast_prime_mem_asIdeal
+    {r : ℕ} (hr : r.Prime) {v w : HeightOneSpectrum (𝓞 ℚ)}
+    (hv : ((r : ℕ) : 𝓞 ℚ) ∈ v.asIdeal) (hw : ((r : ℕ) : 𝓞 ℚ) ∈ w.asIdeal) : w = v := by p2m_exact_reverting @_root_.P2MW.S_IsDedekindDomain_HeightOneSpectrum_eq_of_natCast_prime_mem_asIdeal.solution
+
+end

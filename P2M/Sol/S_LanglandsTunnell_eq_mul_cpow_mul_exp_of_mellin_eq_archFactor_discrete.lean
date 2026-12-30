@@ -3,7 +3,7 @@ public import Definitions.Def_LanglandsTunnell_ArchParam
 public import Mathlib.Analysis.MellinTransform
 public import Mathlib.Analysis.MellinInversion
 
-public import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+public import P2M.Sol.S_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

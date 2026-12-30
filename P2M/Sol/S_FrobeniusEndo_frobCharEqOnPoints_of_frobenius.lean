@@ -2,7 +2,7 @@ module
 public import Theorems.Thm_FrobeniusEndo_frobCharEqOnPoints_of_line
 public import Theorems.Thm_FrobeniusEndo_kerDeg_frobEnd_line_one
 public import Theorems.Thm_FrobeniusEndo_kerDeg_frobEnd_line_one_ne_zero
-public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -28,3 +30,22 @@ theorem solution (R : Type*) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] :
   obtain ⟨x, rfl⟩ := hsurj q
   have hx : x ∈ LinearMap.ker (AdicCompletion.eval (maximalIdeal R) R 1) := hle ▸ Submodule.mem_top
   exact hq (LinearMap.mem_ker.mp hx)
+
+end S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+
+theorem IsLocalRing.faithfullyFlat_adicCompletion_maximalIdeal
+    (R : Type*) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] :
+    Module.FaithfullyFlat R (AdicCompletion (IsLocalRing.maximalIdeal R) R) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal.solution
+
+end

@@ -39,7 +39,7 @@ public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.RingTheory.IntegralDomain
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-public import Theorems.Thm_LanglandsTunnell_Artin_exists_badPrimes_finrank_sup_adjoin_eq_mul_totient
+public import P2M.Sol.S_LanglandsTunnell_Artin_exists_badPrimes_finrank_sup_adjoin_eq_mul_totient
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

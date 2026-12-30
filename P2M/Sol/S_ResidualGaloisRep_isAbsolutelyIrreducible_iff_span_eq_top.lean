@@ -1,6 +1,6 @@
 module
 public import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
-public import Theorems.Thm_Representation_span_range_baseChange_eq_top_iff
+public import P2M.Sol.S_Representation_span_range_baseChange_eq_top_iff
 public import Definitions.Def_GaloisRep_ResidualEquiv
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 set_option backward.proofsInPublic true

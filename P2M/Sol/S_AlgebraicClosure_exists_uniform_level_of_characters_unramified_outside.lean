@@ -18,7 +18,7 @@ public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-public import Theorems.Thm_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
+public import P2M.Sol.S_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
 public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_fixing_ne_of_not_dvd_valuation
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_PadicInt_exists_finiteFlat_kummerHopf_withConv_aeval
+public import P2M.Sol.S_PadicInt_exists_finiteFlat_kummerHopf_withConv_aeval
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

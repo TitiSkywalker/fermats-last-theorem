@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
-public import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
+public import P2M.Sol.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension
 public import Theorems.Thm_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom
 set_option backward.proofsInPublic true
 set_option Elab.async true

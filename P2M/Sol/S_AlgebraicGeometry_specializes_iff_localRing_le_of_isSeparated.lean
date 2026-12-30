@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_SemistableModel
-public import Theorems.Thm_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

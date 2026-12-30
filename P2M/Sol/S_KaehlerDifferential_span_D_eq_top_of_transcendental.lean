@@ -1,10 +1,16 @@
 module
+
 public import Mathlib.RingTheory.Etale.Kaehler
 public import Mathlib.RingTheory.Etale.Field
 public import Mathlib.RingTheory.Kaehler.Polynomial
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import P2M.Util
+public import Mathlib.RingTheory.Kaehler.Basic
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.FieldTheory.Separable
+public import Mathlib.RingTheory.Algebraic.Defs
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -66,5 +72,23 @@ theorem solution (K : Type*) [Field K] {F : Type*} [Field F] [Algebra K F] (x : 
   obtain ⟨b, hb⟩ := KaehlerDifferential.FF2.exists_basis hx
   have h := b.span_eq
   rwa [show Set.range b = {KaehlerDifferential.D K F x} by ext ω; simp [Set.range_unique, hb]] at h
+
+end
+
+end S_KaehlerDifferential_span_D_eq_top_of_transcendental
+end P2MW
+end
+
+-- merged from Theorems/Thm_KaehlerDifferential_span_D_eq_top_of_transcendental.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem KaehlerDifferential.span_D_eq_top_of_transcendental (K : Type*) [Field K] {F : Type*} [Field F] [Algebra K F] (x : F) (hx : Transcendental K x)
+    [Algebra.IsSeparable (IntermediateField.adjoin K ({x} : Set F)) F] :
+    Submodule.span F ({KaehlerDifferential.D K F x} : Set (KaehlerDifferential K F)) = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_KaehlerDifferential_span_D_eq_top_of_transcendental.solution
 
 end

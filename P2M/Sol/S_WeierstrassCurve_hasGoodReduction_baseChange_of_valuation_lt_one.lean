@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
@@ -7,6 +8,8 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation
 public import Mathlib.RingTheory.Valuation.Discrete.Basic
 public import Mathlib.RingTheory.Int.Basic
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -160,3 +163,25 @@ theorem solution
     {q : ℕ} (hq : q.Prime) (hqR : Irreducible (q : R)) (hS : S.valuation (q : L) < 1) :
     (E.baseChange L).HasGoodReduction S :=
   GoodReductionUp.hasGoodReduction_comap R E L S q hq hqR hS
+
+end S_WeierstrassCurve_hasGoodReduction_baseChange_of_valuation_lt_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_hasGoodReduction_baseChange_of_valuation_lt_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem WeierstrassCurve.hasGoodReduction_baseChange_of_valuation_lt_one
+    (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Algebra R ℚ] [IsFractionRing R ℚ]
+    (E : WeierstrassCurve ℚ) [E.HasGoodReduction R]
+    (L : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ L]
+    (S : ValuationSubring L) [IsDiscreteValuationRing S]
+    {q : ℕ} (hq : q.Prime) (hqR : Irreducible (q : R)) (hS : S.valuation (q : L) < 1) :
+    (E.baseChange L).HasGoodReduction S := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_hasGoodReduction_baseChange_of_valuation_lt_one.solution
+
+end

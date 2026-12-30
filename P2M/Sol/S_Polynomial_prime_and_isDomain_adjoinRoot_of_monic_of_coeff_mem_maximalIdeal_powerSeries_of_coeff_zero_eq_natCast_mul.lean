@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_IsRegularLocalRing_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_of_coeff_zero_not_mem_sq
-public import Theorems.Thm_IsRegularLocalRing_isDomain
-public import Theorems.Thm_IsRegularLocalRing_mvPowerSeries_fin
-public import Theorems.Thm_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
+public import P2M.Sol.S_IsRegularLocalRing_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_of_coeff_zero_not_mem_sq
+public import P2M.Sol.S_IsRegularLocalRing_isDomain
+public import P2M.Sol.S_IsRegularLocalRing_mvPowerSeries_fin
+public import P2M.Sol.S_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -108,3 +111,31 @@ theorem solution
     rcases h0 with h | h
     · exact Or.inl (AdjoinRoot.mk_eq_zero.mp h)
     · exact Or.inr (AdjoinRoot.mk_eq_zero.mp h)
+
+end S_Polynomial_prime_and_isDomain_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_powerSeries_of_coeff_zero_eq_natCast_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_Polynomial_prime_and_isDomain_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_powerSeries_of_coeff_zero_eq_natCast_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-instance] instTopologicallyFGOfFiniteType
+
+set_option autoImplicit false
+
+open Polynomial IsLocalRing
+
+theorem Polynomial.prime_and_isDomain_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_powerSeries_of_coeff_zero_eq_natCast_mul
+    (q : ℕ) [Fact q.Prime] (hq : 2 ≤ q)
+    (W₀ : Type) [CommRing W₀] [IsDomain W₀] [IsDiscreteValuationRing W₀]
+    (hW₀ : maximalIdeal W₀ = Ideal.span {(q : W₀)})
+    (g : Polynomial (PowerSeries W₀)) (hgm : g.Monic) (hgdeg : g.natDegree = q - 1)
+    (hgcoeff : ∀ i < q - 1, g.coeff i ∈ maximalIdeal (PowerSeries W₀))
+    (hg0 : ∃ u : PowerSeries W₀, IsUnit u ∧ g.coeff 0 = (q : PowerSeries W₀) * u) :
+    Prime g ∧ IsDomain (AdjoinRoot g) := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_prime_and_isDomain_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_powerSeries_of_coeff_zero_eq_natCast_mul.solution
+
+end

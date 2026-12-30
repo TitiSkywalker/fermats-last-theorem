@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_ValuationSubring_trdeg_residueField_le_trdeg
+public import P2M.Sol.S_ValuationSubring_trdeg_residueField_le_trdeg
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

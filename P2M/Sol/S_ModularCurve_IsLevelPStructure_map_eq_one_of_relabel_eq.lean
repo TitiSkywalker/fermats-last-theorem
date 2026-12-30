@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_KatzLevelP
 public import Definitions.Def_ModularCurve_LevelRelabelling
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
 public import Theorems.Thm_ModularCurve_indepElt_eq_zero_iff_mem_zmultiples
 set_option backward.proofsInPublic true
 set_option Elab.async true

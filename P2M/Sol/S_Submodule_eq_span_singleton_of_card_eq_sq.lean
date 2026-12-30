@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.FieldTheory.Finiteness
 public import Mathlib.Algebra.Field.ZMod
@@ -6,6 +7,8 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Algebra.Rat
 public import P2M.Util
+public import Mathlib
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -37,3 +40,19 @@ theorem solution {p : ℕ} [Fact p.Prime] {V : Type*} [AddCommGroup V] [Module (
   · rw [Submodule.span_le, Set.singleton_subset_iff]
     exact hv
   · rw [finrank_span_singleton hv0, hN1]
+
+end S_Submodule_eq_span_singleton_of_card_eq_sq
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_eq_span_singleton_of_card_eq_sq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Submodule.eq_span_singleton_of_card_eq_sq {p : ℕ} [Fact p.Prime] {V : Type*} [AddCommGroup V] [Module (ZMod p) V] (hV : Nat.card V = p ^ 2) (N : Submodule (ZMod p) V) (htop : N ≠ ⊤) {v : V} (hv : v ∈ N) (hv0 : v ≠ 0) : N = Submodule.span (ZMod p) {v} := by p2m_exact_reverting @_root_.P2MW.S_Submodule_eq_span_singleton_of_card_eq_sq.solution
+
+end

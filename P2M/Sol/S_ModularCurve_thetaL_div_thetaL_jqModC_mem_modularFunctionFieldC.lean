@@ -2,10 +2,10 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_QExpansionDiff
-public import Theorems.Thm_ModularCurve_theta_mul
+public import P2M.Sol.S_ModularCurve_theta_mul
 public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_good
 public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-public import Theorems.Thm_IntermediateField_apply_mem_adjoin_simple_of_leibniz_of_isSeparable
+public import P2M.Sol.S_IntermediateField_apply_mem_adjoin_simple_of_leibniz_of_isSeparable
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

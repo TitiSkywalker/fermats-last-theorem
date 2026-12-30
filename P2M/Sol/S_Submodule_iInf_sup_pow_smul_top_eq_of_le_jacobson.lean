@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -28,3 +30,26 @@ theorem solution
       Submodule.range_mkQ] at h1
   rw [Ideal.iInf_pow_smul_eq_bot_of_le_jacobson I hI, Submodule.mem_bot] at hq
   exact (Submodule.Quotient.mk_eq_zero N).mp hq
+
+end S_Submodule_iInf_sup_pow_smul_top_eq_of_le_jacobson
+end P2MW
+end
+
+-- merged from Theorems/Thm_Submodule_iInf_sup_pow_smul_top_eq_of_le_jacobson.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Pointwise
+
+theorem Submodule.iInf_sup_pow_smul_top_eq_of_le_jacobson
+    {R : Type*} [CommRing R] [IsNoetherianRing R] (I : Ideal R) (hI : I ≤ Ideal.jacobson ⊥)
+    {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M] (N : Submodule R M) :
+    ⨅ n : ℕ, N ⊔ I ^ n • (⊤ : Submodule R M) = N := by p2m_exact_reverting @_root_.P2MW.S_Submodule_iInf_sup_pow_smul_top_eq_of_le_jacobson.solution
+
+end

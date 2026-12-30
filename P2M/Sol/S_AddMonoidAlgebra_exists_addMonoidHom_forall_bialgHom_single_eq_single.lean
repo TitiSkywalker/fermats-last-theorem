@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -59,3 +61,24 @@ theorem solution
       rw [← map_mul, AddMonoidAlgebra.single_mul_single, mul_one]
     rw [hM, hM, hM, AddMonoidAlgebra.single_mul_single, mul_one] at hmul
     exact AddMonoidAlgebra.single_left_injective one_ne_zero hmul
+
+end S_AddMonoidAlgebra_exists_addMonoidHom_forall_bialgHom_single_eq_single
+end P2MW
+end
+
+-- merged from Theorems/Thm_AddMonoidAlgebra_exists_addMonoidHom_forall_bialgHom_single_eq_single.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem AddMonoidAlgebra.exists_addMonoidHom_forall_bialgHom_single_eq_single
+    {S : Type} [CommRing S] [IsDomain S] (G : Type) [AddCommGroup G]
+    (f : AddMonoidAlgebra S G →ₐc[S] AddMonoidAlgebra S G) :
+    ∃ M : G →+ G, ∀ g : G, f (AddMonoidAlgebra.single g 1) = AddMonoidAlgebra.single (M g) 1 := by p2m_exact_reverting @_root_.P2MW.S_AddMonoidAlgebra_exists_addMonoidHom_forall_bialgHom_single_eq_single.solution
+
+end

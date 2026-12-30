@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -76,3 +78,25 @@ theorem solution
           exact Ideal.Quotient.eq_zero_iff_mem.mpr (hG ▸ Submodule.subset_span hg)
       rw [hker]
       exact Submodule.fg_span ((G.finite_toSet).image _)
+
+end S_IsLocalRing_moduleFinite_quotient_maximalIdeal_pow_of_residueField_map_surjective
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsLocalRing_moduleFinite_quotient_maximalIdeal_pow_of_residueField_map_surjective.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem IsLocalRing.moduleFinite_quotient_maximalIdeal_pow_of_residueField_map_surjective
+    {R S : Type*} [CommRing R] [CommRing S] [IsNoetherianRing S]
+    [IsLocalRing R] [IsLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
+    (hres : Function.Surjective (IsLocalRing.ResidueField.map (algebraMap R S))) (k : ℕ) :
+    Module.Finite R (S ⧸ IsLocalRing.maximalIdeal S ^ k) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_moduleFinite_quotient_maximalIdeal_pow_of_residueField_map_surjective.solution
+
+end

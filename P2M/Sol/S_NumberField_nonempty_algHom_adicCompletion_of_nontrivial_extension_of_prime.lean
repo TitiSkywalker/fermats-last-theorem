@@ -2,7 +2,7 @@ module
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.NumberTheory.RamificationInertia.Galois
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
-public import Theorems.Thm_Ideal_ncard_primesOver_ramificationIdx_inertiaDeg_trichotomy_of_isGalois_of_finrank_prime
+public import P2M.Sol.S_Ideal_ncard_primesOver_ramificationIdx_inertiaDeg_trichotomy_of_isGalois_of_finrank_prime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AddCommGroup_exists_basis_smul_eq_of_card_torsionBy
+public import P2M.Sol.S_AddCommGroup_exists_basis_smul_eq_of_card_torsionBy
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

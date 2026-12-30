@@ -10,7 +10,7 @@ public import Theorems.Thm_ModularCurve_rationalRankTwoCyclotomic_family
 public import Theorems.Thm_ModularCurve_frobeniusQuadratic_tateModule_jZero
 public import Theorems.Thm_ModularCurve_rep_tateModule_jZero_comm
 public import Theorems.Thm_CuspForm_IsNewform_exists_heckeEigenspace_tateModule_jZero_finrank_eq_two
-public import Theorems.Thm_LinearMap_charpoly_of_finrank_eq_two
+public import P2M.Sol.S_LinearMap_charpoly_of_finrank_eq_two
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Basic

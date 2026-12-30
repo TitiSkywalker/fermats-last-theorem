@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_CurveModel
-public import Theorems.Thm_AlgebraicGeometry_exists_ringHom_functionField_germ_eq_of_base_genericPoint_eq
+public import P2M.Sol.S_AlgebraicGeometry_exists_ringHom_functionField_germ_eq_of_base_genericPoint_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

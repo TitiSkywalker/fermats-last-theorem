@@ -1,6 +1,6 @@
 module
 public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-public import Theorems.Thm_ValuationSubring_forall_aeval_mem_and_inv_mem_of_isRoot_of_isRoot
+public import P2M.Sol.S_ValuationSubring_forall_aeval_mem_and_inv_mem_of_isRoot_of_isRoot
 public import Definitions.Def_ModularCurve_X1
 set_option backward.proofsInPublic true
 set_option Elab.async true

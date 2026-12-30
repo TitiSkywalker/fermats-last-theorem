@@ -1,10 +1,15 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_UpperHalfPlane_denom_eq_of_smul_eq_self
-public import Theorems.Thm_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
-public import Theorems.Thm_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
-public import Theorems.Thm_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq_of_det_eq_one
+public import P2M.Sol.S_UpperHalfPlane_denom_eq_of_smul_eq_self
+public import P2M.Sol.S_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
+public import P2M.Sol.S_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
+public import P2M.Sol.S_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq_of_det_eq_one
 public import Theorems.Thm_ModularCurve_exists_modularForm_peak_sub_le_of_discreteTopology
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.Analysis.Meromorphic.Order
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -744,3 +749,36 @@ theorem solution
       meromorphicOrderAt (fun z : ℂ => g (ofComplex z) / h (ofComplex z)) (τ : ℂ) =
         (((Nat.card (MulAction.stabilizer Γ τ) / 2 : ℕ) : ℤ) : WithTop ℤ)) :=
   ⟨fun τ σ hne => T3aAux.partA hdet hneg hcusp τ σ hne, fun τ => T3aAux.partB hdet hneg hcusp τ⟩
+
+end S_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped MatrixGroups Topology Manifold
+open UpperHalfPlane
+
+theorem ModularCurve.exists_modularForm_separate_and_localParameter_of_discreteTopology
+    (Γ : Subgroup (GL (Fin 2) ℝ))
+    (hdet : ∀ γ ∈ Γ, Matrix.GeneralLinearGroup.det γ = 1)
+    (hneg : -1 ∈ Γ)
+    [hdisc : DiscreteTopology ↥Γ]
+    (hcusp : ∀ c : OnePoint ℝ, ¬ IsCusp c Γ) :
+
+    (∀ τ σ : ℍ, (∀ γ ∈ Γ, γ • τ ≠ σ) →
+      ∃ k : ℤ, 4 ≤ k ∧ Even k ∧ ∃ g h : ModularForm Γ k, g τ * h σ ≠ g σ * h τ) ∧
+
+    (∀ τ : ℍ, ∃ k : ℤ, 4 ≤ k ∧ Even k ∧ ∃ g h : ModularForm Γ k, h τ ≠ 0 ∧
+      meromorphicOrderAt (fun z : ℂ => g (ofComplex z) / h (ofComplex z)) (τ : ℂ) =
+        (((Nat.card (MulAction.stabilizer Γ τ) / 2 : ℕ) : ℤ) : WithTop ℤ)) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-public import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
+public import P2M.Sol.S_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

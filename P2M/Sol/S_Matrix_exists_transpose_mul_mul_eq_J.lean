@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -298,3 +300,22 @@ theorem solution {n : ℕ} (Q : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ)
         rw [h4 _ _ h', if_neg h]
     · rw [hτ2, hτ2, h2]
       simp [Matrix.J]
+
+end S_Matrix_exists_transpose_mul_mul_eq_J
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_exists_transpose_mul_mul_eq_J.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Matrix.exists_transpose_mul_mul_eq_J {n : ℕ} (Q : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ)
+    (hQ : Q.transpose = -Q) (hdet : IsUnit Q.det) :
+    ∃ P : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ, IsUnit P.det ∧
+      P.transpose * Q * P = Matrix.J (Fin n) ℤ := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_transpose_mul_mul_eq_J.solution
+
+end

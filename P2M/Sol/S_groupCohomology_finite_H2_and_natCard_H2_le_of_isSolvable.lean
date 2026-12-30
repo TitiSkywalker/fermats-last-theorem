@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_groupCohomology_finite_H2_and_natCard_H2_le
+public import P2M.Sol.S_groupCohomology_finite_H2_and_natCard_H2_le
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

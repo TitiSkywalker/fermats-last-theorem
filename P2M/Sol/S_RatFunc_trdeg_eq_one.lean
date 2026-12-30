@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -58,3 +60,21 @@ end E87HL
 universe u
 
 theorem solution (K : Type u) [Field K] : Algebra.trdeg K (RatFunc K) = 1 := E87HL.trdeg_ratFunc_eq_one K
+
+end S_RatFunc_trdeg_eq_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_RatFunc_trdeg_eq_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u
+
+theorem RatFunc.trdeg_eq_one (K : Type u) [Field K] : Algebra.trdeg K (RatFunc K) = 1 := by p2m_exact_reverting @_root_.P2MW.S_RatFunc_trdeg_eq_one.solution
+
+end

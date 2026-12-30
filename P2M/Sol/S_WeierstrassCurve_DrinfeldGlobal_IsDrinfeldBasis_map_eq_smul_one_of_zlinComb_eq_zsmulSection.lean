@@ -5,7 +5,7 @@ public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
 public import Definitions.Def_ModularCurve_LevelRelabelling
 public import Theorems.Thm_WeierstrassProjModel_mul_comm_of_isPointsEval
 public import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
-public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

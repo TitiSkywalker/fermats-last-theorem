@@ -8,7 +8,7 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-public import Theorems.Thm_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
+public import P2M.Sol.S_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
 public import Theorems.Thm_WeierstrassProjModel_projModelStrCR_smooth_of_zChartBridge_of_yChartSmooth
 set_option backward.proofsInPublic true
 set_option Elab.async true

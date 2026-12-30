@@ -4,7 +4,7 @@ public import Definitions.Def_AlgebraicCurve_CurveModel
 public import Definitions.Def_AlgebraicCurve_PlacesOf
 public import Definitions.Def_AlgebraicCurve_Correspondence
 public import Definitions.Def_AlgebraicCurve_CechH1PushPull
-public import Theorems.Thm_AlgebraicCurve_germToFunctionField_app_eq_of_fromSpecStalk_comp_eq
+public import P2M.Sol.S_AlgebraicCurve_germToFunctionField_app_eq_of_fromSpecStalk_comp_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

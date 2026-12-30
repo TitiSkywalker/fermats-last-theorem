@@ -1,9 +1,12 @@
 module
+
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
-public import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-public import Theorems.Thm_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure
+public import P2M.Sol.S_AlgHom_liftEquiv_symm_withConv_mul
+public import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+public import P2M.Sol.S_HopfAlgebra_exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -92,3 +95,41 @@ theorem solution
   exact HopfAlgebra.exists_algEquiv_comul_of_etale_of_withConv_equiv_algClosure
     ℚ_[p] (AlgebraicClosure ℚ_[p]) (ℚ_[p] ⊗[ℤ_[p]] Hp) eH' heH'_add heH'_act
     (ℚ_[p] ⊗[ℚ] A) eA' heA'_add heA'_act
+
+end S_HopfAlgebra_exists_algEquiv_baseChange_padic_comul_of_withConv_equiv
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_algEquiv_baseChange_padic_comul_of_withConv_equiv.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped NNReal TensorProduct
+theorem HopfAlgebra.exists_algEquiv_baseChange_padic_comul_of_withConv_equiv
+    (p : ℕ) [Fact p.Prime]
+    (A : Type) [CommRing A] [HopfAlgebra ℚ A]
+    (hAfin : Module.Finite ℚ A) (hAcocomm : Coalgebra.IsCocomm ℚ A)
+    (Hp : Type) [CommRing Hp] [HopfAlgebra ℤ_[p] Hp]
+    (hfin : Module.Finite ℤ_[p] Hp) (hflat : Module.Flat ℤ_[p] Hp)
+    (hcocomm : Coalgebra.IsCocomm ℤ_[p] Hp)
+    {M : Type} [AddCommGroup M]
+    [DistribMulAction (AlgebraicClosure ℚ_[p] ≃ₐ[ℚ_[p]] AlgebraicClosure ℚ_[p]) M]
+    (eHp : WithConv (Hp →ₐ[ℤ_[p]] AlgebraicClosure ℚ_[p]) ≃ M)
+    (heHp_add : ∀ f g, eHp (f * g) = eHp f + eHp g)
+    (heHp_act : ∀ (σ : AlgebraicClosure ℚ_[p] ≃ₐ[ℚ_[p]] AlgebraicClosure ℚ_[p])
+      (f g : WithConv (Hp →ₐ[ℤ_[p]] AlgebraicClosure ℚ_[p])),
+      (∀ x : Hp, g x = σ (f x)) → eHp g = σ • (eHp f))
+    (eAp : WithConv (A →ₐ[ℚ] AlgebraicClosure ℚ_[p]) ≃ M)
+    (heAp_add : ∀ f g, eAp (f * g) = eAp f + eAp g)
+    (heAp_act : ∀ (σ : AlgebraicClosure ℚ_[p] ≃ₐ[ℚ_[p]] AlgebraicClosure ℚ_[p])
+      (f g : WithConv (A →ₐ[ℚ] AlgebraicClosure ℚ_[p])),
+      (∀ a : A, g a = σ (f a)) → eAp g = σ • (eAp f)) :
+    ∃ φ : (ℚ_[p] ⊗[ℚ] A) ≃ₐ[ℚ_[p]] (ℚ_[p] ⊗[ℤ_[p]] Hp),
+      ∀ x, Coalgebra.comul (R := ℚ_[p]) (φ x) =
+        (TensorProduct.map φ.toLinearMap φ.toLinearMap) (Coalgebra.comul (R := ℚ_[p]) x) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_algEquiv_baseChange_padic_comul_of_withConv_equiv.solution
+
+end

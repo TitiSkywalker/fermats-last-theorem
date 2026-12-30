@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -58,3 +60,26 @@ theorem solution
   · exact hcomp.1
   · obtain ⟨w, hw⟩ := hcomp.2 (b z)
     exact ⟨w, hbinj hw⟩
+
+end S_AlgebraicGeometry_isIso_residueFieldMap_of_comp_eq_fromSpecResidueField
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIso_residueFieldMap_of_comp_eq_fromSpecResidueField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.isIso_residueFieldMap_of_comp_eq_fromSpecResidueField
+    {X Y : Scheme.{0}} (f : X ⟶ Y) (y : Y) (u₀ : Spec (Y.residueField y) ⟶ X)
+    (hu₀ : u₀ ≫ f = Y.fromSpecResidueField y) :
+    IsIso (f.residueFieldMap (u₀.base (IsLocalRing.closedPoint (Y.residueField y)))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIso_residueFieldMap_of_comp_eq_fromSpecResidueField.solution
+
+end

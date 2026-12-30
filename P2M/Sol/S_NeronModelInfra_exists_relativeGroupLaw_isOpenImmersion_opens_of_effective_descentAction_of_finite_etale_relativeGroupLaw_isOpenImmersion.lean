@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
 public import Definitions.Def_AlgebraicGeometry_DescentAction
-public import Theorems.Thm_AlgebraicGeometry_IsSeparated_descendsAlong_surjective_inf_flat_inf_quasiCompact
+public import P2M.Sol.S_AlgebraicGeometry_IsSeparated_descendsAlong_surjective_inf_flat_inf_quasiCompact
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

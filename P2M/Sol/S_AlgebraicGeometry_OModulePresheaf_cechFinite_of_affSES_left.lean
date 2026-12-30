@@ -3,7 +3,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.RingTheory.Noetherian.Basic
 public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
 public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
-public import Theorems.Thm_Module_Finite_of_ker_le_range_of_isNoetherianRing
+public import P2M.Sol.S_Module_Finite_of_ker_le_range_of_isNoetherianRing
 public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_AffSES_exists_connectingHom
 set_option backward.proofsInPublic true
 set_option Elab.async true

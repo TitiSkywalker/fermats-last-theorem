@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -9768,3 +9770,26 @@ theorem solution
         + (Ideal.span {(3 : ℤ)}).ramificationIdx' P
           * padicValNat 3 ((Ideal.span {(3 : ℤ)}).ramificationIdx' P) - 1 :=
   gapsw49_t5_wildDifferentUpperBoundSupply_of_pieceIResidual gapsw79_t5_pieceIResidual K P hP
+
+end S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem NumberField.count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three
+    (K : Type) [Field K] [NumberField K] (P : Ideal (NumberField.RingOfIntegers K))
+    (hP : P ∈ IsDedekindDomain.primesOverFinset (Ideal.span {(3 : ℤ)}) (NumberField.RingOfIntegers K)) :
+    (UniqueFactorizationMonoid.normalizedFactors
+        (differentIdeal ℤ (NumberField.RingOfIntegers K))).count P
+      ≤ (Ideal.span {(3 : ℤ)}).ramificationIdx' P
+        + (Ideal.span {(3 : ℤ)}).ramificationIdx' P
+          * padicValNat 3 ((Ideal.span {(3 : ℤ)}).ramificationIdx' P) - 1 := by p2m_exact_reverting @_root_.P2MW.S_NumberField_count_normalizedFactors_differentIdeal_le_of_mem_primesOverFinset_three.solution
+
+end

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_CohCarrier_HeckeData
 public import Theorems.Thm_CohCarrier_HeckeData_finite_ML_and_free_ML
-public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

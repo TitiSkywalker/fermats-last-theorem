@@ -18,7 +18,7 @@ public import Theorems.Thm_RubinSilverberg_rsMember_zero
 public import Theorems.Thm_RubinSilverberg_rsFamilyA_eq_aeval
 public import Theorems.Thm_RubinSilverberg_rsFamilyB_eq_aeval
 public import Definitions.Def_FieldTheory_RatFuncTower
-public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed_light
+public import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed_light
 public import Theorems.Thm_WeierstrassCurve_exists_specializationHom
 set_option backward.proofsInPublic true
 set_option Elab.async true

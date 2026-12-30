@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ExtCitation_LocalLevelResidues
 public import Theorems.Thm_ExtCitation_LocalLevel_mem_Rw_iff_isIntegral
-public import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

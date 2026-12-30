@@ -1,12 +1,14 @@
 module
+
 public import Mathlib
 public import Definitions.Def_JacJ1Iface
 public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
 public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
 public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-public import Theorems.Thm_Algebra_exists_finset_forall_exists_subalgebra_isPushout_of_span_eq_top
-public import Theorems.Thm_Subalgebra_exists_algHom_localizationAway_forall_apply_eq_coe_of_fg
+public import P2M.Sol.S_Algebra_exists_finset_forall_exists_subalgebra_isPushout_of_span_eq_top
+public import P2M.Sol.S_Subalgebra_exists_algHom_localizationAway_forall_apply_eq_coe_of_fg
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -205,3 +207,33 @@ theorem solution
   haveI : Module.Free (Localization.AtPrime 𝔭.asIdeal) C₀ := Module.free_of_flat_of_isLocalRing
   haveI : Nontrivial C₀ := FFD26.nontrivial_of_faithfullyFlat (Localization.AtPrime 𝔭.asIdeal) C₀
   exact FFD26.main 𝔭 C₀
+
+end S_Algebra_exists_not_mem_finite_free_isLocalization_algebraMapSubmonoid_primeCompl_of_finite_of_faithfullyFlat_atPrime
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_exists_not_mem_finite_free_isLocalization_algebraMapSubmonoid_primeCompl_of_finite_of_faithfullyFlat_atPrime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra
+  GoodReductionJacobian AlgebraicGeometry.Polarisation
+
+theorem Algebra.exists_not_mem_finite_free_isLocalization_algebraMapSubmonoid_primeCompl_of_finite_of_faithfullyFlat_atPrime
+    {S : Type} [CommRing S] [IsNoetherianRing S] (𝔭 : PrimeSpectrum S)
+    (C₀ : Type) [CommRing C₀] [Algebra S C₀] [Algebra (Localization.AtPrime 𝔭.asIdeal) C₀]
+    [IsScalarTower S (Localization.AtPrime 𝔭.asIdeal) C₀]
+    (hfin : Module.Finite (Localization.AtPrime 𝔭.asIdeal) C₀) (hff : Module.FaithfullyFlat (Localization.AtPrime 𝔭.asIdeal) C₀) :
+    ∃ (g : S) (_ : g ∉ 𝔭.asIdeal) (C : Type) (_ : CommRing C) (_ : Algebra S C) (_ : Algebra (Localization.Away g) C)
+      (_ : IsScalarTower S (Localization.Away g) C) (_ : Algebra C C₀) (_ : IsScalarTower S C C₀),
+      Module.Finite (Localization.Away g) C ∧ Module.Free (Localization.Away g) C ∧
+      Module.FaithfullyFlat (Localization.Away g) C ∧ Algebra.FinitePresentation (Localization.Away g) C ∧
+      IsLocalization (Algebra.algebraMapSubmonoid C 𝔭.asIdeal.primeCompl) C₀ := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_not_mem_finite_free_isLocalization_algebraMapSubmonoid_primeCompl_of_finite_of_faithfullyFlat_atPrime.solution
+
+end

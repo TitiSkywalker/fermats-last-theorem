@@ -6,8 +6,8 @@ public import Mathlib.NumberTheory.ModularForms.QExpansion
 public import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
 public import Mathlib.Analysis.Complex.TaylorSeries
 public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-public import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-public import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
+public import P2M.Sol.S_ModularCurve_hasSum_qParam_mul_laurent
+public import P2M.Sol.S_ModularCurve_laurent_qParam_coeff_unique
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

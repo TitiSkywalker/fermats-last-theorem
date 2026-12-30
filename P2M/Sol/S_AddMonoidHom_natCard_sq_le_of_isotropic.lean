@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -181,3 +183,26 @@ theorem solution
     (hQ : ∀ n : ℕ, n ≠ 0 → {x : Q | n • x = 0}.encard ≤ n)
     (K : AddSubgroup V) (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) :
     Nat.card K ^ 2 ≤ Nat.card V := IsotropicCard.natCard_sq_le_of_isotropic hQ β hβ K hK
+
+end S_AddMonoidHom_natCard_sq_le_of_isotropic
+end P2MW
+end
+
+-- merged from Theorems/Thm_AddMonoidHom_natCard_sq_le_of_isotropic.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem AddMonoidHom.natCard_sq_le_of_isotropic
+    {V Q : Type*} [AddCommGroup V] [Finite V] [AddCommGroup Q]
+    (β : V →+ V →+ Q) (hβ : ∀ v, β v = 0 → v = 0)
+    (hQ : ∀ n : ℕ, n ≠ 0 → {x : Q | n • x = 0}.encard ≤ n)
+    (K : AddSubgroup V) (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) :
+    Nat.card K ^ 2 ≤ Nat.card V := by p2m_exact_reverting @_root_.P2MW.S_AddMonoidHom_natCard_sq_le_of_isotropic.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_X0
-public import Theorems.Thm_ModularForm_sturm_bound_Gamma0
+public import P2M.Sol.S_ModularForm_sturm_bound_Gamma0
 public import Theorems.Thm_ModularCurve_Gamma0_index
 set_option backward.proofsInPublic true
 set_option Elab.async true

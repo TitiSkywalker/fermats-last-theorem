@@ -1,7 +1,7 @@
 module
-public import Theorems.Thm_fermatLastTheoremFive
-public import Theorems.Thm_fermatLastTheoremSeven
-public import Theorems.Thm_fermatLastTheoremThirteen
+public import P2M.Sol.S_fermatLastTheoremFive
+public import P2M.Sol.S_fermatLastTheoremSeven
+public import P2M.Sol.S_fermatLastTheoremThirteen
 public import Definitions.Def_FLTPrelim_FreyPackage
 public import Definitions.Def_FLTPrelim_GaloisRep
 public import Definitions.Def_FLTPrelim_CofixedLine

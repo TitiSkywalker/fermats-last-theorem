@@ -7,7 +7,7 @@ public import Mathlib.RingTheory.Flat.Stability
 public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.FieldTheory.Galois.Infinite
 public import Mathlib.FieldTheory.PrimitiveElement
-public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
+public import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

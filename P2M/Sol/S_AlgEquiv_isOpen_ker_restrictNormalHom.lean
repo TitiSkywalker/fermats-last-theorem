@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -30,3 +32,22 @@ theorem solution (K L : Type*) [Field K] [Field L] [Algebra K L]
   change algebraMap E L ((σ.restrictNormal E) y) = algebraMap E L ((1 : E ≃ₐ[K] E) y)
   rw [AlgEquiv.one_apply, hc]
   exact hσ _ (AlgHom.mem_fieldRange.mpr ⟨y, rfl⟩)
+
+end S_AlgEquiv_isOpen_ker_restrictNormalHom
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgEquiv_isOpen_ker_restrictNormalHom.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem AlgEquiv.isOpen_ker_restrictNormalHom (K L : Type*) [Field K] [Field L] [Algebra K L]
+    (E : Type*) [Field E] [Algebra K E] [Algebra E L] [IsScalarTower K E L] [Normal K E]
+    [FiniteDimensional K E] :
+    IsOpen ((AlgEquiv.restrictNormalHom (F := K) (K₁ := L) E).ker : Set (L ≃ₐ[K] L)) := by p2m_exact_reverting @_root_.P2MW.S_AlgEquiv_isOpen_ker_restrictNormalHom.solution
+
+end

@@ -1,16 +1,28 @@
 module
+
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.Nakayama
 public import Mathlib.RingTheory.Finiteness.Basic
-public import Theorems.Thm_AlgHom_injective_of_surjective_of_ker_le_map_maximalIdeal
-public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-public import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
-public import Theorems.Thm_MvPowerSeries_algHom_surjective_of_apply_X_eq
+public import P2M.Sol.S_AlgHom_injective_of_surjective_of_ker_le_map_maximalIdeal
+public import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
+public import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
+public import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
+public import P2M.Sol.S_MvPowerSeries_algHom_ext_of_apply_X_mem
+public import P2M.Sol.S_MvPowerSeries_algHom_surjective_of_apply_X_eq
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -455,3 +467,28 @@ theorem solution
           (IsLocalRing.maximalIdeal_le_jacobson _)
       exact subsingleton_of_forall_eq 0 fun y => (Submodule.mem_bot 𝒪).mp (hbot ▸ Submodule.mem_top)
     exact trivial_case
+
+end S_Algebra_exists_presentation_of_residueField
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_exists_presentation_of_residueField.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w x
+theorem Algebra.exists_presentation_of_residueField
+    {𝒪 : Type u} {T : Type w} [CommRing 𝒪] [IsLocalRing 𝒪] [IsNoetherianRing 𝒪]
+    [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪]
+    [CommRing T] [Algebra 𝒪 T] [Module.Finite 𝒪 T] [Module.Free 𝒪 T]
+    (hk : ∃ (n : ℕ) (g : Fin n → MvPowerSeries (Fin n) (IsLocalRing.ResidueField 𝒪)),
+      Nonempty ((MvPowerSeries (Fin n) (IsLocalRing.ResidueField 𝒪) ⧸ Ideal.span (Set.range g)) ≃ₐ[𝒪]
+        (T ⧸ (IsLocalRing.maximalIdeal 𝒪).map (algebraMap 𝒪 T)))) :
+    ∃ (n : ℕ) (f : Fin n → MvPowerSeries (Fin n) 𝒪),
+      Nonempty ((MvPowerSeries (Fin n) 𝒪 ⧸ Ideal.span (Set.range f)) ≃ₐ[𝒪] T) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_presentation_of_residueField.solution
+
+end

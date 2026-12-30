@@ -9,7 +9,7 @@ public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap_eq_evalAt_rest
 public import Theorems.Thm_ModularCurve_isIntegral_jqNModC_all
 public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
 public import Theorems.Thm_ModularCurve_kroneckerCongruence
-public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

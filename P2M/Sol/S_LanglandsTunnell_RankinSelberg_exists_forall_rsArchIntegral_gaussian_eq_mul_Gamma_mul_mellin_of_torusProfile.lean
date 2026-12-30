@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 public import Mathlib.Analysis.MellinTransform
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Theorems.Thm_LanglandsTunnell_Converse_exists_const_rsArchIntegral_eq_mul_integral_diagonal
-public import Theorems.Thm_MeasureTheory_analyticOnNhd_integral_mul_abs_cpow_sub_two_of_forall_integrable
+public import P2M.Sol.S_MeasureTheory_analyticOnNhd_integral_mul_abs_cpow_sub_two_of_forall_integrable
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

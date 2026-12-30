@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_Complex_hasSum_one_div_add_one_sub_one_div_add_eq_digamma_add_eulerMascheroniConstant
+public import P2M.Sol.S_Complex_hasSum_one_div_add_one_sub_one_div_add_eq_digamma_add_eulerMascheroniConstant
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

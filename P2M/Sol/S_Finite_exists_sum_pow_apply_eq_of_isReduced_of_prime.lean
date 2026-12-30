@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -285,3 +287,26 @@ theorem solution
     (c : R) (hτc : τ c = c) :
     ∃ u : R, ∑ i ∈ Finset.range ℓ, (τ ^ i) u = c :=
   ResidualTrace.exists_sum_pow_apply_eq_of_isReduced τ ℓ hℓ hτℓ hmax c hτc
+
+end S_Finite_exists_sum_pow_apply_eq_of_isReduced_of_prime
+end P2MW
+end
+
+-- merged from Theorems/Thm_Finite_exists_sum_pow_apply_eq_of_isReduced_of_prime.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Finite.exists_sum_pow_apply_eq_of_isReduced_of_prime
+    {R : Type*} [CommRing R] [Finite R] [IsReduced R]
+    (τ : R ≃+* R) (ℓ : ℕ) (hℓ : ℓ.Prime) (hτℓ : τ ^ ℓ = 1)
+    (hmax : ∀ m : Ideal R, m.IsMaximal → (∀ x ∈ m, τ x ∈ m) → ∃ x, τ x - x ∉ m)
+    (c : R) (hτc : τ c = c) :
+    ∃ u : R, ∑ i ∈ Finset.range ℓ, (τ ^ i) u = c := by p2m_exact_reverting @_root_.P2MW.S_Finite_exists_sum_pow_apply_eq_of_isReduced_of_prime.solution
+
+end

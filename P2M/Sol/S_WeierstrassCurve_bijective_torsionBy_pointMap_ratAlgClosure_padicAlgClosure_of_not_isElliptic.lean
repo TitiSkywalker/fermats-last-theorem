@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
-public import Theorems.Thm_WeierstrassCurve_Affine_Point_isIntegral_of_smul_eq_zero_of_not_isElliptic
+public import P2M.Sol.S_WeierstrassCurve_Affine_Point_isIntegral_of_smul_eq_zero_of_not_isElliptic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

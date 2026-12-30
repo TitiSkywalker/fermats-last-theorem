@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
-public import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
+public import P2M.Sol.S_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

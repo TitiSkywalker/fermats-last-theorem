@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_GaloisRep_CompletionBridge
 public import Theorems.Thm_PadicAlgCl_fixingSubgroup_adjoin_rootsOfUnity_coprime
-public import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+public import P2M.Sol.S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

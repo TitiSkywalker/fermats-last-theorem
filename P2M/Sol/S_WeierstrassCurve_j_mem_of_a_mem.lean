@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -36,3 +38,21 @@ theorem solution {F : Type*} [Field F] {S : Type*} [SetLike S F] [SubfieldClass 
   refine mul_mem ?_ (pow_mem hc₄ 3)
   rw [Units.val_inv_eq_inv_val, WeierstrassCurve.coe_Δ']
   exact inv_mem hΔ
+
+end S_WeierstrassCurve_j_mem_of_a_mem
+end P2MW
+end
+
+-- merged from Theorems/Thm_WeierstrassCurve_j_mem_of_a_mem.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem WeierstrassCurve.j_mem_of_a_mem {F : Type*} [Field F] {S : Type*} [SetLike S F] [SubfieldClass S F]
+    (W : WeierstrassCurve F) [W.IsElliptic] (K : S)
+    (h₁ : W.a₁ ∈ K) (h₂ : W.a₂ ∈ K) (h₃ : W.a₃ ∈ K) (h₄ : W.a₄ ∈ K) (h₆ : W.a₆ ∈ K) : W.j ∈ K := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_j_mem_of_a_mem.solution
+
+end

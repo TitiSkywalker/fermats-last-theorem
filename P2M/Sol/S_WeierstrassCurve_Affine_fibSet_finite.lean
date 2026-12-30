@@ -4,7 +4,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Definitions.Def_EllipticCurve_WeilPairingFun
-public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

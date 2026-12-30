@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
 public import Theorems.Thm_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois_infinite
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -98,3 +101,27 @@ theorem solution
     (A.decompositionSubgroup E).map (AlgEquiv.restrictNormalHom L) =
       (A.comap (algebraMap L F)).decompositionSubgroup E :=
   ValuationSubring.RestrictBrick.map_restrictNormalHom_decompositionSubgroup_eq L A
+
+end S_ValuationSubring_map_restrictNormalHom_decompositionSubgroup_eq
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_map_restrictNormalHom_decompositionSubgroup_eq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Pointwise
+
+theorem ValuationSubring.map_restrictNormalHom_decompositionSubgroup_eq
+    {E F : Type*} [Field E] [Field F] [Algebra E F] [IsGalois E F]
+    (L : IntermediateField E F) [Normal E L] (A : ValuationSubring F) :
+    (A.decompositionSubgroup E).map (AlgEquiv.restrictNormalHom L) =
+      (A.comap (algebraMap L F)).decompositionSubgroup E := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_map_restrictNormalHom_decompositionSubgroup_eq.solution
+
+end

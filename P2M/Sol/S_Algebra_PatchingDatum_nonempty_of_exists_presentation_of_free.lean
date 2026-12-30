@@ -4,9 +4,9 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import Mathlib.Algebra.Ring.GeomSum
-public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-public import Theorems.Thm_MvPowerSeries_exists_coords_of_quotient_span_finite_free
+public import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
+public import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
+public import P2M.Sol.S_MvPowerSeries_exists_coords_of_quotient_span_finite_free
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

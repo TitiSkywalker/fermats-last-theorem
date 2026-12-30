@@ -1,9 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_HasseInvariant
-public import Theorems.Thm_LaurentSeries_derivative_mul
-public import Theorems.Thm_LaurentSeries_coeff_neg_one_inv_mul_derivative
-public import Theorems.Thm_LaurentSeries_coeff_neg_one_mul_inv_pow_uniformizer
+public import P2M.Sol.S_LaurentSeries_derivative_mul
+public import P2M.Sol.S_LaurentSeries_coeff_neg_one_inv_mul_derivative
+public import P2M.Sol.S_LaurentSeries_coeff_neg_one_mul_inv_pow_uniformizer
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

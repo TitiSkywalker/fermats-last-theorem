@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_JacJ1Iface
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_grpObj_schemeKer_eq
-public import Theorems.Thm_AlgebraicGeometry_exists_hopfAlgebra_flat_of_grpObj_over_spec
+public import P2M.Sol.S_AlgebraicGeometry_exists_hopfAlgebra_flat_of_grpObj_over_spec
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

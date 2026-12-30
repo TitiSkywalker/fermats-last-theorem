@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin
+public import P2M.Sol.S_MvPowerSeries_isNoetherianRing_fin
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -247,3 +250,24 @@ theorem solution
         (LinearMap.ker (Fintype.linearCombination (MvPowerSeries (Fin 2) κ) f))), r + 1 = m := by
   obtain ⟨r, ⟨e⟩⟩ := exists_basis_of_saturated _ (saturated_ker f)
   exact ⟨r, e, card_add_one_eq f hf e⟩
+
+end S_MvPowerSeries_exists_basis_ker_linearCombination_of_ne_zero
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPowerSeries_exists_basis_ker_linearCombination_of_ne_zero.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem MvPowerSeries.exists_basis_ker_linearCombination_of_ne_zero
+    {κ : Type} [Field κ] {m : ℕ} (f : Fin m → MvPowerSeries (Fin 2) κ) (hf : f ≠ 0) :
+    ∃ (r : ℕ) (e : Module.Basis (Fin r) (MvPowerSeries (Fin 2) κ)
+        (LinearMap.ker (Fintype.linearCombination (MvPowerSeries (Fin 2) κ) f))), r + 1 = m := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_exists_basis_ker_linearCombination_of_ne_zero.solution
+
+end

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_Mathlib_RightActionInstances
 public import Theorems.Thm_Algebra_TensorProduct_map_norm_eq_norm_map_of_rightAlgebra
-public import Theorems.Thm_Algebra_TensorProduct_bijective_productMap_pi_comp_of_isGalois
+public import P2M.Sol.S_Algebra_TensorProduct_bijective_productMap_pi_comp_of_isGalois
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

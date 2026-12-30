@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -171,3 +173,29 @@ theorem solution
   ext1
   change χ.toRingHom.comp ψ.hom = algebraMap K K'
   exact χ.comp_algebraMap
+
+end S_AlgebraicGeometry_exists_isSeparable_specMap_comp_eq_of_smooth_of_nonempty
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isSeparable_specMap_comp_eq_of_smooth_of_nonempty.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.exists_isSeparable_specMap_comp_eq_of_smooth_of_nonempty
+    (K : Type u) [Field K] {V : Scheme.{u}} (g : V ⟶ Spec (CommRingCat.of K)) [Smooth g] [Nonempty V] :
+    ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : FiniteDimensional K K')
+      (_ : Algebra.IsSeparable K K') (P : Spec (CommRingCat.of K') ⟶ V),
+      P ≫ g = Spec.map (CommRingCat.ofHom (algebraMap K K')) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isSeparable_specMap_comp_eq_of_smooth_of_nonempty.solution
+
+end

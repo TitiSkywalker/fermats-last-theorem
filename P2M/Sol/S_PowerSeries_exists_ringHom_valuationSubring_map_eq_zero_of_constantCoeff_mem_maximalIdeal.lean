@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -195,3 +197,35 @@ theorem solution
     rw [hφ, hφ, hψX, hr, Algebra.adjoin_singleton_eq_range_aeval]
     exact ⟨r, rfl⟩
   · exact Subtype.ext (by rw [hφ, hψF]; rfl)
+
+end S_PowerSeries_exists_ringHom_valuationSubring_map_eq_zero_of_constantCoeff_mem_maximalIdeal
+end P2MW
+end
+
+-- merged from Theorems/Thm_PowerSeries_exists_ringHom_valuationSubring_map_eq_zero_of_constantCoeff_mem_maximalIdeal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem PowerSeries.exists_ringHom_valuationSubring_map_eq_zero_of_constantCoeff_mem_maximalIdeal
+    {A : Type*} [CommRing A] [IsLocalRing A] [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    (F : PowerSeries A) (hF₀ : PowerSeries.constantCoeff F ∈ IsLocalRing.maximalIdeal A)
+    (hF : PowerSeries.map (IsLocalRing.residue A) F ≠ 0)
+    {Ω : Type*} [Field Ω] [IsAlgClosed Ω] [Algebra A Ω] (V : ValuationSubring Ω)
+    (hAV : ∀ a : A, algebraMap A Ω a ∈ V)
+    (hdom : ∀ a ∈ IsLocalRing.maximalIdeal A, algebraMap A Ω a ∈ V.nonunits) :
+    ∃ φ : PowerSeries A →+* V,
+      (∀ a : A, (φ (PowerSeries.C a) : Ω) = algebraMap A Ω a) ∧
+      φ PowerSeries.X ∈ IsLocalRing.maximalIdeal V ∧
+      (∀ G : PowerSeries A, PowerSeries.constantCoeff G ∈ IsLocalRing.maximalIdeal A →
+        φ G ∈ IsLocalRing.maximalIdeal V) ∧
+      (∀ G : PowerSeries A, IsLocalRing.residue V (φ G) =
+        IsLocalRing.residue V (φ (PowerSeries.C (PowerSeries.constantCoeff G)))) ∧
+      IsIntegral A (φ PowerSeries.X : Ω) ∧
+      (∀ G : PowerSeries A, (φ G : Ω) ∈ Algebra.adjoin A {(φ PowerSeries.X : Ω)}) ∧
+      φ F = 0 := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_exists_ringHom_valuationSubring_map_eq_zero_of_constantCoeff_mem_maximalIdeal.solution
+
+end

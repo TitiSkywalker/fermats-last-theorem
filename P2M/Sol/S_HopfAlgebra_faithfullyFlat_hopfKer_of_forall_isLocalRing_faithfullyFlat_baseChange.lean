@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_HopfAlgebra_HopfKer
 public import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
-public import Theorems.Thm_Module_FaithfullyFlat_of_forall_isMaximal_exists_flat_algebra
+public import P2M.Sol.S_Module_FaithfullyFlat_of_forall_isMaximal_exists_flat_algebra
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

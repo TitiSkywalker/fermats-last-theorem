@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_Residual
-public import Theorems.Thm_MonoidHom_isOpen_ker_of_cycloCharSpec
+public import P2M.Sol.S_MonoidHom_isOpen_ker_of_cycloCharSpec
 public import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
 public import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_of_isOpen
 set_option backward.proofsInPublic true

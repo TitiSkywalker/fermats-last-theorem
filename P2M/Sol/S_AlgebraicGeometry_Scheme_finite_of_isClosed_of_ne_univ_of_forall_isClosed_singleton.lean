@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -33,3 +35,28 @@ theorem solution
   have ht1 : t = {z} := by rw [← hz.def, (hdim z hzne).closure_eq]
   rw [ht1]
   exact Set.finite_singleton z
+
+end S_AlgebraicGeometry_Scheme_finite_of_isClosed_of_ne_univ_of_forall_isClosed_singleton
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_finite_of_isClosed_of_ne_univ_of_forall_isClosed_singleton.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry TopologicalSpace
+
+theorem AlgebraicGeometry.Scheme.finite_of_isClosed_of_ne_univ_of_forall_isClosed_singleton
+    {X : Scheme.{u}} [IsIntegral X] [NoetherianSpace X]
+    (hdim : ∀ x : X, x ≠ genericPoint X → IsClosed ({x} : Set X)) :
+    ∀ Z : Set X, IsClosed Z → Z ≠ Set.univ → Z.Finite := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_finite_of_isClosed_of_ne_univ_of_forall_isClosed_singleton.solution
+
+end

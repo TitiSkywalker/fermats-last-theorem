@@ -9,7 +9,7 @@ public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
 public import Definitions.Def_NumberField_IdeleBox
 public import Definitions.Def_RatIdele_Normalizer
 public import Definitions.Def_HeckeCharacter_FiniteOrder
-public import Definitions.Def_NumberField_InfiniteAdeleRing_BaseChangeData
+public import Definitions.Def_NumberField_Extension
 public import Definitions.Def_M4aHerbrand_ArchSemilocal
 public import Definitions.Def_M4aHerbrand_AdeleBaseChange
 public import Definitions.Def_M4aHerbrand_GenuineDescent

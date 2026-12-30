@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+public import P2M.Sol.S_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -109,3 +112,26 @@ theorem solution
       show B (e, ρ) - B (e, -ρ) = (2 * ρ) • (((1 : ℝ) / 2) • ∫ t in (0 : ℝ)..1, W ((e, ρ).1, t * (e, ρ).2))
       rw [show (fun t : ℝ => W ((e, ρ).1, t * (e, ρ).2)) = fun t => W (e, t * ρ) from rfl, hsub, hFTC, smul_smul, smul_smul]
       rw [show (2 * ρ) * (1 / 2) * ρ⁻¹ = 1 by field_simp, one_smul]
+
+end S_exists_contDiff_even_sub_comp_neg_eq_two_mul_smul
+end P2MW
+end
+
+-- merged from Theorems/Thm_exists_contDiff_even_sub_comp_neg_eq_two_mul_smul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem exists_contDiff_even_sub_comp_neg_eq_two_mul_smul
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    (B : E × ℝ → F) (hB : ContDiff ℝ (⊤ : ℕ∞) B) :
+    ∃ Q : E × ℝ → F, ContDiff ℝ (⊤ : ℕ∞) Q ∧ (∀ (e : E) (ρ : ℝ), Q (e, -ρ) = Q (e, ρ)) ∧
+      ∀ (e : E) (ρ : ℝ), B (e, ρ) - B (e, -ρ) = (2 * ρ) • Q (e, ρ) := by p2m_exact_reverting @_root_.P2MW.S_exists_contDiff_even_sub_comp_neg_eq_two_mul_smul.solution
+
+end

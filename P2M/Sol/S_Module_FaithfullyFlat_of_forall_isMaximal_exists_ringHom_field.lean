@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -44,3 +46,27 @@ theorem solution
       ∃ (K : Type w) (_ : Field K) (ψ : S →+* K), m ≤ RingHom.ker (ψ.comp (algebraMap B S))) :
     Module.FaithfullyFlat B S :=
   KatzDescFF.faithfullyFlat_of_exists_ringHom_field' h
+
+end S_Module_FaithfullyFlat_of_forall_isMaximal_exists_ringHom_field
+end P2MW
+end
+
+-- merged from Theorems/Thm_Module_FaithfullyFlat_of_forall_isMaximal_exists_ringHom_field.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v w
+
+theorem Module.FaithfullyFlat.of_forall_isMaximal_exists_ringHom_field
+    {B : Type u} {S : Type v} [CommRing B] [CommRing S] [Algebra B S] [Module.Flat B S]
+    (h : ∀ m : Ideal B, m.IsMaximal →
+      ∃ (K : Type w) (_ : Field K) (ψ : S →+* K), m ≤ RingHom.ker (ψ.comp (algebraMap B S))) :
+    Module.FaithfullyFlat B S := by p2m_exact_reverting @_root_.P2MW.S_Module_FaithfullyFlat_of_forall_isMaximal_exists_ringHom_field.solution
+
+end

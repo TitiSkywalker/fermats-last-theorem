@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_MvFormalGroup_NegV2
 public import Definitions.Def_MvFormalGroup_TwoCocycle
 public import Definitions.Def_FormalGroup_NSeries
-public import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
+public import P2M.Sol.S_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
 import all Mathlib.RingTheory.MvPowerSeries.Rename
 
 set_option backward.proofsInPublic true

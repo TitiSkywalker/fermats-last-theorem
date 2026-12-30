@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_CuspForm_HeckeAlgebra
-public import Theorems.Thm_CuspForm_eq_zero_of_odd_gamma0
+public import P2M.Sol.S_CuspForm_eq_zero_of_odd_gamma0
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

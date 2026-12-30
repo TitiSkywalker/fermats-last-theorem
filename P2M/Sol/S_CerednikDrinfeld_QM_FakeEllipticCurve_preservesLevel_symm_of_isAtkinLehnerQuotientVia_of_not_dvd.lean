@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMRigidification
 public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-public import Theorems.Thm_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_eq
+public import P2M.Sol.S_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_FullLevelJacobian
-public import Theorems.Thm_ModularCurve_exists_qExpansion_slash_coeff_eq_and_eq_apply_of_gamma_of_even
-public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import P2M.Sol.S_ModularCurve_exists_qExpansion_slash_coeff_eq_and_eq_apply_of_gamma_of_even
+public import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

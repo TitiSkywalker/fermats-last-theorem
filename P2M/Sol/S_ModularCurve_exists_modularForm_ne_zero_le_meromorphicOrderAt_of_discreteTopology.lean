@@ -1,6 +1,11 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology
+public import P2M.Sol.S_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.Analysis.Meromorphic.Order
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -215,3 +220,32 @@ theorem solution
       _ ≤ ∑ σ ∈ S, meromorphicOrderAt ((fun z : ℂ => gf σ (ofComplex z)) ^ (n σ)) (τ : ℂ) :=
           Finset.single_le_sum hterm hτS
       _ ≤ _ := le_add_of_nonneg_left (hhan UpperHalfPlane.I τ).meromorphicOrderAt_nonneg
+
+end
+end S_ModularCurve_exists_modularForm_ne_zero_le_meromorphicOrderAt_of_discreteTopology
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularCurve_exists_modularForm_ne_zero_le_meromorphicOrderAt_of_discreteTopology.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped MatrixGroups Topology Manifold
+open UpperHalfPlane
+
+theorem ModularCurve.exists_modularForm_ne_zero_le_meromorphicOrderAt_of_discreteTopology
+    (Γ : Subgroup (GL (Fin 2) ℝ))
+    (hdet : ∀ γ ∈ Γ, Matrix.GeneralLinearGroup.det γ = 1)
+    [hdisc : DiscreteTopology ↥Γ]
+    (hcusp : ∀ c : OnePoint ℝ, ¬ IsCusp c Γ)
+    (S : Finset ℍ) (n : ℍ → ℕ) :
+    ∃ k : ℤ, 4 ≤ k ∧ Even k ∧ ∃ P : ModularForm Γ k, (P : ℍ → ℂ) ≠ 0 ∧
+      ∀ τ ∈ S, ((n τ : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (fun z : ℂ => P (ofComplex z)) (τ : ℂ) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_exists_modularForm_ne_zero_le_meromorphicOrderAt_of_discreteTopology.solution
+
+end

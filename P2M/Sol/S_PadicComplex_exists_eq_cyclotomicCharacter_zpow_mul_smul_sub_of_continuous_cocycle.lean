@@ -1,13 +1,16 @@
 module
+
 public import Mathlib
 public import Definitions.Def_PadicComplex_GaloisAction
 public import Definitions.Def_PadicComplex_TateTrace
 public import Definitions.Def_PadicAlgCl_CyclotomicTower
 public import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
 public import Theorems.Thm_PadicComplex_exists_isTateTrace_cyclotomicTower
-public import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
+public import P2M.Sol.S_PadicComplex_forall_smul_eq_self_iff_mem_closure
 public import Theorems.Thm_PadicComplex_bijOn_towerClosure_smul_sub_mul_of_isTateTrace
 public import Theorems.Thm_PadicComplex_exists_eq_smul_sub_of_continuous_cocycle_fixingSubgroup_sup_cyclotomicTower
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -1002,3 +1005,33 @@ theorem solution
 
 end
 p2m_reactivate "P2MW.S_PadicComplex_exists_eq_cyclotomicCharacter_zpow_mul_smul_sub_of_continuous_cocycle.TT2.XF P2MW.S_PadicComplex_exists_eq_cyclotomicCharacter_zpow_mul_smul_sub_of_continuous_cocycle.TT2"
+
+end S_PadicComplex_exists_eq_cyclotomicCharacter_zpow_mul_smul_sub_of_continuous_cocycle
+end P2MW
+end
+
+-- merged from Theorems/Thm_PadicComplex_exists_eq_cyclotomicCharacter_zpow_mul_smul_sub_of_continuous_cocycle.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem PadicComplex.exists_eq_cyclotomicCharacter_zpow_mul_smul_sub_of_continuous_cocycle
+    (p : ℕ) [Fact p.Prime] (K : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] K]
+    (k : ℤ) (hk : k ≠ 0) (c : K.fixingSubgroup → ℂ_[p]) (hc : Continuous c)
+    (hcocycle : ∀ σ τ : K.fixingSubgroup,
+      c (σ * τ) = c σ + (algebraMap ℚ_[p] ℂ_[p]
+        (((cyclotomicCharacter (PadicAlgCl p) p
+            (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p).toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p])) ^ k *
+          ((σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) • c τ)) :
+    ∃ b : ℂ_[p], ∀ σ : K.fixingSubgroup,
+      c σ = (algebraMap ℚ_[p] ℂ_[p]
+        (((cyclotomicCharacter (PadicAlgCl p) p
+            (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p).toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p])) ^ k *
+          ((σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) • b) - b := by p2m_exact_reverting @_root_.P2MW.S_PadicComplex_exists_eq_cyclotomicCharacter_zpow_mul_smul_sub_of_continuous_cocycle.solution
+
+end

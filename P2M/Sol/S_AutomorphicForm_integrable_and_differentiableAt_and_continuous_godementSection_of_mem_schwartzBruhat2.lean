@@ -3,7 +3,7 @@ public import Definitions.Def_AutomorphicForm_GodementSection
 public import Theorems.Thm_NumberField_TateGlobal_integrable_zetaIntegrand
 public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
 public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

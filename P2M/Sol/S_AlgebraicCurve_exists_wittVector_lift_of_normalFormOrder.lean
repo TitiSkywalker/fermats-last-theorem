@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_AlgebraicCurve_exists_lift_normalForm_structureConstants_of_smallExtension
+public import P2M.Sol.S_AlgebraicCurve_exists_lift_normalForm_structureConstants_of_smallExtension
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

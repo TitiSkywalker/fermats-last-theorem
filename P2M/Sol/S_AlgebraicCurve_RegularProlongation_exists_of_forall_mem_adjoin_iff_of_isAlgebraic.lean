@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_RegularProlongation
-public import Theorems.Thm_ValuationSubring_exists_smul_mem_of_transcendental_residue
+public import P2M.Sol.S_ValuationSubring_exists_smul_mem_of_transcendental_residue
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

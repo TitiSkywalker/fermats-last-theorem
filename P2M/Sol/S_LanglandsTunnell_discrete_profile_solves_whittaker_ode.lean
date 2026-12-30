@@ -1,9 +1,11 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.Complex.RealDeriv
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -96,3 +98,29 @@ theorem solution (n : ℕ) (k : ℝ) (ν : ℂ) (hk : k = n + 1)
   have h := congrArg (fun r : ℝ => (r : ℂ)) (wProf_ode n hy)
   push_cast at h ⊢
   linear_combination h
+
+end S_LanglandsTunnell_discrete_profile_solves_whittaker_ode
+end P2MW
+end
+
+-- merged from Theorems/Thm_LanglandsTunnell_discrete_profile_solves_whittaker_ode.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Real
+
+theorem LanglandsTunnell.discrete_profile_solves_whittaker_ode (n : ℕ) (k : ℝ) (ν : ℂ) (hk : k = n + 1)
+    (hν : ν = (n : ℂ) / 2) (f : ℝ → ℂ)
+    (hf : ∀ y : ℝ, f y = ((y ^ (1 / 2 : ℝ) * (2 * y ^ ((n : ℝ) / 2) * Real.exp (-(2 * π * y))) : ℝ) : ℂ)) :
+    DifferentiableOn ℝ f (Set.Ioi 0) ∧ DifferentiableOn ℝ (deriv f) (Set.Ioi 0) ∧
+      ∀ y : ℝ, 0 < y →
+        (y : ℂ) ^ 2 * deriv (deriv f) y
+            + (1 / 4 - ν ^ 2 + 2 * (π : ℂ) * (k : ℂ) * (y : ℂ) - 4 * (π : ℂ) ^ 2 * (y : ℂ) ^ 2) * f y = 0 := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_discrete_profile_solves_whittaker_ode.solution
+
+end

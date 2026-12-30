@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -68,3 +70,27 @@ theorem solution
     show V.ι v ∈ X.basicOpen r
     rw [Scheme.Opens.ι_apply]
     exact (key v.1 r).mp (fun h => hr (Set.mem_biUnion (Finset.mem_coe.mpr (hF.mem_toFinset.mpr hv)) h))
+
+end S_AlgebraicGeometry_exists_isAffineOpen_subset_of_finite_of_isAffine
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isAffineOpen_subset_of_finite_of_isAffine.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_isAffineOpen_subset_of_finite_of_isAffine
+    {X : Scheme.{u}} [IsAffine X] (V : X.Opens) (F : Set V.toScheme) (hF : F.Finite) :
+    ∃ W : (V.toScheme).Opens, IsAffineOpen W ∧ F ⊆ (W : Set V.toScheme) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isAffineOpen_subset_of_finite_of_isAffine.solution
+
+end

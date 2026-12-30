@@ -1,6 +1,12 @@
 module
+
 public import Mathlib
 public import P2M.Util
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.RingTheory.LocalRing.Basic
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -32,3 +38,23 @@ theorem solution {n : Type*} [Fintype n] [DecidableEq n] {A : Type*} [CommRing A
   rw [← ha, Matrix.scalar_apply]
   ext i j
   simp [Matrix.one_apply, Matrix.diagonal_apply, Matrix.smul_apply]
+
+end S_Matrix_exists_eq_smul_one_of_commute_of_span_eq_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_Matrix_exists_eq_smul_one_of_commute_of_span_eq_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem Matrix.exists_eq_smul_one_of_commute_of_span_eq_top
+    {n : Type*} [Fintype n] [DecidableEq n] {A : Type*} [CommRing A]
+    {S : Set (Matrix n n A)} (hS : Submodule.span A S = ⊤)
+    (M : Matrix n n A) (hM : ∀ X ∈ S, X * M = M * X) :
+    ∃ a : A, M = a • 1 := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_eq_smul_one_of_commute_of_span_eq_top.solution
+
+end

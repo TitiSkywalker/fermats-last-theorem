@@ -14,7 +14,7 @@ public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
 public import Definitions.Def_ModularCurve_WeierstrassH1Pow
 public import Theorems.Thm_ModularCurve_FullLevel_Diamond_isIntegral_adjoin_j0_levelModuliPackageAbs_rigidDataH1Pow
-public import Theorems.Thm_ringKrullDim_le_of_ringHom_isIntegral
+public import P2M.Sol.S_ringKrullDim_le_of_ringHom_isIntegral
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -13,7 +13,7 @@ public import Definitions.Def_AutomorphicForm_TruncationOperator
 public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
 public import Definitions.Def_NumberField_AdelicHeight
 public import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
 set_option backward.proofsInPublic true
 set_option Elab.async true

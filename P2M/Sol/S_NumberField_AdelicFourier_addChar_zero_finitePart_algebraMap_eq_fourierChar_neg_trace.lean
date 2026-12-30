@@ -4,7 +4,7 @@ public import Definitions.Def_NumberField_AdelicBox
 public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 public import Mathlib.NumberTheory.NumberField.Discriminant.Different
 public import Mathlib.Algebra.Module.ZLattice.Covolume
-public import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
+public import P2M.Sol.S_NumberField_mixedEmbedding_trace_mixedEmbedding
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

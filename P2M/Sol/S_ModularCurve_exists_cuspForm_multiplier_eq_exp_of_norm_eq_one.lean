@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_PeriodLattice
 public import Definitions.Def_ModularCurve_PeriodMap
-public import Theorems.Thm_ModularCurve_exists_addMonoidHom_exp_eq_of_norm_eq_one_of_trace_sq_le_four
+public import P2M.Sol.S_ModularCurve_exists_addMonoidHom_exp_eq_of_norm_eq_one_of_trace_sq_le_four
 public import Theorems.Thm_ModularCurve_finrank_parabolicHoms_le_two_mul_finrank_cuspForm
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -7,7 +7,7 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.Algebra.Polynomial.Roots
 public import Theorems.Thm_CuspForm_IsNewform_qCoeff_eq_zero_and_sq_eq_one_and_not_residual_zero_of_mem_roots_of_ne
-public import Theorems.Thm_IsDiscreteValuationRing_eq_of_monic_aeval_eq_zero_map_residue_eq_pow
+public import P2M.Sol.S_IsDiscreteValuationRing_eq_of_monic_aeval_eq_zero_map_residue_eq_pow
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

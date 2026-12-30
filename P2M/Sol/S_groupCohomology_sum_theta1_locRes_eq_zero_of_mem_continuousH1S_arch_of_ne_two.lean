@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_GroupCohomology_ContinuousUnramified
 public import Definitions.Def_GroupCohomology_ContinuousDuality
 public import Definitions.Def_GroupCohomology_LocalInvariant
-public import Theorems.Thm_groupCohomology_subsingleton_H1_of_isUnit_card
+public import P2M.Sol.S_groupCohomology_subsingleton_H1_of_isUnit_card
 public import Theorems.Thm_groupCohomology_sum_theta1_locRes_eq_zero_of_mem_continuousH1S_of_ne_two
 set_option backward.proofsInPublic true
 set_option Elab.async true

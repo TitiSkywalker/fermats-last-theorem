@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_MazurPrincipleCore
 public import Definitions.Def_GaloisRep_FrobeniusPowerDense
-public import Theorems.Thm_Representation_exists_trace_ne_one_add_det_of_irreducible
+public import P2M.Sol.S_Representation_exists_trace_ne_one_add_det_of_irreducible
 public import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
 set_option backward.proofsInPublic true
 set_option Elab.async true

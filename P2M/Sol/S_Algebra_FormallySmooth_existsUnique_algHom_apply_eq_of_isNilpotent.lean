@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -334,3 +336,28 @@ theorem solution
   obtain ⟨φ, hφI, hφx⟩ := exists_of_isNilpotent hx hgen hind J hJ c hc
   refine ⟨φ, ⟨hφI, hφx⟩, fun φ' hφ' => ?_⟩
   exact (eq_of_isNilpotent hx hgen J hφI hφ'.1 (fun i => (hφx i).trans (hφ'.2 i).symm) hJ).symm
+
+end S_Algebra_FormallySmooth_existsUnique_algHom_apply_eq_of_isNilpotent
+end P2MW
+end
+
+-- merged from Theorems/Thm_Algebra_FormallySmooth_existsUnique_algHom_apply_eq_of_isNilpotent.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w
+
+theorem Algebra.FormallySmooth.existsUnique_algHom_apply_eq_of_isNilpotent
+    {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A] [Algebra.FormallySmooth R A]
+    (e : A →ₐ[R] R) {g : ℕ} (x : Fin g → A) (hx : ∀ i, e (x i) = 0)
+    (hgen : RingHom.ker e ≤ Ideal.span (Set.range x) ⊔ RingHom.ker e ^ 2)
+    (hind : ∀ c : Fin g → R, (∑ i, c i • x i) ∈ RingHom.ker e ^ 2 → c = 0)
+    {C : Type w} [CommRing C] [Algebra R C] (J : Ideal C) (hJ : IsNilpotent J)
+    (c : Fin g → C) (hc : ∀ i, c i ∈ J) :
+    ∃! φ : A →ₐ[R] C, (∀ a : A, e a = 0 → φ a ∈ J) ∧ ∀ i, φ (x i) = c i := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallySmooth_existsUnique_algHom_apply_eq_of_isNilpotent.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GroupCohomology_CyclicCarry
-public import Theorems.Thm_groupCohomology_exists_natCard_H2_eq_and_span_eq_top_of_map_res_inf_smul_eq_zero
+public import P2M.Sol.S_groupCohomology_exists_natCard_H2_eq_and_span_eq_top_of_map_res_inf_smul_eq_zero
 public import Theorems.Thm_groupCohomology_map_carry_H2pi_eq_smul_carry
 set_option backward.proofsInPublic true
 set_option Elab.async true

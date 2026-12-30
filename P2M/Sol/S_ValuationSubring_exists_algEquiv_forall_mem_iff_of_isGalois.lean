@@ -1,13 +1,16 @@
 module
+
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.RingTheory.Invariant.Basic
 public import Mathlib.RingTheory.Valuation.LocalSubring
 public import Mathlib.RingTheory.Localization.Integral
 public import Mathlib.RingTheory.Ideal.Pointwise
-public import Theorems.Thm_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
-public import Theorems.Thm_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
+public import P2M.Sol.S_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
+public import P2M.Sol.S_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
 public import Mathlib.RingTheory.Invariant.Galois
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -157,3 +160,27 @@ theorem solution
   have hOeq : σ • O' = O'' := smul_eq_of_center_eq O O' hO O'' hO'' σ hσ
   exact ⟨σ, fun x => by
     rw [← hOeq, show σ x = σ • x from rfl, ValuationSubring.smul_mem_pointwise_smul_iff]⟩
+
+end S_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem ValuationSubring.exists_algEquiv_forall_mem_iff_of_isGalois
+    {E F : Type*} [Field E] [Field F] [Algebra E F]
+    [FiniteDimensional E F]
+    [IsGalois E F]
+    (O : ValuationSubring E)
+    (O' O'' : ValuationSubring F)
+    (hO : ∀ x : E, algebraMap E F x ∈ O' ↔ x ∈ O)
+    (hO'' : ∀ x : E, algebraMap E F x ∈ O'' ↔ x ∈ O) :
+    ∃ σ : F ≃ₐ[E] F, ∀ x : F, σ x ∈ O'' ↔ x ∈ O' := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois.solution
+
+end

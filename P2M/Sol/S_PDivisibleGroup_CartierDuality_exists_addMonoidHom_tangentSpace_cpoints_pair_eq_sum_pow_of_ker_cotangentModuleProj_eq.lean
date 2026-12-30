@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_PDivisibleGroup_CartierDuality
 public import Definitions.Def_PDivisibleGroup_CharacterDifferential
 public import Definitions.Def_PDivisibleGroup_CompletedPoints
-public import Theorems.Thm_PDivisibleGroup_Hopf_convPow_apply_mul_eq_sum_of_apply_mul_eq
+public import P2M.Sol.S_PDivisibleGroup_Hopf_convPow_apply_mul_eq_sum_of_apply_mul_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

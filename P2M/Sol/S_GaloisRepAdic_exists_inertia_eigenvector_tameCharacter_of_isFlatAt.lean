@@ -4,7 +4,7 @@ public import Theorems.Thm_HopfAlgebra_exists_inertia_eigenvector_tameCharacter_
 public import Theorems.Thm_ValuationSubring_tameCharacter_conj_of_isFrobeniusAt
 public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_isPrimitiveRoot_tameCharacter
 public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import P2M.Sol.S_ValuationSubring_isAlgClosed_residueField
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Nat.GCD.Basic

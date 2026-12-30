@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -51,3 +53,24 @@ theorem solution
     (fun y hy => (le_sup_right : S' ≤ S ⊔ S') (hS' y hy))
   intro x hx
   exact key hx
+
+end S_HopfOrder_antipode_mem_sup
+end P2MW
+end
+
+-- merged from Theorems/Thm_HopfOrder_antipode_mem_sup.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+universe u v w
+theorem HopfOrder.antipode_mem_sup
+    {R : Type u} [CommRing R] {K : Type v} [Field K] [Algebra R K]
+    {A : Type w} [CommRing A] [HopfAlgebra K A] [Algebra R A] [IsScalarTower R K A] {S S' : Subalgebra R A}
+    (hS : ∀ x ∈ S, HopfAlgebra.antipode K x ∈ S) (hS' : ∀ x ∈ S', HopfAlgebra.antipode K x ∈ S') :
+    ∀ x ∈ S ⊔ S', HopfAlgebra.antipode K x ∈ S ⊔ S' := by p2m_exact_reverting @_root_.P2MW.S_HopfOrder_antipode_mem_sup.solution
+
+end

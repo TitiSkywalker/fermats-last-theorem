@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -37,3 +39,24 @@ theorem solution
   rw [UniqueFactorizationMonoid.normalizedFactors_pow, UniqueFactorizationMonoid.normalizedFactors_pow,
     nsmul_right_inj hn] at key
   exact (UniqueFactorizationMonoid.associated_iff_normalizedFactors_eq_normalizedFactors ha hb).mpr key
+
+end S_Associated_of_pow_eq_units_mul_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_Associated_of_pow_eq_units_mul_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem Associated.of_pow_eq_units_mul_pow
+    {R : Type*} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R]
+    (a b : R) (n : ℕ) (hn : n ≠ 0) (u : Rˣ) (h : a ^ n = (u : R) * b ^ n) :
+    Associated a b := by p2m_exact_reverting @_root_.P2MW.S_Associated_of_pow_eq_units_mul_pow.solution
+
+end

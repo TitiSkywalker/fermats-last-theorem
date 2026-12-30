@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
-public import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_hom_spec_comp_eq_of_natural
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_existsUnique_hom_spec_comp_eq_of_natural
 public import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_exists_isPullback_univ
 set_option backward.proofsInPublic true
 set_option Elab.async true

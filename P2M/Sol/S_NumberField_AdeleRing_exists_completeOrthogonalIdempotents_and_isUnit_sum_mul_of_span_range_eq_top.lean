@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -203,3 +205,26 @@ theorem solution
     (h : Ideal.span (Set.range t) = ⊤) :
     ∃ e : ι → AdeleRing (𝓞 K) K, CompleteOrthogonalIdempotents e ∧ IsUnit (∑ i, e i * t i) :=
   R4H90U.main (R4H90U.unitSelect_adeleRing K) t h
+
+end S_NumberField_AdeleRing_exists_completeOrthogonalIdempotents_and_isUnit_sum_mul_of_span_range_eq_top
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_AdeleRing_exists_completeOrthogonalIdempotents_and_isUnit_sum_mul_of_span_range_eq_top.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open NumberField
+
+theorem NumberField.AdeleRing.exists_completeOrthogonalIdempotents_and_isUnit_sum_mul_of_span_range_eq_top
+    (K : Type) [Field K] [NumberField K] (ι : Type) [Fintype ι] (t : ι → AdeleRing (𝓞 K) K)
+    (h : Ideal.span (Set.range t) = ⊤) :
+    ∃ e : ι → AdeleRing (𝓞 K) K, CompleteOrthogonalIdempotents e ∧ IsUnit (∑ i, e i * t i) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_AdeleRing_exists_completeOrthogonalIdempotents_and_isUnit_sum_mul_of_span_range_eq_top.solution
+
+end

@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -91,3 +93,28 @@ theorem solution
     (f : X ⟶ Y) (hf : ∀ x : X, f (ε (p x)) = f x) :
     p ≫ ε ≫ f = f :=
   SolRigidityBase.main p ε hε hp hH0 f hf
+
+end S_AlgebraicGeometry_comp_section_comp_eq_of_isClosedMap_of_surjective_app
+end P2MW
+end
+
+-- merged from Theorems/Thm_AlgebraicGeometry_comp_section_comp_eq_of_isClosedMap_of_surjective_app.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open AlgebraicGeometry CategoryTheory
+
+universe u
+
+theorem AlgebraicGeometry.comp_section_comp_eq_of_isClosedMap_of_surjective_app
+    {X B Y : Scheme.{u}} (p : X ⟶ B) (ε : B ⟶ X) (hε : ε ≫ p = 𝟙 B)
+    (hp : IsClosedMap p)
+    (hH0 : ∀ U : B.Opens, IsAffineOpen U → Function.Surjective (p.app U))
+    (f : X ⟶ Y) (hf : ∀ x : X, f (ε (p x)) = f x) :
+    p ≫ ε ≫ f = f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_comp_section_comp_eq_of_isClosedMap_of_surjective_app.solution
+
+end

@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMModuli
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
-public import Theorems.Thm_AlgebraicGeometry_exists_isMonHom_comp_eq_of_forall_comp_eq_one_of_flat_of_surjective
+public import P2M.Sol.S_AlgebraicGeometry_exists_isMonHom_comp_eq_of_forall_comp_eq_one_of_flat_of_surjective
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

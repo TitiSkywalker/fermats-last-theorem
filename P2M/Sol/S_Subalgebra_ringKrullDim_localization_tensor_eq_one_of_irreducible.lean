@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorems.Thm_IsIntegrallyClosed_ringKrullDim_localization_tensor_eq_one_of_irreducible
+public import P2M.Sol.S_IsIntegrallyClosed_ringKrullDim_localization_tensor_eq_one_of_irreducible
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

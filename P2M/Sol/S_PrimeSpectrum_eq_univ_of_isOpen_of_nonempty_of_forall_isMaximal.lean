@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -57,3 +59,29 @@ theorem solution
     intro a ha
     exact hQM' (hQz ha)
   exact hM'c hM'U
+
+end S_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
+end P2MW
+end
+
+-- merged from Theorems/Thm_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u v w
+
+theorem PrimeSpectrum.eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
+    {A : Type u} [CommRing A] [IsJacobsonRing A]
+    (U : Set (PrimeSpectrum A)) (hU : IsOpen U) (hne : U.Nonempty)
+    (htrans : ∀ P Q : PrimeSpectrum A, P.asIdeal.IsMaximal → Q.asIdeal.IsMaximal → P ∈ U → Q ∈ U) :
+    U = Set.univ := by p2m_exact_reverting @_root_.P2MW.S_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal.solution
+
+end

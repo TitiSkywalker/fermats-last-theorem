@@ -1,6 +1,9 @@
 module
+
 public import Mathlib
-public import Theorems.Thm_LaurentSeries_coeff_pow_char
+public import P2M.Sol.S_LaurentSeries_coeff_pow_char
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -116,3 +119,26 @@ theorem solution {R : Type*} [CommRing R]
     (hs1 : s.coeff 1 = 1) (hs : ∀ n < 1, s.coeff n = 0) (hv : s ^ q * v = 1) :
     (ω * v).coeff (-1) = ω.coeff ((q : ℤ) - 1) :=
   LaurentSeries.R4.main q ω s v hω hs1 hs hv
+
+end S_LaurentSeries_coeff_neg_one_mul_inv_pow_uniformizer
+end P2MW
+end
+
+-- merged from Theorems/Thm_LaurentSeries_coeff_neg_one_mul_inv_pow_uniformizer.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
+set_option synthInstance.maxHeartbeats 400000
+set_option autoImplicit false
+
+theorem LaurentSeries.coeff_neg_one_mul_inv_pow_uniformizer {R : Type*} [CommRing R]
+    (q : ℕ) [Fact q.Prime] [CharP R q]
+    (ω s v : LaurentSeries R) (hω : ∀ n < 0, ω.coeff n = 0)
+    (hs1 : s.coeff 1 = 1) (hs : ∀ n < 1, s.coeff n = 0) (hv : s ^ q * v = 1) :
+    (ω * v).coeff (-1) = ω.coeff ((q : ℤ) - 1) := by p2m_exact_reverting @_root_.P2MW.S_LaurentSeries_coeff_neg_one_mul_inv_pow_uniformizer.solution
+
+end

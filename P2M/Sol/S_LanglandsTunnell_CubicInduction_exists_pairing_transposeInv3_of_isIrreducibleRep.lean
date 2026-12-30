@@ -98,7 +98,7 @@ public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Separation.Hausdorff
-public import Theorems.Thm_BrauerNesbitt_case_irreducible_irreducible
+public import P2M.Sol.S_BrauerNesbitt_case_irreducible_irreducible
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

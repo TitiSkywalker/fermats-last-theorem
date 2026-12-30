@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -72,3 +74,27 @@ theorem solution
     · show (⟨g, hg𝒢⟩ : ↥𝒢) • τ' = γ • τ'
       rw [Subgroup.mk_smul, hact, hg]
   exact hzS _ hmem hzτ rfl
+
+end S_UpperHalfPlane_eventually_nhdsNE_not_exists_smul_eq_of_discreteTopology_of_det_eq_one
+end P2MW
+end
+
+-- merged from Theorems/Thm_UpperHalfPlane_eventually_nhdsNE_not_exists_smul_eq_of_discreteTopology_of_det_eq_one.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped MatrixGroups Topology
+
+theorem UpperHalfPlane.eventually_nhdsNE_not_exists_smul_eq_of_discreteTopology_of_det_eq_one
+    (Γ : Subgroup (GL (Fin 2) ℝ)) [DiscreteTopology ↥Γ]
+    (hdet : ∀ γ ∈ Γ, Matrix.GeneralLinearGroup.det γ = 1)
+    (τ τ' : UpperHalfPlane) :
+    ∀ᶠ z in 𝓝[≠] τ, ¬ ∃ γ ∈ Γ, γ • τ' = z := by p2m_exact_reverting @_root_.P2MW.S_UpperHalfPlane_eventually_nhdsNE_not_exists_smul_eq_of_discreteTopology_of_det_eq_one.solution
+
+end

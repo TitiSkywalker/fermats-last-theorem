@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -53,3 +55,29 @@ theorem solution
     exact ⟨c + c', map_add _ _ _, hPadd c c' hc hc'⟩
   · rintro r x ⟨c, rfl, hc⟩
     exact ⟨r • c, map_smul _ _ _, hPsmul r c hc⟩
+
+end S_groupCohomology_exists_submodule_mem_iff_conjInvariant
+end P2MW
+end
+
+-- merged from Theorems/Thm_groupCohomology_exists_submodule_mem_iff_conjInvariant.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory groupCohomology
+theorem groupCohomology.exists_submodule_mem_iff_conjInvariant
+    {k G : Type u} [CommRing k] [Group G] (A : Rep.{u} k G) (S : Subgroup G) :
+    ∃ V : Submodule k (H1 (Rep.res S.subtype A)), ∀ x, x ∈ V ↔
+      ∃ c : cocycles₁ (Rep.res S.subtype A), H1π _ c = x ∧
+        ∀ g : G, ∃ a : A, ∀ s t : S, (g⁻¹ * s * g : G) = t →
+          A.ρ g (c t) - c s = A.ρ (s : G) a - a := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_exists_submodule_mem_iff_conjInvariant.solution
+
+end

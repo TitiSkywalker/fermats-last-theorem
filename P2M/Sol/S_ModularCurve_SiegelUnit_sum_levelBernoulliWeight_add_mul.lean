@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -180,3 +182,26 @@ theorem solution (N : ℕ) [NeZero N] (p r : ℤ) :
   calc _ = ∑ s : ZMod N, Bt N ((((p : ZMod N) + s * (r : ZMod N)).val : ℤ)) :=
         Finset.sum_congr rfl fun s _ => by simp only [Bt]
     _ = _ := (sum_zmod_Bt N p r).trans (by ring)
+
+end S_ModularCurve_SiegelUnit_sum_levelBernoulliWeight_add_mul
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularCurve_SiegelUnit_sum_levelBernoulliWeight_add_mul.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+theorem ModularCurve.SiegelUnit.sum_levelBernoulliWeight_add_mul (N : ℕ) [NeZero N] (p r : ℤ) :
+    ∑ s : ZMod N,
+        (6 * ((((p : ZMod N) + s * (r : ZMod N)).val : ℕ) : ℤ) ^ 2
+          - 6 * (N : ℤ) * ((((p : ZMod N) + s * (r : ZMod N)).val : ℕ) : ℤ) + (N : ℤ) ^ 2) =
+      (N : ℤ) * (6 * (p % (Int.gcd r N : ℤ)) ^ 2
+        - 6 * (Int.gcd r N : ℤ) * (p % (Int.gcd r N : ℤ)) + (Int.gcd r N : ℤ) ^ 2) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_SiegelUnit_sum_levelBernoulliWeight_add_mul.solution
+
+end

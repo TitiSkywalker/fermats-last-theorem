@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -10,6 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -647,3 +649,35 @@ theorem solution (ν : ℂ)
           linear_combination hw1
         rw [neg_mul, hq]
         ring
+
+end S_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth
+end P2MW
+end
+
+-- merged from Theorems/Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open scoped Real
+
+theorem LanglandsTunnell.linearDependent_of_whittaker_ode_of_moderateGrowth (ν : ℂ)
+    (hν : (ν ^ 2).im = 0) (k : ℝ) (f g : ℝ → ℂ)
+    (hf : DifferentiableOn ℝ f (Set.Ioi 0)) (hf' : DifferentiableOn ℝ (deriv f) (Set.Ioi 0))
+    (hfeq : ∀ y : ℝ, 0 < y →
+        (y : ℂ) ^ 2 * deriv (deriv f) y
+            + (1 / 4 - ν ^ 2 + 2 * (π : ℂ) * (k : ℂ) * (y : ℂ) - 4 * (π : ℂ) ^ 2 * (y : ℂ) ^ 2) * f y = 0)
+    (hfgr : ∃ C N : ℝ, ∀ y : ℝ, 1 ≤ y → ‖f y‖ ≤ C * y ^ N)
+    (hg : DifferentiableOn ℝ g (Set.Ioi 0)) (hg' : DifferentiableOn ℝ (deriv g) (Set.Ioi 0))
+    (hgeq : ∀ y : ℝ, 0 < y →
+        (y : ℂ) ^ 2 * deriv (deriv g) y
+            + (1 / 4 - ν ^ 2 + 2 * (π : ℂ) * (k : ℂ) * (y : ℂ) - 4 * (π : ℂ) ^ 2 * (y : ℂ) ^ 2) * g y = 0)
+    (hggr : ∃ C N : ℝ, ∀ y : ℝ, 1 ≤ y → ‖g y‖ ≤ C * y ^ N) :
+    ∃ c₁ c₂ : ℂ, (c₁, c₂) ≠ 0 ∧ ∀ y : ℝ, 0 < y → c₁ * f y + c₂ * g y = 0 := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth.solution
+
+end

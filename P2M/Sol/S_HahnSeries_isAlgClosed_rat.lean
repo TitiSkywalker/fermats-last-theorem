@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -599,3 +601,20 @@ p2m_reactivate "P2MW.S_HahnSeries_isAlgClosed_rat.DorgePuiseux"
 theorem solution {K : Type*} [Field K] [IsAlgClosed K] :
     IsAlgClosed (HahnSeries ℚ K) :=
   DorgePuiseux.isAlgClosed_hahnSeries_rat
+
+end S_HahnSeries_isAlgClosed_rat
+end P2MW
+end
+
+-- merged from Theorems/Thm_HahnSeries_isAlgClosed_rat.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+theorem HahnSeries.isAlgClosed_rat {K : Type*} [Field K] [IsAlgClosed K] :
+    IsAlgClosed (HahnSeries ℚ K) := by p2m_exact_reverting @_root_.P2MW.S_HahnSeries_isAlgClosed_rat.solution
+
+end

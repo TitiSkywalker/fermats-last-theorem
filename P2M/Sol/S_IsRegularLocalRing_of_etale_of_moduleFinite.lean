@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -158,3 +160,28 @@ theorem solution
   apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
   rw [hsf, hd]
   exact le_of_eq ((isRegularLocalRing_iff B').mp inferInstance)
+
+end S_IsRegularLocalRing_of_etale_of_moduleFinite
+end P2MW
+end
+
+-- merged from Theorems/Thm_IsRegularLocalRing_of_etale_of_moduleFinite.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+open IsLocalRing Polynomial
+
+open scoped TensorProduct
+
+theorem IsRegularLocalRing.of_etale_of_moduleFinite
+    (B : Type*) [CommRing B] [IsLocalRing B] [IsNoetherianRing B]
+    (B' : Type*) [CommRing B'] [IsLocalRing B'] [Algebra B B'] [Module.Finite B B'] [FaithfulSMul B B']
+    [Algebra.Etale B B'] [IsRegularLocalRing B'] : IsRegularLocalRing B := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_of_etale_of_moduleFinite.solution
+
+end

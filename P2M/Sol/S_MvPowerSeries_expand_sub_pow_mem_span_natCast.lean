@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -55,3 +57,28 @@ theorem solution
     MvPowerSeries.expand p (Fact.out : p.Prime).ne_zero f - f ^ p ∈
       Ideal.span {(p : MvPowerSeries σ 𝓞)} :=
   S17LC.expand_sub_pow_mem hfrob f
+
+end S_MvPowerSeries_expand_sub_pow_mem_span_natCast
+end P2MW
+end
+
+-- merged from Theorems/Thm_MvPowerSeries_expand_sub_pow_mem_span_natCast.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem MvPowerSeries.expand_sub_pow_mem_span_natCast
+    {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) [Fact p.Prime]
+    (hfrob : ∀ c : 𝓞, c ^ p - c ∈ Ideal.span {(p : 𝓞)})
+    {σ : Type v} (f : MvPowerSeries σ 𝓞) :
+    MvPowerSeries.expand p (Fact.out : p.Prime).ne_zero f - f ^ p ∈
+      Ideal.span {(p : MvPowerSeries σ 𝓞)} := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_expand_sub_pow_mem_span_natCast.solution
+
+end

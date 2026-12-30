@@ -1,8 +1,11 @@
 module
+
 public import Mathlib
 public import Definitions.Def_GroupCohomology_LocallyConstantClasses
 public import Theorems.Thm_groupCohomology_inflationImage_antitone
 public import Theorems.Thm_groupCohomology_finiteDimensional_inflationImage
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -57,3 +60,22 @@ theorem solution {k Q V : Type*} [Field k] [Group Q] [Fintype Q] [AddCommGroup V
     (p : ℕ) [CharP k p] {g : Q} (hg : ∀ x : Q, x ∈ Subgroup.zpowers g) {d : ℕ} (hd : ρ g ^ d = 1) (hpd : p * d ∣ Fintype.card Q) :
     ρ.norm = 0 :=
   Representation.norm_eq_zero_of_dvd_card_s17 ρ p hg hd hpd
+
+end S_Representation_norm_eq_zero_of_dvd_card
+end P2MW
+end
+
+-- merged from Theorems/Thm_Representation_norm_eq_zero_of_dvd_card.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open CategoryTheory
+theorem Representation.norm_eq_zero_of_dvd_card {k Q V : Type*} [Field k] [Group Q] [Fintype Q] [AddCommGroup V] [Module k V] (ρ : Representation k Q V)
+    (p : ℕ) [CharP k p] {g : Q} (hg : ∀ x : Q, x ∈ Subgroup.zpowers g) {d : ℕ} (hd : ρ g ^ d = 1) (hpd : p * d ∣ Fintype.card Q) :
+    ρ.norm = 0 := by p2m_exact_reverting @_root_.P2MW.S_Representation_norm_eq_zero_of_dvd_card.solution
+
+end

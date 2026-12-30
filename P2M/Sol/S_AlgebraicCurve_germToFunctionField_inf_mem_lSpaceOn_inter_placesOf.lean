@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
 public import Definitions.Def_AlgebraicCurve_PlacesOf
 public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_adicValuation_le_one
-public import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
+public import P2M.Sol.S_AlgebraicCurve_eq_of_range_stalk_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

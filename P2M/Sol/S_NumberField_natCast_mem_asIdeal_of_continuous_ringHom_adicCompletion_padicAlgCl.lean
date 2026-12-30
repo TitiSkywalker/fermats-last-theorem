@@ -1,7 +1,9 @@
 module
+
 public import Mathlib
 public import Definitions.Def_GaloisRep_CompletionBridge
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -54,3 +56,25 @@ theorem solution
   have hq : q = ℓ := (Nat.prime_dvd_prime_iff_eq (Fact.out) hℓ).1 hdvd
   rw [hq]
   exact hℓw
+
+end S_NumberField_natCast_mem_asIdeal_of_continuous_ringHom_adicCompletion_padicAlgCl
+end P2MW
+end
+
+-- merged from Theorems/Thm_NumberField_natCast_mem_asIdeal_of_continuous_ringHom_adicCompletion_padicAlgCl.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+set_option autoImplicit false
+open NumberField IsDedekindDomain
+
+theorem NumberField.natCast_mem_asIdeal_of_continuous_ringHom_adicCompletion_padicAlgCl
+    (q : ℕ) [Fact q.Prime] (K : Type) [Field K] [NumberField K]
+    (w : HeightOneSpectrum (𝓞 K))
+    (Φ : w.adicCompletion K →+* PadicAlgCl q) (hΦ : Continuous Φ) :
+    ((q : ℕ) : 𝓞 K) ∈ w.asIdeal := by p2m_exact_reverting @_root_.P2MW.S_NumberField_natCast_mem_asIdeal_of_continuous_ringHom_adicCompletion_padicAlgCl.solution
+
+end

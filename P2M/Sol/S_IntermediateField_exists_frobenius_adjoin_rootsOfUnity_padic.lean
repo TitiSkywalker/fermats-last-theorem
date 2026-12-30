@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Theorems.Thm_ExtCitation_LocalLevel_aeval_pow_card_residueField_minpoly_eq_zero
-public import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_rootsOfUnity_apply_eq_pow
+public import P2M.Sol.S_IntermediateField_exists_algEquiv_adjoin_rootsOfUnity_apply_eq_pow
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

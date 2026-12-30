@@ -3,7 +3,7 @@ public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
 public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
 public import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
-public import Theorems.Thm_Matrix_exists_generalLinearGroup_forall_algHom_apply_eq_conj
+public import P2M.Sol.S_Matrix_exists_generalLinearGroup_forall_algHom_apply_eq_conj
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

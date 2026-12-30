@@ -1,4 +1,5 @@
 module
+
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Nat.Prime.Basic
@@ -15,6 +16,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Group
 public import Mathlib.Tactic.NormNum.Prime
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -334,3 +336,21 @@ open scoped MatrixGroups in
 theorem solution {q : ℕ} (hq : q.Prime) (h5 : 5 ≤ q) {n : ℕ}
     (hn : n ≠ 0) : Group.IsPerfect (SL(2, ZMod (q ^ n))) :=
   SolImpl.isPerfect_SL2_ZMod_prime_pow hq h5 hn
+
+end S_Ihara_isPerfect_SL2_ZMod_prime_pow
+end P2MW
+end
+
+-- merged from Theorems/Thm_Ihara_isPerfect_SL2_ZMod_prime_pow.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open scoped MatrixGroups
+theorem Ihara.isPerfect_SL2_ZMod_prime_pow {q : ℕ} (hq : q.Prime) (h5 : 5 ≤ q) {n : ℕ}
+    (hn : n ≠ 0) : Group.IsPerfect (SL(2, ZMod (q ^ n))) := by p2m_exact_reverting @_root_.P2MW.S_Ihara_isPerfect_SL2_ZMod_prime_pow.solution
+
+end

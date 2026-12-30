@@ -1,6 +1,8 @@
 module
+
 public import Mathlib
 public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -220,3 +222,31 @@ theorem solution
   have hg1 : g = 1 := hι_inj (by rw [← hσ, hσ1, hι_one])
   rw [hg1, orderOf_one] at hg
   exact hℓ.one_lt.ne hg
+
+end S_ValuationSubring_isPGroup_of_forall_mem_iff_smul_sub_mem_sq
+end P2MW
+end
+
+-- merged from Theorems/Thm_ValuationSubring_isPGroup_of_forall_mem_iff_smul_sub_mem_sq.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+set_option autoImplicit false
+
+universe u v
+
+theorem ValuationSubring.isPGroup_of_forall_mem_iff_smul_sub_mem_sq
+    (K : Type u) [Field K] {L : Type v} [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
+    (A : ValuationSubring L) [IsDiscreteValuationRing ↥A]
+    (p : ℕ) [Fact p.Prime] (hp : (p : ↥A) ∈ IsLocalRing.maximalIdeal ↥A)
+    (Pw : Subgroup ↥(A.inertiaSubgroup K))
+    (hPw : ∀ σ : ↥(A.inertiaSubgroup K), σ ∈ Pw ↔
+        ∀ ϖ : ↥A, Irreducible ϖ →
+          ((σ : ↥(A.decompositionSubgroup K)) • ϖ - ϖ : ↥A) ∈ IsLocalRing.maximalIdeal ↥A ^ 2) :
+    IsPGroup p ↥Pw := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_isPGroup_of_forall_mem_iff_smul_sub_mem_sq.solution
+
+end

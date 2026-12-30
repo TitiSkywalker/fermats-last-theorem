@@ -1,9 +1,12 @@
 module
+
 public import Mathlib.NumberTheory.ModularForms.QExpansion
 public import Mathlib.RingTheory.PowerSeries.Order
-public import Theorems.Thm_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
-public import Theorems.Thm_ModularForm_eq_zero_of_lt_order_qExpansion_of_isArithmetic
-public import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_nat_mul
+public import P2M.Sol.S_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
+public import P2M.Sol.S_ModularForm_eq_zero_of_lt_order_qExpansion_of_isArithmetic
+public import P2M.Sol.S_UpperHalfPlane_qExpansion_coeff_nat_mul
+public import P2M.Util
+
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
@@ -31,4 +34,22 @@ theorem solution {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic] {k : ℤ
     refine lt_of_le_of_lt ?_ h
     exact_mod_cast Nat.div_le_of_le_mul (by lia)
   · rfl
+end
+
+end S_ModularForm_sturm_bound_of_isArithmetic
+end P2MW
+end
+
+-- merged from Theorems/Thm_ModularForm_sturm_bound_of_isArithmetic.lean
+section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+
+open UpperHalfPlane
+open scoped MatrixGroups
+theorem ModularForm.sturm_bound_of_isArithmetic {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic] {k : ℤ} {f : ModularForm 𝒢 k} (h1 : (1 : ℝ) ∈ 𝒢.strictPeriods) (h : (↑((k * 𝒢.relIndex 𝒮ℒ).toNat / 12) : ℕ∞) < (qExpansion 1 f).order) : f = 0 := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_sturm_bound_of_isArithmetic.solution
+
 end

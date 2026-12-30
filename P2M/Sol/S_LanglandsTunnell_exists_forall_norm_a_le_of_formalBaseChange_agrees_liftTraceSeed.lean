@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
 public import Definitions.Def_AutomorphicForm_FormalBaseChange
-public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_SylowH
 public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
 public import Theorems.Thm_AutomorphicForm_satakePow_add_pow
 set_option backward.proofsInPublic true

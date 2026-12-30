@@ -5,7 +5,7 @@ public import Definitions.Def_CuspidalType_IsCuspidalOfType
 public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_GroupCohomology_TransferHecke
 public import Definitions.Def_GroupCohomology_DClassCoeff
-public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
