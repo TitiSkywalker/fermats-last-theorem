@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 public import Definitions.Def_EllipticCurve_TateModule
 public import P2M.Util
 set_option backward.proofsInPublic true

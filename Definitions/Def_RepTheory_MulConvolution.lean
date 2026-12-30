@@ -1,8 +1,8 @@
 module
-public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Analysis.Complex.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

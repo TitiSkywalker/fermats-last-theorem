@@ -1,7 +1,12 @@
 module
-public import Definitions.Def_ModularCurve_PeriodMap
+import Definitions.Def_ModularCurve_PeriodMap
 public import Definitions.Def_ModularCurve_PeriodMapBundled
-public import Mathlib.LinearAlgebra.Prod
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
+import Std.Time.DateTime.PlainDateTime
+import Std.Time.Zoned.TimeZone
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

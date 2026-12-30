@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_IdealSheafHom
 public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
 set_option backward.proofsInPublic true
 set_option Elab.async true

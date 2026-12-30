@@ -1,6 +1,10 @@
 module
 public import Mathlib.RingTheory.MvPowerSeries.Rename
 public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import P2M.Util
 public import P2M.Sol.S_DrinfeldCurve_LocalChart_ChartPresentation_exists_swap_ringEquiv
 set_option backward.proofsInPublic true

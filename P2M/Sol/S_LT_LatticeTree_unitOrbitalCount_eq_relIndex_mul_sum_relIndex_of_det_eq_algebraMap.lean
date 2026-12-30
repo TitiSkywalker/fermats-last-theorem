@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_LatticeTreeOrbital
 public import Theorems.Thm_LT_LatticeTree_twistedUnitOrbitalCount_eq_relIndex_mul_sum_relIndex_of_det_eq_algebraMap
 set_option backward.proofsInPublic true

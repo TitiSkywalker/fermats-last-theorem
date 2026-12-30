@@ -6,15 +6,9 @@ RENAMED (suffix `Finsupp` / trailing prime) so they do not clash with Mathlib v4
 with its docstrings omitted, otherwise byte-identical unless a line is marked `-- [port]`.
 -/
 public import Mathlib.RepresentationTheory.Rep.Basic
-public import Mathlib.Algebra.Group.End
-public import Mathlib.Algebra.GroupWithZero.Action.Basic
-public import Mathlib.Algebra.Ring.AddAut
-public import Mathlib.Algebra.Ring.Action.Submonoid
+import Mathlib.Algebra.Ring.AddAut
 public import Mathlib.NumberTheory.RamificationInertia.Galois
-public import Mathlib.RingTheory.Invariant.Galois
-public import Mathlib.FieldTheory.Galois.Basic
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.Ring
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

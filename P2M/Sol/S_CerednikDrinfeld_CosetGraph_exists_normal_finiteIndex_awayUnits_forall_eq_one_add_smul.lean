@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
 public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
 set_option backward.proofsInPublic true

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_HeckeModule_IharaDataAt
 public import P2M.Sol.S_IharaLemma_exists_isCompl_orthogonal_of_isIdempotentElem_of_selfAdjoint
 set_option backward.proofsInPublic true
 set_option Elab.async true

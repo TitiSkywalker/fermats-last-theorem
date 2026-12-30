@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_chartERing_eq_span_xi_or_eq_span_eta_of_mem_minimalPrimes_level_zero
 set_option backward.proofsInPublic true

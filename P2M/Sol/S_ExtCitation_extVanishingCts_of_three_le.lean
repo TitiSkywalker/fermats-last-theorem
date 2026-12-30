@@ -1,6 +1,7 @@
 module
 public import Theorems.Thm_ExtCitation_extVanishingCts_three
 public import Theorems.Thm_ExtCitation_extVanishingCts_of_five_le
+public import Theorems.Thm_ExtCitation_Cyclotomic_unitsOmegaEigenvector_two_eq_zero_of_local_pow
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

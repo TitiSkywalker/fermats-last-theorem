@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_Gamma0CoeffCohomology
 public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_ProjectiveLineMatrixAction
 
 public import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
 set_option backward.proofsInPublic true

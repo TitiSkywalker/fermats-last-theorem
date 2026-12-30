@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_SemistableChartsComap
 public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true

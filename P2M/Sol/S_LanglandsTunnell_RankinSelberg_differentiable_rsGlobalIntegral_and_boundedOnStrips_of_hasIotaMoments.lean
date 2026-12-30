@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
 set_option backward.proofsInPublic true
 set_option Elab.async true

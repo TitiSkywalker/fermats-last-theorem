@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_id
 set_option backward.proofsInPublic true

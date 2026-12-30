@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Mathlib.NumberTheory.RamificationInertia.Basic
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import P2M.Util
 public import P2M.Sol.S_LanglandsTunnell_CubicInduction_lamSqArch_eq_neg_one_pow_nrComplexPlaces

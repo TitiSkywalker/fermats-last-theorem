@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Mathlib
 public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
 public import P2M.Util
 public import P2M.Sol.S_ModularCurve_LevelModuliPackageAbs_exists_algEquiv_apply_jOf_univ_eq_classify_act_eq

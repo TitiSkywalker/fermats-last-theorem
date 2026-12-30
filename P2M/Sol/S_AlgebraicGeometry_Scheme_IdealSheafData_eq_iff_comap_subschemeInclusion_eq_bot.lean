@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import P2M.Util
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
 
 set_option backward.proofsInPublic true
 set_option Elab.async true

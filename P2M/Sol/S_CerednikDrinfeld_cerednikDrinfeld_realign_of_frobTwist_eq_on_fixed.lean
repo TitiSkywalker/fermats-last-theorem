@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
 public import Definitions.Def_CerednikDrinfeld_HeckeTower

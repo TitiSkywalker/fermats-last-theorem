@@ -7,6 +7,8 @@ public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.RingTheory.Adjoin.Basic
 public import Theorems.Thm_CohCarrier_exists_eichlerShimura_H1_top
+public import Theorems.Thm_ModularCurve_Period_charInvolution_heckeOperatorHom
+public import Theorems.Thm_ModularCurve_periodMap_heckeULin
 public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
 public import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
 public import Theorems.Thm_CuspForm_qCoeff_rescaleLin

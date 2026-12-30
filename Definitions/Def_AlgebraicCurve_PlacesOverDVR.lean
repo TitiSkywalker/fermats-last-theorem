@@ -1,9 +1,26 @@
 module
 public import Definitions.Def_AlgebraicCurve_DivisorPushPull
-public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-public import Mathlib.NumberTheory.RamificationInertia.Basic
-public import Mathlib.RingTheory.DedekindDomain.Factorization
-public import Mathlib.Algebra.Polynomial.Lifts
+import Mathlib.NumberTheory.RamificationInertia.Basic
+import Mathlib.FieldTheory.Galois.GaloisClosure
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.IsGaloisGroup.Basic
+import Mathlib.RingTheory.LocalRing.ResidueField.Instances
+import Mathlib.RingTheory.QuasiFinite.Basic
+import Mathlib.RingTheory.Unramified.LocalRing
+import Mathlib.Topology.LocallyConstant.Basic
+import Mathlib.RingTheory.Finiteness.NilpotentKer
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import Mathlib.RingTheory.Ideal.IsPrincipal
+import Mathlib.RingTheory.Invariant.Basic
+import Mathlib.RingTheory.IsGaloisGroup.Defs
+import Mathlib.RingTheory.Jacobson.Artinian
+import Mathlib.RingTheory.LocalRing.Module
+import Mathlib.RingTheory.Localization.InvSubmonoid
+import Mathlib.RingTheory.Spectrum.Prime.Jacobson
+import Mathlib.RingTheory.TensorProduct.Pi
+import Mathlib.RingTheory.Unramified.Field
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

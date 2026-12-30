@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Mathlib
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import P2M.Util
 set_option backward.proofsInPublic true

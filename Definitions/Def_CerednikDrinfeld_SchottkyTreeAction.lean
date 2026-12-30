@@ -1,6 +1,8 @@
 module
 public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-public import Mathlib.Algebra.Group.Action.Faithful
+import Mathlib.Algebra.EuclideanDomain.Field
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

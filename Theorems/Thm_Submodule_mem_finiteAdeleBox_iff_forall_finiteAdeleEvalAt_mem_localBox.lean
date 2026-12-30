@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_Submodule_FiniteAdeleBox
 public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import P2M.Util
 public import P2M.Sol.S_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
 set_option backward.proofsInPublic true

@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupDepth
 public import P2M.Util
 public import P2M.Sol.S_IsDiscreteValuationRing_iInf_addVal_smul_sub_eq_sum_ramificationDepth_of_adjoin_singleton_eq_top
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

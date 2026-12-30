@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
 set_option backward.proofsInPublic true
 set_option Elab.async true

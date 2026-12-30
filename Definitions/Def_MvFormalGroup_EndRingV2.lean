@@ -1,5 +1,9 @@
 module
 public import Definitions.Def_MvFormalGroup_BasicV2
+import Std.Time.DateTime.Timestamp
+import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.RingTheory.Ideal.Quotient.Operations
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CuspForm_CornerPairingFamily
+public import Definitions.Def_HeckeModule_IharaDataAt
 public import Theorems.Thm_CohCarrier_exists_perfect_selfAdjoint_degeneracyAdjoint_pairing_map_iDegL_parabolicHoms
 set_option backward.proofsInPublic true
 set_option Elab.async true

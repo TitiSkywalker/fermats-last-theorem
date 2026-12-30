@@ -1,10 +1,16 @@
 module
 public import Definitions.Def_ModularCurve_ComponentGroup
+import Mathlib.Algebra.Order.Pi
+public import Mathlib.Data.ZMod.Basic
+import Mathlib.RingTheory.PrincipalIdealDomain
+import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Data.Nat.Prime.Defs
-public import Mathlib.Data.PNat.Defs
-public import Mathlib.Algebra.Module.Submodule.LinearMap
-public import Mathlib.LinearAlgebra.Quotient.Defs
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Meta.Tactic.NormCast
+import Std.Time.DateTime.PlainDateTime
+import Std.Time.Zoned.TimeZone
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

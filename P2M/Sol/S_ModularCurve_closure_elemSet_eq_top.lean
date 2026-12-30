@@ -1,6 +1,7 @@
 module
 public import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 public import Definitions.Def_ModularCurve_SL2Elementary
+public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 public import Mathlib.NumberTheory.Modular
 set_option backward.proofsInPublic true
 set_option Elab.async true

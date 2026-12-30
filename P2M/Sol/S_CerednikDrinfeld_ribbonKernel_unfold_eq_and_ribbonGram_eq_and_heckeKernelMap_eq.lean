@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_Ribbon
+public import Mathlib.Algebra.Exact
+public import Mathlib.Data.ZMod.QuotientRing
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

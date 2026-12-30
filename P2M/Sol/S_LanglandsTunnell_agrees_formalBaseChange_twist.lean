@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_BcWeight
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

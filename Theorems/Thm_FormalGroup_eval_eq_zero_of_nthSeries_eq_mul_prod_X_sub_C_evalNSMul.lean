@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_FormalGroup_NSeries
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_FormalGroup_eval_eq_zero_of_nthSeries_eq_mul_prod_X_sub_C_evalNSMul
 set_option backward.proofsInPublic true

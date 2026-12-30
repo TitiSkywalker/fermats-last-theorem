@@ -2,6 +2,8 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_SiegelFunction
 public import Definitions.Def_ModularCurve_LevelFunctionField
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_X0
 public import P2M.Sol.S_ModularCurve_hasSum_qParam_mul
 set_option backward.proofsInPublic true
 set_option Elab.async true

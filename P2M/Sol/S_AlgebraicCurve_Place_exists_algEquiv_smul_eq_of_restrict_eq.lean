@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 public import Mathlib.NumberTheory.RamificationInertia.Galois
 public import Mathlib.RingTheory.Invariant.Basic

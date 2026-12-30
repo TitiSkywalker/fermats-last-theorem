@@ -1,7 +1,24 @@
 module
 public import Mathlib.SetTheory.Cardinal.Finite
-public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Mathlib.NumberTheory.ModularForms.Basic
+import Mathlib.RingTheory.LaurentSeries
+import Mathlib.Topology.Instances.ENat
+import Mathlib.Algebra.DirectSum.Algebra
+import Mathlib.Analysis.Calculus.FDeriv.Star
+import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
+import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
+import Mathlib.RingTheory.Binomial
+import Mathlib.RingTheory.HahnSeries.PowerSeries
+import Mathlib.RingTheory.HahnSeries.Summable
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.PowerSeries.Trunc
+import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+import Aesop.Tree.Data
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

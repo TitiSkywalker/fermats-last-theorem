@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_NumberField_InfinitePlaceTransport
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Theorems.Thm_NumberField_InfinitePlaceTransport_transport_algebraMap_completion
 set_option backward.proofsInPublic true
 set_option Elab.async true

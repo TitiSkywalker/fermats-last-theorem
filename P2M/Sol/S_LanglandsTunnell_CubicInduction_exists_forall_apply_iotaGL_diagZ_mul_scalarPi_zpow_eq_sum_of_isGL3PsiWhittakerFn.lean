@@ -1,7 +1,11 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Definitions.Def_Mathlib_RingTheory_Ideal_Quotient_Basic
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

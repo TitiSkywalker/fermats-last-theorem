@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_Ribbon
+public import Mathlib.Algebra.Exact
 public import Definitions.Def_HeckeGalois_EichlerShimura
 public import Definitions.Def_Compat_Mathlib430
 set_option backward.proofsInPublic true

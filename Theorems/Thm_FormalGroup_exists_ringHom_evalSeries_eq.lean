@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_FormalGroup_NSeries
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_FormalGroup_exists_ringHom_evalSeries_eq
 set_option backward.proofsInPublic true

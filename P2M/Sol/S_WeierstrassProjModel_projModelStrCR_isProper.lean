@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Mathlib
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper

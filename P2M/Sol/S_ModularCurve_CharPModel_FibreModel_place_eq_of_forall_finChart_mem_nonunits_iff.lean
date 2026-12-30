@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
 public import Theorems.Thm_ModularCurve_transcendental_jqModC
 public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_separable_phi_map
 public import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC

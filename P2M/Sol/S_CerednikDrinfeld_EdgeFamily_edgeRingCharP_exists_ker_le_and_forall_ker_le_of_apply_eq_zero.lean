@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants
 public import P2M.Util
 set_option backward.proofsInPublic true

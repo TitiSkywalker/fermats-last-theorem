@@ -4,6 +4,7 @@ public import Definitions.Def_ModularForm_HeckeOperator
 public import Definitions.Def_FLTPrelim_Modularity
 public import Definitions.Def_ModularCurve_X0
 public import Definitions.Def_ModularCurve_TateFormal
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Theorems.Thm_ModularForm_heckeU_add_slash_fricke_eq_zero
 public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
 public import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke

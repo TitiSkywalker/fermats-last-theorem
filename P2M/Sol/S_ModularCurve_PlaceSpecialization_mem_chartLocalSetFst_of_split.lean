@@ -16,6 +16,7 @@ public import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
 public import Theorems.Thm_AlgebraicCurve_finrankAlong_id
 public import Definitions.Def_ModularCurve_FrobeniusModL
 public import Theorems.Thm_AlgebraicCurve_Place_exists_integralClosureAt_of_ord_fiber_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_eq_ord_of_addHom_of_nonneg_iff
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

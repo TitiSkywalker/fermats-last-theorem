@@ -3,6 +3,8 @@ public import Mathlib
 public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
 public import Theorems.Thm_ModularCurve_kroneckerCongruence
 public import Theorems.Thm_ModularCurve_eval_kroneckerRemainder_ne_zero_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_ssJSet_finite
 public import Definitions.Def_AlgebraicCurve_SemistableCharts
 set_option backward.proofsInPublic true
 set_option Elab.async true

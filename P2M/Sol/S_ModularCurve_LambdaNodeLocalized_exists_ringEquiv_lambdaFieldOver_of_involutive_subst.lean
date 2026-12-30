@@ -4,6 +4,7 @@ public import Definitions.Def_ModularCurve_LambdaNodeDescent
 public import Definitions.Def_ModularCurve_LambdaModularPolynomialData
 public import Theorems.Thm_ModularCurve_transcendental_lambdaModC
 public import Theorems.Thm_ModularCurve_minpoly_lambdaNModC_eq
+public import P2M.Sol.S_IntermediateField_minpoly_adjoin_simple_eq_map_of_natDegree_le_finrank
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

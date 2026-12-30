@@ -3,6 +3,7 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.FieldTheory.Perfect
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_existsUnique_pDigits_of_transcendental
+public import Mathlib.Algebra.CharP.Algebra
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

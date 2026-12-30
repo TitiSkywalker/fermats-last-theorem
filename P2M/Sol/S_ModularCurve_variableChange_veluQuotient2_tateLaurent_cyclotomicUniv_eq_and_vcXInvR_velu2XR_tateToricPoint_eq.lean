@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_CyclotomicUniv_Base
 public import Definitions.Def_ModularCurve_TateVeluRingTwo
+public import Definitions.Def_ModularCurve_TateVeluRing
 public import Theorems.Thm_ModularCurve_coeffMap_qExpand
 public import Theorems.Thm_ModularCurve_coeffMap_injective
 public import Theorems.Thm_WeierstrassCurve_map_veluQuotient_image

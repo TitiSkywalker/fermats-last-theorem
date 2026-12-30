@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_AlgebraicGeometry_ProjSpace
 public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_HilbertFunctor_exists_point_hilbertFunctionOf_forall_mem_iff_of_forall_finrank_piece_eq
 set_option backward.proofsInPublic true

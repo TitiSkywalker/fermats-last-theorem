@@ -2,6 +2,9 @@ module
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_M4aHerbrand_IdeleClassVocab
 public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Definitions.Def_Mathlib_RingTheory_Ideal_Quotient_Basic
 public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
 set_option backward.proofsInPublic true
 set_option Elab.async true

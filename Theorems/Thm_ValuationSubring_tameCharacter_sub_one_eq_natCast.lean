@@ -2,6 +2,7 @@ module
 public import Definitions.Def_GaloisRep_TameCharacter
 public import P2M.Util
 public import P2M.Sol.S_ValuationSubring_tameCharacter_sub_one_eq_natCast
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

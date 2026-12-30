@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_eq_of_frobTwist_eq_frobTwist_of_isNilpotent_of_nontrivial
 set_option backward.proofsInPublic true

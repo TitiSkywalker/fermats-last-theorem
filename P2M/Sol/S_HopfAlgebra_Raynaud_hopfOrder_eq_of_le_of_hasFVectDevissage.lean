@@ -7,6 +7,8 @@ public import Definitions.Def_HopfAlgebra_HasFVectDevissage
 public import Theorems.Thm_HopfOrder_isHopfOrder_comap_hopfKer
 public import Theorems.Thm_HopfAlgebra_FVect_hopfOrder_eq_of_le
 public import Theorems.Thm_HopfOrder_eq_of_le_of_comap_hopfKer_eq_of_map_eq
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
+public import Theorems.Thm_HopfOrder_map_hopfKer_eq_inf_hopfKer
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

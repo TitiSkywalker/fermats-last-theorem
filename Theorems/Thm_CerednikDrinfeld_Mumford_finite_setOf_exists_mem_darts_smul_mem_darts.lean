@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Mathlib.Algebra.Exact
+public import Mathlib.Data.ZMod.QuotientRing
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_Mumford_finite_setOf_exists_mem_darts_smul_mem_darts
 set_option backward.proofsInPublic true

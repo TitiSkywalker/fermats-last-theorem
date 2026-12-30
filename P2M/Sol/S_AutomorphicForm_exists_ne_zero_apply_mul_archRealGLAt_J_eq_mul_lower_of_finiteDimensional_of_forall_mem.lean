@@ -4,6 +4,8 @@ public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
 public import Definitions.Def_LanglandsTunnell_JLConverse
 public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
 public import Theorems.Thm_AutomorphicForm_archCasimirAt_eq_smul_of_lower_eq_zero_of_hasArchCharacterAt
+public import P2M.Util
+public import Theorems.Thm_AutomorphicForm_archCasimirAt_eq_raising_lowering_of_isArchSmoothAt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

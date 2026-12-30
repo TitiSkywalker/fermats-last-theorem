@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Definitions.Def_CerednikDrinfeld_OmegaTubes
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
 public import Definitions.Def_CerednikDrinfeld_MumfordTower
 public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Definitions.Def_LanglandsTunnell_CubicLambda
 public import Definitions.Def_M4aHerbrand_GenuineBeta
 public import Definitions.Def_DirichletCharacter_DirichletIdeleChar

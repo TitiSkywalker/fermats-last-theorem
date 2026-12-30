@@ -2,6 +2,7 @@ module
 public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
 public import P2M.Util
 public import P2M.Sol.S_RubinSilverberg_kleinVHom_atomsU
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

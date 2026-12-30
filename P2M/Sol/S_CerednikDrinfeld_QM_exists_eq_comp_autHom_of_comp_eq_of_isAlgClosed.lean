@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
 public import P2M.Sol.S_Algebra_IsInvariant_exists_ringHom_eq_comp_toRingHom_of_comp_algebraMap_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true

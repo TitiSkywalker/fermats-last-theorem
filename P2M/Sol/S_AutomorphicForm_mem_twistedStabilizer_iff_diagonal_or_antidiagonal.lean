@@ -1,12 +1,14 @@
 module
 
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_AutomorphicForm_FormalBaseChange
 public import Definitions.Def_NumberField_PrincipalLevel
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_LanglandsTunnell_ConverseData
 public import Definitions.Def_LocalLanglands_HeckeCosetLocal
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Definitions.Def_TwistedNormClasses
 public import Definitions.Def_AdelicDock_LocalEmbedding
 public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells

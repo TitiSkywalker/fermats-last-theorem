@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Mathlib.RingTheory.Norm.Basic
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_HeckeTower_AwayPrime_isUnit_natCast_of_card_residue
 set_option backward.proofsInPublic true

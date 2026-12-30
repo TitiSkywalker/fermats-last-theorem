@@ -5,6 +5,7 @@ public import Definitions.Def_ModularCurve_ArithmeticGalois
 public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_HeckeGalois_EichlerShimura
 public import Definitions.Def_ModularCurve_ComponentGroup
+public import Mathlib.Algebra.Exact
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

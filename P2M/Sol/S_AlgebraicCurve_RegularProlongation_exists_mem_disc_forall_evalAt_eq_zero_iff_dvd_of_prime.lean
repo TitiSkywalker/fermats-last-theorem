@@ -1,9 +1,11 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_SemistableChartsComap
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 
 public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
 public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_mem_iff_adjoin_sup_of_linearDisjoint
 public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
 set_option backward.proofsInPublic true

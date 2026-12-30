@@ -1,6 +1,7 @@
 module
 public import Mathlib.Data.Complex.Basic
-public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Topology.Instances.NNReal.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Notation
 set_option backward.proofsInPublic true
 set_option Elab.async true

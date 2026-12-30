@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_LatticeTreeOrbital
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import Definitions.Def_LatticeTreeBaseChange
 public import Mathlib.Tactic.Group
 public import Mathlib.Tactic.FinCases

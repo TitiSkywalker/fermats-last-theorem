@@ -1,6 +1,9 @@
 module
-public import Definitions.Def_AlgebraicCurve_Correspondence
-public import Mathlib.Algebra.CharP.Reduced
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Mathlib.RingTheory.Norm.Basic
+import Mathlib.RingTheory.Valuation.LocalSubring
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

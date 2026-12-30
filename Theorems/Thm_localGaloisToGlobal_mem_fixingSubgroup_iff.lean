@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_FLTPrelim_Ramification
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_localGaloisToGlobal_mem_fixingSubgroup_iff
 set_option backward.proofsInPublic true

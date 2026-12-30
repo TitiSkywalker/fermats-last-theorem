@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
 public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Theorems.Thm_Submodule_fg_and_span_eq_top_ofFiniteIdele
 public import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
 public import Theorems.Thm_Submodule_mem_localBox_ofFiniteIdele_iff

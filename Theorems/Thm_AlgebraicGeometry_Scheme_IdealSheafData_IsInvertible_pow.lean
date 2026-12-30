@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_IdealSheafHom
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
 set_option backward.proofsInPublic true

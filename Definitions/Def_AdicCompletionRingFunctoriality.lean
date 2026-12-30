@@ -1,5 +1,11 @@
 module
 public import Definitions.Def_PolynomialCompletion
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.Field.Subfield.Basic
+import Mathlib.Algebra.Lie.Basic
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Topology.Algebra.Algebra
+import Mathlib.Topology.Algebra.UniformRing
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

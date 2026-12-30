@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

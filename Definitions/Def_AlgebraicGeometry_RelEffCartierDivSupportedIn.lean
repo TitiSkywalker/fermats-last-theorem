@@ -1,8 +1,14 @@
 module
-public import Mathlib.CategoryTheory.Subfunctor.Basic
-public import Mathlib.AlgebraicGeometry.Morphisms.Finite
-public import Mathlib.AlgebraicGeometry.PullbackCarrier
+import Mathlib.CategoryTheory.Subfunctor.Basic
+import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivFunctor
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
+import Std.Data.HashMap.DecidableEquiv
+import Std.Time.DateTime.PlainDateTime
+import Std.Time.Zoned.TimeZone
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

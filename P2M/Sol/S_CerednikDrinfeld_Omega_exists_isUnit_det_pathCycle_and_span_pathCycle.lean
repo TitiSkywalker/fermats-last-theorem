@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
 public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree

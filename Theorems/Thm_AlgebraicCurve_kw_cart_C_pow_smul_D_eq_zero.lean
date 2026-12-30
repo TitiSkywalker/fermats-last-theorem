@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_kw_cart_C_pow_smul_D_eq_zero
 set_option backward.proofsInPublic true

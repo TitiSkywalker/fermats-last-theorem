@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Theorems.Thm_WeierstrassProjModel_eq_snd_comp_of_comp_eq_const_of_isElliptic
 set_option backward.proofsInPublic true
 set_option Elab.async true

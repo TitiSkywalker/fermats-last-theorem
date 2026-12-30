@@ -1,9 +1,15 @@
 module
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.MvPolynomial.Ideal
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
+import Std.Data.HashMap.DecidableEquiv
+import Std.Time.DateTime.PlainDateTime
+import Std.Time.Zoned.TimeZone
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

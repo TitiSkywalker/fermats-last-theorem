@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Definitions.Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge
 public import Definitions.Def_ModularCurve_ModuliPlace
 public import Theorems.Thm_ModularCurve_moduliPlace_orbitClauses
 public import Theorems.Thm_ModularCurve_eq_of_isModuliPlaceOf

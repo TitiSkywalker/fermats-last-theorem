@@ -1,6 +1,10 @@
 module
 public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
 public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Definitions.Def_Mathlib_RingTheory_Ideal_Quotient_Basic
+public import Mathlib
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

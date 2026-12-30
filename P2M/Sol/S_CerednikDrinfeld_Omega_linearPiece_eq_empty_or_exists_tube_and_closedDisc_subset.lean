@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import P2M.Util
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 

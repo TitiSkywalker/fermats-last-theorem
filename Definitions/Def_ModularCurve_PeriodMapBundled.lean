@@ -1,8 +1,7 @@
 module
 public import Definitions.Def_ModularCurve_PeriodMap
-public import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
+import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
 public import Mathlib.NumberTheory.ModularForms.Basic
-public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

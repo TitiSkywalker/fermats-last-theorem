@@ -1,6 +1,8 @@
 module
 public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_LanglandsTunnell_P2_Artin_exists_admissibleModulus_supported
 set_option backward.proofsInPublic true

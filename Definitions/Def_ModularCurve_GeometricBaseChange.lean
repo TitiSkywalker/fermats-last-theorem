@@ -1,10 +1,10 @@
 module
-public import Mathlib.FieldTheory.LinearDisjoint
-public import Mathlib.RingTheory.TensorProduct.Free
+import Mathlib.FieldTheory.LinearDisjoint
 public import Mathlib.Algebra.Algebra.Hom.Rat
-public import Mathlib.Algebra.Module.LinearMap.Rat
+import Mathlib.Algebra.Module.LinearMap.Rat
 public import Definitions.Def_ModularCurve_LaurentCoeff
-public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+import Std.Time.Date.Unit.Week
+import Std.Time.Date.Unit.Year
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

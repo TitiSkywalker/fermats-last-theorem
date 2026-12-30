@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import P2M.Util
 public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_FLTPrelim_Ramification
 public import Definitions.Def_GaloisRep_ComplexConjugation
 public import Definitions.Def_NumberField_PlaceDecompositionAction
 public import Definitions.Def_NumberField_ArchimedeanIdeleModule

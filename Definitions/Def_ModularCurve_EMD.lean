@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_ModuliPoint
+public import Mathlib
 public import Definitions.Def_ModularCurve_MazurStepThreeInputs
 set_option backward.proofsInPublic true
 set_option Elab.async true

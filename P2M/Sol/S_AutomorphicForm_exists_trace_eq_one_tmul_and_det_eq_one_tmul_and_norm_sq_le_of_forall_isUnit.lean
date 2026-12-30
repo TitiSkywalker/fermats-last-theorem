@@ -1,6 +1,9 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+public import Definitions.Def_M4aHerbrand_GenuineDescent
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import P2M.Util
 set_option backward.proofsInPublic true

@@ -1,10 +1,20 @@
 module
 public import Mathlib.RingTheory.MvPowerSeries.Basic
-public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import Mathlib.RingTheory.Valuation.ValuationSubring
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import Definitions.Def_DrinfeldCurve_FunctionField
+import Mathlib.Data.ZMod.Basic
+import Mathlib.RingTheory.Finiteness.Cardinality
+import Mathlib.RingTheory.Ideal.Over
+import Mathlib.RingTheory.LocalRing.Basic
+import Mathlib.Order.Ideal
+import Mathlib.Topology.Sets.Compacts
+import Mathlib.Algebra.Ring.Action.Field
+import Mathlib.RingTheory.EssentialFiniteness
+import Mathlib.RingTheory.Localization.Integral
+import Mathlib.Topology.QuasiSeparated
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Definitions.Def_DrinfeldCurve_CoordRing
+import Mathlib.FieldTheory.Finite.GaloisField
+import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Mathlib
 public import Definitions.Def_WeierstrassCurve_MapPoint
 public import P2M.Util
 set_option backward.proofsInPublic true

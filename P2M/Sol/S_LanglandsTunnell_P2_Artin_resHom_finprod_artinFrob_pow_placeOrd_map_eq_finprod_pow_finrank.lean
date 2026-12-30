@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Theorems.Thm_LanglandsTunnell_P2_Artin_resHom_artinFrob_eq_artinFrob_pow_inertiaDeg
 public import Theorems.Thm_M4aHerbrand_Bridge_valued_finiteConorm_apply_and_finprod_pow_eq
 set_option backward.proofsInPublic true

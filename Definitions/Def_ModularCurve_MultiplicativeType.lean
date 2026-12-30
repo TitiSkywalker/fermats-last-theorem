@@ -1,6 +1,17 @@
 module
-public import Mathlib.Algebra.Module.Submodule.Basic
-public import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Group.Subgroup.Defs
+public import Mathlib.Algebra.Module.Defs
+import Mathlib.Algebra.Ring.Action.Basic
+import Mathlib.Data.Finset.Attr
+import Mathlib.Data.Multiset.Defs
+import Mathlib.Algebra.Group.Action.Basic
+import Mathlib.Algebra.Group.Submonoid.Defs
+import Mathlib.Algebra.GroupWithZero.Action.End
+import Mathlib.Algebra.Ring.Hom.Defs
+import Mathlib.Data.List.Perm.Subperm
+import Mathlib.Data.Rat.Init
+import Mathlib.Data.Set.Inclusion
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

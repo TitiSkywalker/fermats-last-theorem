@@ -1,5 +1,6 @@
 module
 public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_nonempty_classGroup_mulEquiv_units_quotient_unitIdeles_sup_range
+public import P2M.Util
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
 set_option backward.proofsInPublic true

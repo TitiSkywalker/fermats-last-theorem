@@ -9,6 +9,7 @@ public import Theorems.Thm_ModularCurve_functionFieldGeneration
 public import Theorems.Thm_ModularCurve_order_jqModC
 public import Theorems.Thm_ModularCurve_deg_qInftyPlaceBar
 public import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

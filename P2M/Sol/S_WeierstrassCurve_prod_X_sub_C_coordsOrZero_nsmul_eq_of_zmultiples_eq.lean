@@ -5,6 +5,7 @@ public import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
 public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
 public import P2M.Sol.S_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
+public import P2M.Util
 public import P2M.Sol.S_WeierstrassCurve_Affine_Point_eval_psiSq_eq_zero_of_smul_eq_zero
 public import P2M.Sol.S_WeierstrassCurve_Affine_evalEval_phi
 public import P2M.Sol.S_WeierstrassCurve_Affine_evalEval_psi_sq

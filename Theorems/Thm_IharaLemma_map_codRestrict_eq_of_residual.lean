@@ -7,6 +7,8 @@ public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import P2M.Util
 public import P2M.Sol.S_IharaLemma_map_codRestrict_eq_of_residual
+public import Mathlib.LinearAlgebra.Dimension.Localization
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

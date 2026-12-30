@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import P2M.Util
 public import P2M.Sol.S_QuaternionAlgebra_IsOrder_forall_exists_smul_add_mul_iff_mul_of_isUnitOf_right
 set_option backward.proofsInPublic true

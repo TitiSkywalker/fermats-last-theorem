@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_ModularCurve_CuspidalClass
 public import Theorems.Thm_ModularCurve_isCusp_iff_ord_neg
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
 public import Theorems.Thm_ModularCurve_ord_cuspZeroBar_coeffEmb_jq
 set_option backward.proofsInPublic true
 set_option Elab.async true

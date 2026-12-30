@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
 set_option backward.proofsInPublic true

@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_MvFormalGroup_BasicV2
+import Mathlib.Algebra.EuclideanDomain.Defs
+import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.GroupTheory.FreeAbelianGroup
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

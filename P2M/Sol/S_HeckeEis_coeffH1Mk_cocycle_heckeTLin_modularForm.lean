@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_ProjectiveLineMatrixAction
 public import Definitions.Def_Gamma0HeckeOperatorHom
 public import Definitions.Def_Gamma0CoeffCohomology
 public import Definitions.Def_Gamma0CoeffCohomologyEigen

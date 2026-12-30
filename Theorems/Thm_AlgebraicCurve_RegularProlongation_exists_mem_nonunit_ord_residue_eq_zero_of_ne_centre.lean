@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_RegularProlongation_exists_mem_nonunit_ord_residue_eq_zero_of_ne_centre
 set_option backward.proofsInPublic true

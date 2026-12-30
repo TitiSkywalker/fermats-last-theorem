@@ -1,8 +1,7 @@
 module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import Mathlib.Algebra.MvPolynomial.Rename
-public import Mathlib.RingTheory.Ideal.Span
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

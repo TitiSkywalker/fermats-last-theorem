@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Mathlib
 
 public import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
 set_option backward.proofsInPublic true

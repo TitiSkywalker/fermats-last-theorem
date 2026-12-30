@@ -1,6 +1,8 @@
 module
 public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Mathlib.FieldTheory.RatFunc.Basic
 public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Mathlib.RingTheory.Norm.Basic
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_CurveModel_sum_mul_eq_zero_of_sum_mul_eq_zero_of_dense_of_germ_eq
 set_option backward.proofsInPublic true

@@ -1,7 +1,9 @@
 module
 public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_HeckeModule_IharaRungDatum
-public import Definitions.Def_HeckeModule_IharaDataAt
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+import Mathlib.RingTheory.Idempotents
+import Mathlib.RingTheory.Localization.AtPrime.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

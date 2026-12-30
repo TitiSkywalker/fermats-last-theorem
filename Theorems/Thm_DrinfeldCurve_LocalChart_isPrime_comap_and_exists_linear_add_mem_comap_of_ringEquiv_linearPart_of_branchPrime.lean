@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_DrinfeldCurve_FunctionField
 public import P2M.Util
 public import P2M.Sol.S_DrinfeldCurve_LocalChart_isPrime_comap_and_exists_linear_add_mem_comap_of_ringEquiv_linearPart_of_branchPrime
 set_option backward.proofsInPublic true

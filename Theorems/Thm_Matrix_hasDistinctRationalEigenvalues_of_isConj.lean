@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_TaylorWiles_Primes
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 public import P2M.Util
 public import P2M.Sol.S_Matrix_hasDistinctRationalEigenvalues_of_isConj
 set_option backward.proofsInPublic true

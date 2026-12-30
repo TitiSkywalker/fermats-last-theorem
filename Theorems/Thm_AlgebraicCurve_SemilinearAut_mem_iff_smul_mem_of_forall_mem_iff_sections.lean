@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_SemistableChartsComap
 public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_SemilinearAut_mem_iff_smul_mem_of_forall_mem_iff_sections

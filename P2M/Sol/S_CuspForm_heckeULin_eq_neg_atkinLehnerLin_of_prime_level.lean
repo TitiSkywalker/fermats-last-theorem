@@ -4,6 +4,7 @@ public import Definitions.Def_CuspForm_AtkinLehnerOperator
 public import Definitions.Def_ModularForm_HeckeOperatorForms
 public import Definitions.Def_CuspForm_LevelLoweringTrace
 public import Theorems.Thm_CuspForm_atkinLehnerLin_atkinLehnerLin
+public import Theorems.Thm_ModularForm_alSlash_alSlash
 public import P2M.Sol.S_ModularForm_S2_Gamma0_one_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true

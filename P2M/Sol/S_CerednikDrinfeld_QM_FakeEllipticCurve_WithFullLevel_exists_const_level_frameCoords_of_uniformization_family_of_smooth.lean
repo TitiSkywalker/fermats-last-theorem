@@ -5,6 +5,7 @@ public import Definitions.Def_AlgebraicCurve_CurveModel
 public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
 public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
 public import P2M.Sol.S_AlgebraicGeometry_IsClosedImmersion_exists_comp_eq_iff_apply_closedPoint_mem_range
 set_option backward.proofsInPublic true
 set_option Elab.async true

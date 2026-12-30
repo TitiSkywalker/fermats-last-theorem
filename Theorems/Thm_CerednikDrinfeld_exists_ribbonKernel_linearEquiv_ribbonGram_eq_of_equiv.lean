@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_Ribbon
+public import Mathlib.Algebra.Exact
+public import Mathlib.Data.ZMod.QuotientRing
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_exists_ribbonKernel_linearEquiv_ribbonGram_eq_of_equiv
 set_option backward.proofsInPublic true

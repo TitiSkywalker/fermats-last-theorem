@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Definitions.Def_GoodReductionJacobian_BareDeformation
 public import P2M.Sol.S_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
 set_option backward.proofsInPublic true

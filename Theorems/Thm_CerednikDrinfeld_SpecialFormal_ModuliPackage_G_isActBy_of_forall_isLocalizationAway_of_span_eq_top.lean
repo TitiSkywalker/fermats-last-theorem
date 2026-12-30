@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_G_isActBy_of_forall_isLocalizationAway_of_span_eq_top
 set_option backward.proofsInPublic true

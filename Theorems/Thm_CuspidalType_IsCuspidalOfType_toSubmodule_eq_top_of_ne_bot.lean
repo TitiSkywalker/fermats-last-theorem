@@ -2,6 +2,7 @@ module
 public import Definitions.Def_CuspidalType_IsCuspidalOfType
 public import P2M.Util
 public import P2M.Sol.S_CuspidalType_IsCuspidalOfType_toSubmodule_eq_top_of_ne_bot
+public import Mathlib.RepresentationTheory.Irreducible
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

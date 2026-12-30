@@ -1,6 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
 public import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
 set_option backward.proofsInPublic true
 set_option Elab.async true

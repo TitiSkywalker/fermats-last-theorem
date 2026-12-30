@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Mathlib
 public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 public import Mathlib.RingTheory.TensorProduct.Quotient
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial

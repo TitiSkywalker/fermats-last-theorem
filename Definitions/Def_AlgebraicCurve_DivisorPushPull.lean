@@ -1,10 +1,8 @@
 module
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import Mathlib.RingTheory.Valuation.LocalSubring
-public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-public import Mathlib.RingTheory.Norm.Basic
-public import Mathlib.LinearAlgebra.Dimension.Free
+import Mathlib.RingTheory.Norm.Basic
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

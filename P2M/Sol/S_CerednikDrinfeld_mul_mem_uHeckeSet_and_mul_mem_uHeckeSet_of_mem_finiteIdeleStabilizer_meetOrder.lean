@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
 public import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
 public import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele

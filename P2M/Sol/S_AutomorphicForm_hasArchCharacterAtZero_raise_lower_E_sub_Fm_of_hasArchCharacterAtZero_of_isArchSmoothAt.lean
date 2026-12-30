@@ -4,6 +4,7 @@ public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
 public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
 public import Definitions.Def_NumberField_PrincipalLevel
 public import Theorems.Thm_AutomorphicForm_hasDerivAt_apply_mul_archRealGLAt_inv_mul_archFlowMatrix_mul
+public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

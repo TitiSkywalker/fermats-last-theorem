@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_leg_eq_and_eq_map_pt_of_map_eq_mk
 set_option backward.proofsInPublic true

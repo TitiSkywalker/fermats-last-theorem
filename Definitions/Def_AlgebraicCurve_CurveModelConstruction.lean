@@ -1,16 +1,20 @@
 module
-public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-public import Mathlib.AlgebraicGeometry.Morphisms.Affine
-public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.ValuativeCriterion
-public import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
-public import Mathlib.AlgebraicGeometry.FunctionField
-public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
-public import Mathlib.AlgebraicGeometry.Limits
-public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
+import Mathlib.AlgebraicGeometry.AlgClosed.Basic
+public import Mathlib.FieldTheory.RatFunc.Basic
+import Mathlib.FieldTheory.RatFunc.Defs
+import Mathlib.RingTheory.DedekindDomain.AdicValuation
 public import Definitions.Def_AlgebraicCurve_CurveModel
-public import Definitions.Def_JacJ1_ChartAlgebra
+import Definitions.Def_JacJ1_ChartAlgebra
 public import Definitions.Def_AlgebraicCurve_CurveModelSmooth
+import Aesop.Tree.Data
+import Std.Time.DateTime.Timestamp
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.LocalRing.ResidueField.Instances
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

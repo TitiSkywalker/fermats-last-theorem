@@ -7,6 +7,7 @@ public import Definitions.Def_AlgebraicCurve_CurveModel
 public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
 public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

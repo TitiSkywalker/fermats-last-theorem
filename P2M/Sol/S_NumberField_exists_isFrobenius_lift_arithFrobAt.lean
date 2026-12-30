@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_TaylorWiles_Primes
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 public import Definitions.Def_FieldTheory_RatAlgClosureGalois
 public import Mathlib.RingTheory.Invariant.Profinite
 public import Mathlib.FieldTheory.Galois.Profinite

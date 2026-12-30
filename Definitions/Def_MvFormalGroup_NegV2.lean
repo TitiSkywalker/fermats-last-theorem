@@ -1,5 +1,15 @@
 module
 public import Definitions.Def_MvFormalGroup_EndRingV2
+import Std.Time.DateTime.Timestamp
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Algebra.Module.Congruence.Defs
+import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.GroupTheory.FreeAbelianGroup
+import Mathlib.LinearAlgebra.LinearPMap
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.SetTheory.Ordinal.Basic
+import Mathlib.Tactic.Module
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

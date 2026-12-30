@@ -1,10 +1,9 @@
 module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Mathlib.RingTheory.Jacobson.Ring
-public import Mathlib.RingTheory.TensorProduct.Nontrivial
-public import Mathlib.RingTheory.TensorProduct.Free
-public import Mathlib.RingTheory.Flat.Basic
-public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
+import Mathlib.RingTheory.Jacobson.Ring
+import Mathlib.RingTheory.TensorProduct.Nontrivial
+import Mathlib.RingTheory.TensorProduct.Free
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

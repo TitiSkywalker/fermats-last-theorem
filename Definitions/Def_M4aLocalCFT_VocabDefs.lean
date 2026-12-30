@@ -1,9 +1,6 @@
 module
 public import Mathlib.RingTheory.Valuation.RamificationGroup
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import Mathlib.RingTheory.AdicCompletion.Basic
-public import Mathlib.Algebra.BigOperators.Pi
-public import Mathlib.Data.Fintype.Card
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

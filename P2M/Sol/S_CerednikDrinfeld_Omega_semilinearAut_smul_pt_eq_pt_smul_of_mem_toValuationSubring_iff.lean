@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
 public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 public import Definitions.Def_ValuationSubring_CompletionDecompositionAction

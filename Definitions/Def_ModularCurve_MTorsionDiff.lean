@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_Module_CommFamilyAnnPart
 public import Definitions.Def_LaurentSeries_HeckeU
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
 public import Definitions.Def_LaurentSeries_HeckeV
 public import Definitions.Def_ModularCurve_QExpansionDiff
 public import Definitions.Def_ModularCurve_JqCoeff

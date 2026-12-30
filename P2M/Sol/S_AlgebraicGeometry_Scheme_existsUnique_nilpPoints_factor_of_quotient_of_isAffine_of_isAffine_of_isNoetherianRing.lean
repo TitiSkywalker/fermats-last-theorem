@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import P2M.Sol.S_RingHom_existsUnique_forall_quotientMap_comp_eq_of_forall_smul_eq_of_isNoetherianRing
 set_option backward.proofsInPublic true
 set_option Elab.async true

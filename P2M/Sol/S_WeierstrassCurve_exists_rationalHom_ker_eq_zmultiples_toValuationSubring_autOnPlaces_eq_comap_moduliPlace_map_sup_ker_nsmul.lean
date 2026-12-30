@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_WeierstrassCurve_RationalEnd
 public import Definitions.Def_ModularCurve_ModuliPlace
 public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Definitions.Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge
 public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
 public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
 public import Definitions.Def_WeierstrassCurve_VeluPointMap

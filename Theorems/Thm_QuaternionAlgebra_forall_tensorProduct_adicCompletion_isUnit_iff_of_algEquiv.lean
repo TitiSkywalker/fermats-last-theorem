@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import P2M.Util
 public import P2M.Sol.S_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_of_algEquiv
 set_option backward.proofsInPublic true

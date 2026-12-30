@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import P2M.Util
 public import P2M.Sol.S_QuaternionAlgebra_det_ringEquiv_tmul_one_eq_algebraMap_nrd
 set_option backward.proofsInPublic true

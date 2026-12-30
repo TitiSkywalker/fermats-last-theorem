@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_AlgebraicGeometry_ProjSpace
 public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_HilbertFunctor_map_mem_iff_tmul_mkQ_piece_eq_zero
 set_option backward.proofsInPublic true

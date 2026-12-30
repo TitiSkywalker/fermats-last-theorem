@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_Patching_SystemTypes
+public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 public import Mathlib.RingTheory.Support

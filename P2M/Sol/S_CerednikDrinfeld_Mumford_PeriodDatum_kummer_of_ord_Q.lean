@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Definitions.Def_CerednikDrinfeld_ToricUniformization
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.RingTheory.PrincipalIdealDomain

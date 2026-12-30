@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Definitions.Def_GoodReductionJacobian_BareDeformation
 public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
 public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap

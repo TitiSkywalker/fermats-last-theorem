@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_CohCarrier_Inst
 public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_ProjectiveLineMatrixAction
 public import Theorems.Thm_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
 set_option backward.proofsInPublic true
 set_option Elab.async true

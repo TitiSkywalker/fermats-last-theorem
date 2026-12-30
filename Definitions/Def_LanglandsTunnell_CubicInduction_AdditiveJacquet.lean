@@ -1,8 +1,8 @@
 module
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.RepresentationTheory.Basic
-public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.Algebra.Valued.LocallyCompact
+import Mathlib.Topology.Algebra.Valued.LocallyCompact
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

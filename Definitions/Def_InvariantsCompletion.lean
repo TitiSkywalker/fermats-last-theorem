@@ -1,5 +1,13 @@
 module
 public import Definitions.Def_CompletionInvariants
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
+import Mathlib.RingTheory.Invariant.Basic
+import Mathlib.Topology.Algebra.Algebra
+import Mathlib.Topology.Algebra.OpenSubgroup
+import Mathlib.Topology.Algebra.UniformRing
 public import Definitions.Def_SemilocalAdicCompletion
 set_option backward.proofsInPublic true
 set_option Elab.async true

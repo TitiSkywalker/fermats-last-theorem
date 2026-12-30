@@ -10,6 +10,8 @@ public import P2M.Sol.S_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_le
 public import P2M.Sol.S_WLight_linearIndependent_complex_of_qExpansion_rational
 public import P2M.Sol.S_ModularForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
 public import P2M.Sol.S_ModularForm_exists_gamma1_frickeRational_sigmaTransport
+public import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import P2M.Sol.S_WLight_isBoundedAtImInfty_iff_qExpansion_coeff_lt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

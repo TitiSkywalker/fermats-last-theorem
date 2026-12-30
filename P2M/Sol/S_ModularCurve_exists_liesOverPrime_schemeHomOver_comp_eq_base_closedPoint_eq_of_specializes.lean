@@ -10,6 +10,7 @@ public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
 public import Definitions.Def_AlgebraicCurve_CurveModel
 public import Definitions.Def_ModularCurve_ReductionModL
 public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
 public import Definitions.Def_JacJ1Iface
 public import Definitions.Def_ModularCurve_QAdicPlace
 set_option backward.proofsInPublic true

@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import Theorems.Thm_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one
 public import P2M.Sol.S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one
+public import P2M.Sol.S_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
 public import P2M.Util
 
 set_option backward.proofsInPublic true

@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_JacJ1Iface
 public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 public import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_finrank_comp_of_finrank_eq_const
 set_option backward.proofsInPublic true
 set_option Elab.async true

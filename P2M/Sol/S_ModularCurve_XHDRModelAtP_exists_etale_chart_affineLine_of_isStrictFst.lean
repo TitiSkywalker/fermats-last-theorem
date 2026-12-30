@@ -5,6 +5,7 @@ public import Definitions.Def_ModularCurve_JHNeronObjectAtP
 public import Definitions.Def_ModularCurve_JHPlaceSpecialization
 public import Definitions.Def_AlgebraicCurve_SemistableCharts
 public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
 public import P2M.Sol.S_AlgebraicGeometry_mem_smoothLocus_of_not_mem_range_of_isClosedImmersion
 set_option backward.proofsInPublic true
 set_option Elab.async true

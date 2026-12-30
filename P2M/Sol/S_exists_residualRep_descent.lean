@@ -1,6 +1,8 @@
 module
 public import Definitions.Def_GaloisRep_Residual
 public import Definitions.Def_TaylorWiles_Primes
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.FieldTheory.Normal.Closure

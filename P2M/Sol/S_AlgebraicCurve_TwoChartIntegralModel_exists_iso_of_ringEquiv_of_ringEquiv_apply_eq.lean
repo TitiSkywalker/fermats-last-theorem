@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,7 +1,10 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Definitions.Def_CerednikDrinfeld_OmegaTubes
 public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
 public import P2M.Sol.S_Module_Invertible_bijective_localizedModule_map_of_not_range_le
 set_option backward.proofsInPublic true

@@ -4,6 +4,8 @@ public import Mathlib.RingTheory.Finiteness.Defs
 public import Definitions.Def_IharaLemma_IdempotentSplitting
 public import P2M.Util
 public import P2M.Sol.S_IharaLemma_exists_pow_smul_corner_mem_maximalIdeal_smul
+public import Mathlib.RingTheory.LocalRing.Quotient
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

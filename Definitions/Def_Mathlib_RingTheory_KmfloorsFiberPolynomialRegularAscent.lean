@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_Mathlib_RingTheory_RegularLocalRingFlatLocalAscent
 public import Definitions.Def_Mathlib_RingTheory_SmoothFieldFiberRegularStalksStandardSmoothReduction
+public import Definitions.Def_Mathlib_RingTheory_SmoothAlgebraOverFieldRegularStalks
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

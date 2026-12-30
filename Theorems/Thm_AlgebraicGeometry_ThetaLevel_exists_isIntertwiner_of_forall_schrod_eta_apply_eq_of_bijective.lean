@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_ThetaLevel_exists_isIntertwiner_of_forall_schrod_eta_apply_eq_of_bijective
 set_option backward.proofsInPublic true

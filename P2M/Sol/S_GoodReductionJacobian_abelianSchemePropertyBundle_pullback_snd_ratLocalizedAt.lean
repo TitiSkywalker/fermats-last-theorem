@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_JacJ1Iface
 public import Definitions.Def_GaloisRep_Flat
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
 set_option backward.proofsInPublic true
 set_option Elab.async true

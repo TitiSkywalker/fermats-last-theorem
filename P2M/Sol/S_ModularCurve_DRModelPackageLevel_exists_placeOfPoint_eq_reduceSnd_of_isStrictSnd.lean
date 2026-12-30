@@ -8,6 +8,8 @@ public import Definitions.Def_ModularCurve_PlaceSpecialization
 public import Definitions.Def_ModularCurve_GlueData
 public import Definitions.Def_ModularCurve_DRModelPackageLevel
 public import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

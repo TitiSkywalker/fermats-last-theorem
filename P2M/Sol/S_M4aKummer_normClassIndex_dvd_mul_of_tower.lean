@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_NarrowRayClassGroup
+public import Mathlib.Data.Fintype.Units
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+public import Mathlib.RingTheory.ClassGroup
 public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 public import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra

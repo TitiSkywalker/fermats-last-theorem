@@ -7,6 +7,7 @@ public import Definitions.Def_FLTPrelim_ModularRep
 public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
 public import Theorems.Thm_ModularForm_alSlash_add_heckeU_alSlash_alSlash
 public import Theorems.Thm_CuspForm_sq_eq_one_of_atkinLehnerLin_eq_smul
+public import Theorems.Thm_ModularForm_alSlash_alSlash
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

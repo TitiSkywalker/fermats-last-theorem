@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_RadialRegion_exists_reparam_across_edge
 set_option backward.proofsInPublic true

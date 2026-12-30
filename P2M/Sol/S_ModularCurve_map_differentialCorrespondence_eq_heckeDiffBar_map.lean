@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_HeckeDifferential
 public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
 public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_DivisorialWeilPairingData_pair_eq_pair_of_coe_eq_nsmul
 set_option backward.proofsInPublic true

@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_ArithmeticGalois
 public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
 public import Definitions.Def_ModularCurve_AtkinLehnerPartial
 public import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
 set_option backward.proofsInPublic true

@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_PeuRamifiee
+public import Definitions.Def_ModularCurve_AtPPackage
 public import Theorems.Thm_FreyPackage_p_dvd_padicValRat_freyCurve_discr
 set_option backward.proofsInPublic true
 set_option Elab.async true

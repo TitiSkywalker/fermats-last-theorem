@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_NumberField_AdelicFourier
+public import Mathlib.Analysis.Fourier.FourierTransform
 public import P2M.Util
 import all Mathlib.Analysis.Calculus.BumpFunction.Basic
 public import Mathlib.Analysis.Calculus.BumpFunction.Basic

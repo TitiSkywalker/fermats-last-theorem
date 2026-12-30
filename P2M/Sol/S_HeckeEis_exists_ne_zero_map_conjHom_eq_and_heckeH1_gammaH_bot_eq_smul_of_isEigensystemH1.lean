@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_ProjectiveLineMatrixAction
 public import Definitions.Def_CuspidalType_IsCuspidalOfType
 public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_GroupCohomology_TransferHecke

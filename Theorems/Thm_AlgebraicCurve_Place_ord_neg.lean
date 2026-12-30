@@ -3,6 +3,8 @@ public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_Place_ord_neg
 public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Mathlib.RingTheory.DedekindDomain.Factorization
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

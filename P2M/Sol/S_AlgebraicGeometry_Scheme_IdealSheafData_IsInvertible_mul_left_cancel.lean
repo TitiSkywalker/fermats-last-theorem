@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_IdealSheafHom
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

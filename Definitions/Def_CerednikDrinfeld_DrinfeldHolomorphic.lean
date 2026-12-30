@@ -1,6 +1,8 @@
 module
 public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_MumfordQuotient
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import Mathlib.Topology.Algebra.Valued.ValuationTopology
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Algebra.Polynomial.Eval.Defs

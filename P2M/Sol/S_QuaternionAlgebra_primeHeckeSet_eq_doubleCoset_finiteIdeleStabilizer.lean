@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
 public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem

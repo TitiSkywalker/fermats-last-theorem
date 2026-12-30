@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Definitions.Def_RatIdele_Normalizer
 public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
 set_option backward.proofsInPublic true

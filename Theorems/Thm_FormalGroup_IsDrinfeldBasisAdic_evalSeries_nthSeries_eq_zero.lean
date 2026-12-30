@@ -1,9 +1,12 @@
 module
 public import Definitions.Def_FormalGroup_NSeries
+public import Mathlib
 public import Definitions.Def_FormalGroup_DrinfeldBasis
 public import Definitions.Def_FormalGroup_PointTransport
 public import P2M.Util
 public import P2M.Sol.S_FormalGroup_IsDrinfeldBasisAdic_evalSeries_nthSeries_eq_zero
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_OfFormalGroupV2
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+public import Definitions.Def_M4aHerbrand_GenuineDescent
 public import Definitions.Def_AutomorphicForm_GodementSection
 public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 public import Definitions.Def_AutomorphicForm_TwistedCommutant

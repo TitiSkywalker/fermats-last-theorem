@@ -4,6 +4,10 @@ public import Definitions.Def_FLTPrelim_Modularity
 public import Definitions.Def_FreyPackage_LevelRaising
 public import Definitions.Def_CuspForm_IntegralStructure
 public import Theorems.Thm_CuspForm_hasIntegralStructure_two
+public import Theorems.Thm_CuspForm_exists_form_of_functional_span_heckeAlgebra
+public import Theorems.Thm_CuspForm_finrank_span_heckeAlgebra_eq_finrank
+public import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
+public import Theorems.Thm_CuspForm_qCoeffLinear_apply
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

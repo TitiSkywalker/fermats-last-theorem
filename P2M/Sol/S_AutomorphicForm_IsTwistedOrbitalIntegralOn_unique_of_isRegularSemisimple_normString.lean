@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import P2M.Sol.S_MeasureTheory_integral_mul_eq_integral_mul_of_integral_subgroup_translate_eq_one
 set_option backward.proofsInPublic true
 set_option Elab.async true

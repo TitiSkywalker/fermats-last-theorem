@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import Mathlib
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

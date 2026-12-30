@@ -9,6 +9,7 @@ public import Definitions.Def_CuspForm_HeckeAlgebra
 
 public import Theorems.Thm_HeckeEis_finite_int_heckeAlgebra
 public import Theorems.Thm_HeckeEis_exists_coeffH1par_int_modp_eigenclass_of_eigenform
+public import P2M.Sol.S_DeligneSerre_exists_modP_eigenvector_of_complex_eigenvector
 public import P2M.Sol.S_DeligneSerre_exists_eigencharacter_of_annihilator_le
 public import P2M.Sol.S_CuspForm_finiteDimensional_cuspForm
 set_option backward.proofsInPublic true

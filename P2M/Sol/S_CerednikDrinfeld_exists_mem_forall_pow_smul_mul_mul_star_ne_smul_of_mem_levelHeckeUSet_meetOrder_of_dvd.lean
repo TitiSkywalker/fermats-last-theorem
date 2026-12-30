@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Definitions.Def_CerednikDrinfeld_HeckeTower
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
 public import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox

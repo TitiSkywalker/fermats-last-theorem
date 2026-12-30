@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import P2M.Util
 public import P2M.Sol.S_AutomorphicForm_exists_twistedConj_eq_diagonal_and_norm_eq_of_conj_normString_eq_diagonal_of_ne
 set_option backward.proofsInPublic true

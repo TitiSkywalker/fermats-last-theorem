@@ -4,6 +4,8 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Theorems.Thm_AlgebraicCurve_Place_ramificationIndex_eq_of_restrict_eq
 public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_of_restrict_eq
 public import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg_fiberOver
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

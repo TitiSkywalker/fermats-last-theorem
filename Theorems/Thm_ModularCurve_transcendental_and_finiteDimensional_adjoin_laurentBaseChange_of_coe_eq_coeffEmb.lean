@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_LaurentCoeff
 public import P2M.Util
 public import P2M.Sol.S_ModularCurve_transcendental_and_finiteDimensional_adjoin_laurentBaseChange_of_coe_eq_coeffEmb
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

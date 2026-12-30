@@ -1,6 +1,5 @@
 module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
-public import Mathlib.CategoryTheory.Adjunction.Mates
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

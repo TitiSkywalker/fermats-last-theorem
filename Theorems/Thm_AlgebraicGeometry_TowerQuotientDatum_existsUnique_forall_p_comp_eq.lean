@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_TowerQuotientDatum_existsUnique_forall_p_comp_eq
 set_option backward.proofsInPublic true

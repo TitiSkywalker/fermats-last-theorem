@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_SL2Elementary
 public import P2M.Sol.S_WeierstrassCurve_exists_algEquiv_map_eq_of_addOrderOf_eq_of_transcendental_j
+public import Theorems.Thm_AddAut_exists_mem_apply_eq_of_addOrderOf_eq_of_transvection_mem
 public import Theorems.Thm_ModularCurve_closure_elemSet_eq_top
 public import P2M.Util
 

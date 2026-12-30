@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Algebra.Group.Submonoid.Membership
 public import P2M.Util
 public import P2M.Sol.S_LanglandsTunnell_ExplicitLift_map_red_injOn_closure

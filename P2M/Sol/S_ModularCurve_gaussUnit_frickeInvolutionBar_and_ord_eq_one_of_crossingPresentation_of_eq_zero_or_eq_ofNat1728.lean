@@ -10,6 +10,7 @@ public import Definitions.Def_ModularCurve_NodeDescent
 public import Definitions.Def_AlgebraicCurve_SemistableCharts
 public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

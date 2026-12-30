@@ -1,8 +1,10 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
 public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
 public import Definitions.Def_ModularCurve_KatzLevelPUniversal
 public import Definitions.Def_ModularCurve_KatzLevelPClassifyingMaps
 public import P2M.Sol.S_WeierstrassCurve_separable_prePsi_of_isUnit

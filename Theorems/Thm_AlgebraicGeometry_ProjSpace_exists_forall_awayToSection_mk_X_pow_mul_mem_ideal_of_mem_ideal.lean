@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_AlgebraicGeometry_ProjSpace
 public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_ProjSpace_exists_forall_awayToSection_mk_X_pow_mul_mem_ideal_of_mem_ideal
 set_option backward.proofsInPublic true

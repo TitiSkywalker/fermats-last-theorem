@@ -1,6 +1,9 @@
 module
 public import Definitions.Def_ModularCurve_CharPReduction
 public import Definitions.Def_ModularCurve_LaurentDescent
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Mathlib.Algebra.Module.LinearMap.Rat
+public import Mathlib.FieldTheory.LinearDisjoint
 public import Mathlib.RingTheory.Polynomial.IsIntegral
 set_option backward.proofsInPublic true
 set_option Elab.async true

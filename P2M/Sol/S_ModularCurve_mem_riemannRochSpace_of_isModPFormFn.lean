@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_X0ModL
 public import Definitions.Def_AlgebraicCurve_Repartitions
 public import Definitions.Def_ModularCurve_ModPFormFn
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

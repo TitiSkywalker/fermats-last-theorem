@@ -8,6 +8,7 @@ public import Definitions.Def_PDivisibleGroup_Points
 public import P2M.Sol.S_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
 public import P2M.Sol.S_AlgHom_exists_comp_eq_of_faithfullyFlat_of_isAlgClosed
 public import P2M.Sol.S_HopfAlgebra_faithfullyFlat_of_isReduced_of_isAlgClosed
+public import P2M.Sol.S_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

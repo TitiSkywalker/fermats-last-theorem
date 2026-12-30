@@ -2,6 +2,7 @@ module
 public import Definitions.Def_AdelicDock_LocalEmbedding
 public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_NumberField_PrincipalLevel
 public import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
 public import Definitions.Def_LocalLanglands_HeckeCosetLocal

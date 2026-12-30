@@ -1,6 +1,8 @@
 module
 public import Definitions.Def_CuspForm_AdelicLift
 public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+public import P2M.Sol.S_Int_exists_modEq_and_modEq_and_isCoprime
+public import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

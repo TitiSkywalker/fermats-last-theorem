@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_ThetaLevel_eq_one_of_mem_gam_of_forall_schrodMat_apply_eq
 set_option backward.proofsInPublic true

@@ -1,6 +1,9 @@
 module
 public import Definitions.Def_NarrowRayClassGroup
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 public import Mathlib.RingTheory.DedekindDomain.Different
+import Aesop.Tree.Data
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,6 +2,9 @@ module
 
 public import Mathlib
 public import P2M.Sol.S_HopfAlgebra_exists_weilRestriction_of_etale
+public import P2M.Sol.S_Algebra_exists_weilRestriction_points_equiv
+public import P2M.Sol.S_Algebra_finite_and_flat_of_weilRestriction_points_equiv
+public import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_algEquiv_of_natural_mul
 public import P2M.Sol.S_Bialgebra_bijective_convMul_comp_includeRight_baseChange
 public import P2M.Sol.S_Algebra_Etale_finite_and_bijective_lift_pi_algHom_algebraicClosure
 public import P2M.Util

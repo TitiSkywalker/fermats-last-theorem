@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_HeckeModule_IharaDataAt
 public import Definitions.Def_CohCarrier_Tower
 public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
 set_option backward.proofsInPublic true

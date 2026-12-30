@@ -4,7 +4,9 @@ public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
 public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import P2M.Util
 public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_IdealSheafHom
 public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_flat_subschemeIota_mul_comp_of_isInvertible
 set_option backward.proofsInPublic true
 set_option Elab.async true

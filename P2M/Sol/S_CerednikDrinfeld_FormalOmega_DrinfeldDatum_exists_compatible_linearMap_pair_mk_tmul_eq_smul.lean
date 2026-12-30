@@ -1,6 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Definitions.Def_CerednikDrinfeld_OmegaTubes
 public import P2M.Sol.S_LocalizedModule_exists_linearMap_mk_tmul_eq_smul_of_forall_exists_eq_mk
 set_option backward.proofsInPublic true
 set_option Elab.async true

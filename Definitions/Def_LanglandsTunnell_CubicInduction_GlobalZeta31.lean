@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Definitions.Def_NumberField_IdeleProductMeasure
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_EdgeFamily_edgeRingCharP_eq_comp_of_apply_xi_eq_zero_of_apply_eta_eq_zero
 set_option backward.proofsInPublic true

@@ -1,7 +1,15 @@
 module
 public import Mathlib.RingTheory.MvPowerSeries.Basic
-public import Mathlib.RingTheory.Ideal.Maps
-public import Mathlib.RingTheory.Ideal.Operations
+import Mathlib.Algebra.Order.Ring.WithTop
+import Mathlib.Data.ENat.Defs
+import Mathlib.Order.RelSeries
+public import Mathlib.RingTheory.Ideal.Span
+import Mathlib.Algebra.Ring.Idempotent
+import Mathlib.Data.Fintype.Pigeonhole
+import Mathlib.Data.Rel
+import Mathlib.RingTheory.Ideal.Lattice
+import Mathlib.Tactic.Ring
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

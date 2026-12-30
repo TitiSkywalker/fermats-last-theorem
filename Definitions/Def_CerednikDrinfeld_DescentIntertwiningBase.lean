@@ -1,8 +1,11 @@
 module
 public import Definitions.Def_CerednikDrinfeld_HeckeTower
 public import Definitions.Def_CerednikDrinfeld_MumfordQuotient
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Mathlib
 public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_ValuationSubring_CompletionDecompositionAction
 public import Definitions.Def_EllipticCurve_FrobeniusTrace
 set_option backward.proofsInPublic true
 set_option Elab.async true

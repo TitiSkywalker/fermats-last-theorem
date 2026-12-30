@@ -2,6 +2,8 @@ module
 public import Definitions.Def_NumberField_AdelicHaar
 public import Definitions.Def_NumberField_AdelicBox
 public import Definitions.Def_M4aHerbrand_ModuleTopologyBridge
+public import Mathlib.Topology.Algebra.Group.OpenMapping
+public import Mathlib.Topology.Baire.LocallyCompactRegular
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

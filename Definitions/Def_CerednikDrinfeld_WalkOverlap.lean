@@ -1,8 +1,32 @@
 module
-public import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
-public import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
-public import Mathlib.Algebra.BigOperators.Group.List.Basic
-public import Mathlib.Tactic.Ring
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+import Mathlib.Data.FunLike.Fintype
+import Mathlib.Algebra.Group.Equiv.Opposite
+import Mathlib.Algebra.Group.TypeTags.Basic
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Combinatorics.SimpleGraph.Dart
+import Mathlib.Data.Int.Cast.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Canonical
+import Mathlib.Algebra.Order.Sub.Basic
+public import Mathlib.Tactic.Ring.RingNF
+import Mathlib.Algebra.Group.WithOne.Map
+import Mathlib.Algebra.GroupWithZero.Regular
+import Mathlib.Algebra.GroupWithZero.WithZero
+import Mathlib.Algebra.Order.AddGroupWithTop
+import Mathlib.Algebra.Order.Group.Defs
+import Mathlib.Algebra.Order.Group.Int
+import Mathlib.Algebra.Order.Group.Units
+import Mathlib.Algebra.Order.Monoid.OrderDual
+import Mathlib.Algebra.Order.Monoid.TypeTags
+import Mathlib.Tactic.Ring.Basic
+import Mathlib.Tactic.TryThis
+import Mathlib.Util.AtomM.Recurse
+import Aesop.Tree.Data
+import Lean.Elab.AssertExists
+import Lean.Elab.DefView
+import Lean.Server.FileWorker.SemanticHighlighting
+import Lean.Server.GoTo
+import Std.Time.Zoned.Database.TZdb
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

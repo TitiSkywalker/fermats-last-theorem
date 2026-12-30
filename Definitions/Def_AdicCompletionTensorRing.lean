@@ -1,6 +1,13 @@
 module
 public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import Definitions.Def_AdicCompletionRingFunctoriality
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.Lie.Submodule
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Topology.Algebra.Algebra
+import Mathlib.Topology.Algebra.UniformRing
 public import Definitions.Def_AdicCompletionRestrictScalars
 set_option backward.proofsInPublic true
 set_option Elab.async true

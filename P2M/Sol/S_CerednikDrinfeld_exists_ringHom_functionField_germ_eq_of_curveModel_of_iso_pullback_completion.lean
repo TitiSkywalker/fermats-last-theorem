@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_AlgebraicCurve_CurveModel
 public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_ValuationSubring_CompletionDecompositionAction
 public import Theorems.Thm_AlgebraicGeometry_functionField_pullback_generates_and_linearIndependent
 set_option backward.proofsInPublic true
 set_option Elab.async true

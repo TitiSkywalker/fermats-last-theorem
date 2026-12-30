@@ -2,6 +2,13 @@ module
 public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
 public import P2M.Util
 public import P2M.Sol.S_AutomorphicForm_GL2Twisted_unitaryAverage_translate
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.LinearAlgebra.Complex.Determinant
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.RingTheory.Complex
+public import Mathlib.RingTheory.Norm.Transitivity
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

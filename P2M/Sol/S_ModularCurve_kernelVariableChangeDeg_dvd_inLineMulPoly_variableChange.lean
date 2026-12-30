@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_WeierstrassH1Pow
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
 public import P2M.Sol.S_WeierstrassCurve_eval_PsiSq_variableChange
 public import P2M.Sol.S_WeierstrassCurve_eval_Phi_variableChange
 set_option backward.proofsInPublic true

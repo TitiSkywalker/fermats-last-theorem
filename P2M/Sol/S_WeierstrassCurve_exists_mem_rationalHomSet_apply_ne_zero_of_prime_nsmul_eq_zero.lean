@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import Definitions.Def_WeierstrassCurve_RationalEnd
 public import Definitions.Def_DualIsogenyAPI
 public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet

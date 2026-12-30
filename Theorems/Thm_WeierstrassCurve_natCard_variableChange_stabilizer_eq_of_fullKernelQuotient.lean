@@ -5,6 +5,7 @@ public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
 public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 public import P2M.Sol.S_WeierstrassCurve_natCard_variableChange_stabilizer_eq_of_fullKernelQuotient
+public import Theorems.Thm_WeierstrassCurve_exists_fullKernelHom
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

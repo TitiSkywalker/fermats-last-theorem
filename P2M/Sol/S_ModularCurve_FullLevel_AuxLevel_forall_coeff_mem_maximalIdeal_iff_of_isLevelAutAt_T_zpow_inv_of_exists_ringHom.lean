@@ -6,6 +6,7 @@ public import Definitions.Def_ModularCurve_SupersingularModuli
 public import Definitions.Def_ModularCurve_FullLevelJacobian
 public import Definitions.Def_DrinfeldCurve_CoordRing
 public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_DrinfeldCurve_FunctionField
 public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 public import Definitions.Def_ModularCurve_UVCrossingModel
 public import Definitions.Def_AlgebraicCurve_ConstantReduction

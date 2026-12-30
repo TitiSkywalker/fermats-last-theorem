@@ -3,6 +3,8 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_SupersingularModuli
 public import Definitions.Def_WeierstrassCurve_ProjModel
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 public import Theorems.Thm_ModularCurve_ModuliPoint_mk_eq_mk_iff_step

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
 set_option backward.proofsInPublic true

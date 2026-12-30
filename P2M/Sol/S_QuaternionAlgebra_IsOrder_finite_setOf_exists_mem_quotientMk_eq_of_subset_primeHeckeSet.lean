@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_forall_sub_algebraMap_mem_adicCompletionIntegers
 set_option backward.proofsInPublic true
 set_option Elab.async true

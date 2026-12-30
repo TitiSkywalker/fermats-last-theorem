@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_WeierstrassProjModel_kw_pcmpin_chartIso_inv_cover_fst_over
 set_option backward.proofsInPublic true

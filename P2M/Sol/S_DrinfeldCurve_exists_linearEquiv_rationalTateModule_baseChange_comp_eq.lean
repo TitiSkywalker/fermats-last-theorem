@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Definitions.Def_ModularCurve_JZeroTateModule
 public import Mathlib.RepresentationTheory.Basic
 public import P2M.Util

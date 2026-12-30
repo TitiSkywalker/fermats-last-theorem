@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import Definitions.Def_AlgebraicCurve_Correspondence
 public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 public import Theorems.Thm_AlgebraicCurve_Place_eq_of_toValuationSubring_le

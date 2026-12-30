@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
 set_option backward.proofsInPublic true
 set_option Elab.async true

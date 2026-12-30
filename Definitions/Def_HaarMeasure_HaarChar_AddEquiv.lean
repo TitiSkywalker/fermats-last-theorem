@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
 public import Definitions.Def_Mathlib_MeasureTheory_Constructions_BorelSpace_RestrictedProduct
 public import Definitions.Def_Mathlib_MeasureTheory_Group_Measure
+public import Definitions.Def_Mathlib_MeasureTheory_Group_Action
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

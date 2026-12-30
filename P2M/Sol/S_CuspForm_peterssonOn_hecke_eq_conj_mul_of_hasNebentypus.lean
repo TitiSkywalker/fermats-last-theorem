@@ -4,6 +4,10 @@ public import Definitions.Def_ModularForm_HeckeOperator
 public import Definitions.Def_CuspForm_PrimitiveFormGamma1
 public import Definitions.Def_CuspForm_PeterssonOn
 public import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
+public import Definitions.Def_AutomorphicForm_EisensteinScattering
+public import Definitions.Def_AutomorphicForm_FundamentalDomainExactVolume
+public import Definitions.Def_AutomorphicForm_Gamma0ExactVolume
+public import Definitions.Def_AutomorphicForm_TruncatedDomainPartition
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

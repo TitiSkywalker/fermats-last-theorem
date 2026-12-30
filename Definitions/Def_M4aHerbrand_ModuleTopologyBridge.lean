@@ -1,11 +1,8 @@
 module
 
 public import Mathlib.NumberTheory.NumberField.AdeleRing
-public import Mathlib.Topology.Algebra.Module.ModuleTopology
-public import Mathlib.Topology.Algebra.Group.OpenMapping
-public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.RingTheory.TensorProduct.Free
-public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+import Mathlib.Topology.Algebra.Group.OpenMapping
+import Mathlib.Topology.Baire.LocallyCompactRegular
 
 set_option backward.proofsInPublic true
 set_option Elab.async true

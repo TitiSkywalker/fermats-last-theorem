@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
 public import Definitions.Def_AlgebraicCurve_KaehlerToFunctionField
+public import Definitions.Def_AlgebraicCurve_PlacesOf
 public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_kaehlerSections
 set_option backward.proofsInPublic true
 set_option Elab.async true

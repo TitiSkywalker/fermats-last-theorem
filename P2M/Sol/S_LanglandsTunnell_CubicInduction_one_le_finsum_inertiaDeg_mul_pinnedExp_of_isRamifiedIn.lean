@@ -1,6 +1,7 @@
 module
 public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
 public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

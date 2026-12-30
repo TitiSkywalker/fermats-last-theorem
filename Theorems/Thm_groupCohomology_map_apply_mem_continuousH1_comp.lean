@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_groupCohomology_map_apply_mem_continuousH1_comp
 set_option backward.proofsInPublic true

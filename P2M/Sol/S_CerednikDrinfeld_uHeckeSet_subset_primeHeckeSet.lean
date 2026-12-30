@@ -1,6 +1,8 @@
 module
 public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
 set_option backward.proofsInPublic true
 set_option Elab.async true

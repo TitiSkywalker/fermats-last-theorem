@@ -2,6 +2,8 @@ module
 public import Definitions.Def_CohCarrier_Inst
 public import Definitions.Def_ModularCurve_PeriodMap
 public import Definitions.Def_CohCarrier_LevelPairing
+import Aesop.Search.SearchM
+import Lean.Elab.DefView
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

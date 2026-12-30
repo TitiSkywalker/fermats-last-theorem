@@ -1,6 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

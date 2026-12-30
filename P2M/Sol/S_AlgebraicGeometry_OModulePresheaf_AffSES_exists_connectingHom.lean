@@ -2,6 +2,7 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.RingTheory.Noetherian.Basic
 public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Mathlib
 public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
 set_option backward.proofsInPublic true
 set_option Elab.async true

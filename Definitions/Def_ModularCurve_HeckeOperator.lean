@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Mathlib.RingTheory.Norm.Basic
 public import Definitions.Def_ModularCurve_ArithmeticGalois
 set_option backward.proofsInPublic true
 set_option Elab.async true

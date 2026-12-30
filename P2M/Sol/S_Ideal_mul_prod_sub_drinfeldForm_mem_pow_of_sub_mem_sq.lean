@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import P2M.Util
 public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_DrinfeldCurve_FunctionField
 public import Definitions.Def_FormalGroup_NSeries
 public import Definitions.Def_FormalGroup_DrinfeldBasis
 public import Definitions.Def_FormalGroup_PointTransport

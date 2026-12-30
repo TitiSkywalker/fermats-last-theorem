@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_MumfordQuotient
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_Mumford_div_mem_invariantFieldOf_of_smul_eq_algebraMap_mul
 set_option backward.proofsInPublic true

@@ -1,6 +1,8 @@
 module
 public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.RingTheory.Kaehler.Basic
+import Std.Time.Date.Unit.Week
+import Std.Time.Date.Unit.Year
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

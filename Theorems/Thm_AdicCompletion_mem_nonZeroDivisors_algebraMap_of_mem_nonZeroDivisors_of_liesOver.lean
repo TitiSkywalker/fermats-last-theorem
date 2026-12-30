@@ -3,6 +3,8 @@ public import Mathlib
 public import Definitions.Def_AdicCompletionGaloisAction
 public import P2M.Util
 public import P2M.Sol.S_AdicCompletion_mem_nonZeroDivisors_algebraMap_of_mem_nonZeroDivisors_of_liesOver
+public import Definitions.Def_AdicCompletionTensorRing
+public import Definitions.Def_SemilocalAdicCompletion
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_DrinfeldCurve_FunctionField
 public import P2M.Sol.S_IsRegularLocalRing_exists_algEquiv_mvPowerSeries_quotient_span_C_sub_of_maximalIdeal_eq_span_pair
 set_option backward.proofsInPublic true
 set_option Elab.async true

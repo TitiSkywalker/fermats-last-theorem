@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import Definitions.Def_HahnSeries_RamificationBound
+public import Mathlib
 public import Definitions.Def_ModularCurve_PhiGen
 public import Definitions.Def_ModularCurve_MazurStepThreeInputs
 public import P2M.Util

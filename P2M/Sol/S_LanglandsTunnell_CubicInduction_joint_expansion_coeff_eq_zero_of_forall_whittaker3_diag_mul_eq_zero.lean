@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
 public import P2M.Sol.S_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
 set_option backward.proofsInPublic true
 set_option Elab.async true

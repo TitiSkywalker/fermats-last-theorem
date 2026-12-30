@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_FLTPrelim_Ramification
 public import Definitions.Def_GroupCohomology_Kummer
 public import Theorems.Thm_groupCohomology_Kummer_exists_kummerCocycle_eq_of_isMulCocycle1_of_level
 set_option backward.proofsInPublic true

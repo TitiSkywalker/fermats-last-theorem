@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_Place_evalAt_mul
 set_option backward.proofsInPublic true

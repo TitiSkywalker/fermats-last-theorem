@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
 public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
 public import Definitions.Def_CerednikDrinfeld_RigidifiedPairClassModel
 public import P2M.Sol.S_IsLocalization_Away_exists_span_range_mul_eq_top_of_span_eq_top

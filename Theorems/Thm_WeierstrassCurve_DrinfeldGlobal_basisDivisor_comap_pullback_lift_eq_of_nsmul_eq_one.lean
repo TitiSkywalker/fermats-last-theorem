@@ -2,6 +2,9 @@ module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_ProjModel
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
 public import P2M.Util
 public import P2M.Sol.S_WeierstrassCurve_DrinfeldGlobal_basisDivisor_comap_pullback_lift_eq_of_nsmul_eq_one
 set_option backward.proofsInPublic true

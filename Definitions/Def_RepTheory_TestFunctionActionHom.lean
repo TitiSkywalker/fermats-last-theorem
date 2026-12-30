@@ -2,6 +2,7 @@ module
 public import Definitions.Def_RepTheory_TestFunctionAction
 public import Definitions.Def_LanglandsTunnell_SchwartzBruhatSpace
 public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.Algebra.GroupWithZero.Action.End
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Data.Complex.Basic

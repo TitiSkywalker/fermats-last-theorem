@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_DivisorialWeilPairingData_pair_semilinearSmul

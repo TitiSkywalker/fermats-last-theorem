@@ -2,6 +2,8 @@ module
 public import Mathlib
 public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 public import Definitions.Def_FreyPackage_ModMCarrier_OldSublattice
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_FreyPackage_ModMCarrier_LatticeRed
 public import Theorems.Thm_CuspForm_eq_zero_of_coe_add_slash_heckeDiagMatrix_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Mathlib
 public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 public import Mathlib.RingTheory.LocalProperties.Reduced
 public import P2M.Util

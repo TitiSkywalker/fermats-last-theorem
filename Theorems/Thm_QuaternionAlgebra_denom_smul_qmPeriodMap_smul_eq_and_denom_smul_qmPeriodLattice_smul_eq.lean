@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_QuaternionAlgebra_Order
+public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
 public import P2M.Util
 public import P2M.Sol.S_QuaternionAlgebra_denom_smul_qmPeriodMap_smul_eq_and_denom_smul_qmPeriodLattice_smul_eq

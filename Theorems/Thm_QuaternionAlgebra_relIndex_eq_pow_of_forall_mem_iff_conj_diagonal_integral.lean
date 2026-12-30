@@ -1,7 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import P2M.Util
 public import P2M.Sol.S_QuaternionAlgebra_relIndex_eq_pow_of_forall_mem_iff_conj_diagonal_integral
 set_option backward.proofsInPublic true

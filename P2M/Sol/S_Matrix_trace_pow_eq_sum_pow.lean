@@ -1,6 +1,8 @@
 module
 
 public import Definitions.Def_TaylorWiles_Primes
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 public import P2M.Util
 
 set_option backward.proofsInPublic true

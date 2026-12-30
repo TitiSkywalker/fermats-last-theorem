@@ -1,11 +1,13 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_AutomorphicForm_FormalBaseChange
 public import Definitions.Def_NumberField_PrincipalLevel
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_LanglandsTunnell_ConverseData
 public import Definitions.Def_LocalLanglands_HeckeCosetLocal
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Definitions.Def_TwistedNormClasses
 public import Definitions.Def_AdelicDock_LocalEmbedding
 public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
@@ -18,6 +20,7 @@ public import Definitions.Def_AutomorphicForm_BaseChangePlaces
 public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
 public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Theorems.Thm_M4aHerbrand_GenuineDescent_isClosedEmbedding_unitsMap_genuineBaseChange
+public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

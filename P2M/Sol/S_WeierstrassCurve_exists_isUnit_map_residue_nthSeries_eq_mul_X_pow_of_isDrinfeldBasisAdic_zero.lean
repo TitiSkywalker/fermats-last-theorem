@@ -7,6 +7,9 @@ public import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_
 public import Definitions.Def_WeierstrassCurve_FormalGroup
 public import Definitions.Def_WeierstrassCurve_ProjModel
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
 public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_MvFormalGroup_NegV2
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Theorems.Thm_CerednikDrinfeld_FormalODModule_finite_and_projective_kerAlgebra_of_X_pow_mem
 set_option backward.proofsInPublic true
 set_option Elab.async true

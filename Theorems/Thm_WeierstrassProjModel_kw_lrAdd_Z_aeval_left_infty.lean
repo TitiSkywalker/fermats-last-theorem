@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_WeierstrassProjModel_kw_lrAdd_Z_aeval_left_infty
 set_option backward.proofsInPublic true

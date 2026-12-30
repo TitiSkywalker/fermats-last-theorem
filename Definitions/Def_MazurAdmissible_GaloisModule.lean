@@ -1,13 +1,14 @@
 module
-public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-public import Mathlib.FieldTheory.KrullTopology
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-public import Mathlib.RingTheory.HopfAlgebra.Basic
-public import Mathlib.RingTheory.Flat.Basic
-public import Mathlib.RingTheory.Finiteness.Defs
-public import Mathlib.RingTheory.TensorProduct.Maps
-public import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Algebra.WithConv
+import Mathlib.RingTheory.Bialgebra.Basic
+import Mathlib.RingTheory.Coalgebra.Basic
+import Mathlib.Tactic.SuppressCompilation
+import Mathlib.RingTheory.Flat.Basic
 public import Definitions.Def_Compat_Mathlib430
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

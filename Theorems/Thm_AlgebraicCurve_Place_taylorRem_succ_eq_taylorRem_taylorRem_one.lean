@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_Place_taylorRem_succ_eq_taylorRem_taylorRem_one
 set_option backward.proofsInPublic true

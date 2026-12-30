@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

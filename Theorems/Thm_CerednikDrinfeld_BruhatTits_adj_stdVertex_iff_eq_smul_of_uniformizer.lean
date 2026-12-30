@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Mathlib.FieldTheory.IsAlgClosed.Basic

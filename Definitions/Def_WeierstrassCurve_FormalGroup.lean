@@ -1,11 +1,8 @@
 module
 public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.FormalGroup.Basic
-public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
-public import Mathlib.RingTheory.MvPowerSeries.Evaluation
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

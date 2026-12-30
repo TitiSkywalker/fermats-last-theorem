@@ -2,6 +2,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import P2M.Util
 public import P2M.Sol.S_RepTheory_IsometricRep_exists_finiteDimensional_inf_fixedVectors_of_isCompactOperator
 set_option backward.proofsInPublic true

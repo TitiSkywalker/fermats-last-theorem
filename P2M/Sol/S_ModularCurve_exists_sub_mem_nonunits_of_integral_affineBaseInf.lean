@@ -2,6 +2,8 @@ module
 public import Definitions.Def_ModularCurve_FibreModel
 public import Definitions.Def_ModularCurve_ArithmeticGalois
 public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic

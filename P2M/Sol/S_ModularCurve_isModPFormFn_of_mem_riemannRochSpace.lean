@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_X0ModL
 public import Definitions.Def_AlgebraicCurve_Repartitions
 public import Definitions.Def_ModularCurve_ModPFormFn
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
 public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_mem_toValuationSubring
 set_option backward.proofsInPublic true
 set_option Elab.async true

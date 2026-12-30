@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_JqCoeff
 public import P2M.Sol.S_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
 public import P2M.Sol.S_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
 set_option backward.proofsInPublic true

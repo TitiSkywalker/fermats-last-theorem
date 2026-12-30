@@ -5,6 +5,7 @@ public import Definitions.Def_CuspidalType_IsCuspidalOfType
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 public import P2M.Util
 public import P2M.Sol.S_HeckeCohomology_map_conjHom_eq_diamondRaw_and_heckeH1_diagElem_eq_heckeT_of_forall_cocycles_apply_eq_apply
+public import Mathlib
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

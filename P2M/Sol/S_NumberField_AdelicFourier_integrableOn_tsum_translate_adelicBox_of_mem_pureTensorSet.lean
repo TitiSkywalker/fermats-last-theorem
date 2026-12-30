@@ -2,6 +2,7 @@ module
 public import Definitions.Def_NumberField_AdelicFourier
 public import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
 public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Mathlib
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

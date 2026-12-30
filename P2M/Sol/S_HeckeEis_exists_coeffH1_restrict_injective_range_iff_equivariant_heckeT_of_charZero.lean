@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_ProjectiveLineMatrixAction
 public import Definitions.Def_CuspidalType_IsCuspidalOfType
 public import Definitions.Def_CohCarrier_Level
 public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles

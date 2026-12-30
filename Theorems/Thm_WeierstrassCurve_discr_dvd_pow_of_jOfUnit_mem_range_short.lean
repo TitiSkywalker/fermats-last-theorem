@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
 public import P2M.Util
 public import P2M.Sol.S_WeierstrassCurve_discr_dvd_pow_of_jOfUnit_mem_range_short

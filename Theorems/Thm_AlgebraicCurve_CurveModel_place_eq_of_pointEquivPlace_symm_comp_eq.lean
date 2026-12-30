@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Mathlib.FieldTheory.RatFunc.Basic
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_CurveModel_place_eq_of_pointEquivPlace_symm_comp_eq
 set_option backward.proofsInPublic true

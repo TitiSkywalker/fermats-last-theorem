@@ -1,6 +1,11 @@
 module
 public import Definitions.Def_TaylorWiles_Primes
-public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import Mathlib.RingTheory.LocalRing.ResidueField.Instances
+import Mathlib.RingTheory.Valuation.Integers
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

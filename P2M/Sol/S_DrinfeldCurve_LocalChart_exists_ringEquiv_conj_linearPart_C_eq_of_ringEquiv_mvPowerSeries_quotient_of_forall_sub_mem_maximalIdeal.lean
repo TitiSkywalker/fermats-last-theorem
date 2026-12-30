@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_DrinfeldCurve_FunctionField
 public import Theorems.Thm_IsLocalRing_ringHom_comp_eq_of_forall_sub_mem_maximalIdeal_of_apply_eq_of_maximalIdeal_eq_span
 set_option backward.proofsInPublic true
 set_option Elab.async true

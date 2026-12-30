@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_FrobeniusDensity_PrimeSums
+public import Mathlib.NumberTheory.NumberField.DedekindZeta
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

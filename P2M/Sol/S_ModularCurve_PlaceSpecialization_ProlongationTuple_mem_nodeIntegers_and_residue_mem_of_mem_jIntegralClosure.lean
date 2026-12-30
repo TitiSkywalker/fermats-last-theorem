@@ -4,6 +4,7 @@ public import Theorems.Thm_ModularCurve_geomAut_atkinLehner_comp_legs
 public import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
 public import Theorems.Thm_ModularCurve_jqNModC_mul_eq_pow
 public import Theorems.Thm_ModularCurve_arithFrobC_smul_mem_ssPlaces_univ
+public import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff_of_perfectField
 public import Theorems.Thm_ModularCurve_coeffEmb_jq
 set_option backward.proofsInPublic true
 set_option Elab.async true

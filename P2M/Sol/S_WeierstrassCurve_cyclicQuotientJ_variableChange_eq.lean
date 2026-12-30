@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
 public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
 set_option backward.proofsInPublic true

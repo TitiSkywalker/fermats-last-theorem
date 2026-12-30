@@ -2,6 +2,7 @@ module
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import Mathlib
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

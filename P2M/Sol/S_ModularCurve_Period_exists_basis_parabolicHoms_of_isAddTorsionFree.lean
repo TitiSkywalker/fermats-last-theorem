@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_PeriodMap
 public import Definitions.Def_ModularCurve_HeckeAlgebraHom
+public import Definitions.Def_Gamma0HeckeOperatorHom
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

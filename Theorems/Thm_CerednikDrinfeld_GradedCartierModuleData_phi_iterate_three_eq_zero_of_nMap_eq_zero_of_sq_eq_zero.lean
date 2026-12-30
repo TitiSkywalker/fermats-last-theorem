@@ -5,6 +5,7 @@ public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
 public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_GradedCartierModuleData_phi_iterate_three_eq_zero_of_nMap_eq_zero_of_sq_eq_zero
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

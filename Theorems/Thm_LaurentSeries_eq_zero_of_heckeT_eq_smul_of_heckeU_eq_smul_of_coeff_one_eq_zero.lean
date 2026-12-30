@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_LaurentSeries_HeckeU
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
 public import Definitions.Def_LaurentSeries_HeckeV
 public import P2M.Util
 public import P2M.Sol.S_LaurentSeries_eq_zero_of_heckeT_eq_smul_of_heckeU_eq_smul_of_coeff_one_eq_zero

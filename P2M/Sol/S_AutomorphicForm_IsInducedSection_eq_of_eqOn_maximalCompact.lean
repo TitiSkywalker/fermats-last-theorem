@@ -5,6 +5,8 @@ public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
 public import Definitions.Def_AutomorphicForm_PeterssonIntegral
 public import Mathlib.MeasureTheory.Group.FundamentalDomain
 public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+public import P2M.Util
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -4,6 +4,7 @@ public import Definitions.Def_FLTPrelim_GaloisRep
 public import Definitions.Def_FLTPrelim_ModularRep
 public import Definitions.Def_FreyPackage_LevelRaising
 public import Definitions.Def_WeierstrassCurve_PeuRamifiee
+public import Definitions.Def_ModularCurve_AtPPackage
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

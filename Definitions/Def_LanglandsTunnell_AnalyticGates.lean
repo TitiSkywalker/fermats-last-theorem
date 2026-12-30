@@ -6,6 +6,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

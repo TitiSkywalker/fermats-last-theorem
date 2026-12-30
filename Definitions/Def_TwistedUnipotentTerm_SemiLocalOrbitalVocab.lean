@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_AdelicDock_LocalEmbedding
 public import Definitions.Def_AutomorphicForm_AdelicTracePushforward
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_NumberField_TateGlobalZeta
 set_option backward.proofsInPublic true
 set_option Elab.async true

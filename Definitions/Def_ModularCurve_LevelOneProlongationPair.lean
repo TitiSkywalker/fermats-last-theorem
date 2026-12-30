@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_LevelOneGlueData
+public import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
 public import Definitions.Def_ModularCurve_SupersingularNodes
 public import Definitions.Def_ModularCurve_SupersingularModuli
 public import Definitions.Def_AlgebraicCurve_RegularProlongation

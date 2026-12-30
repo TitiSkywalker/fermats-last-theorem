@@ -5,6 +5,7 @@ public import Definitions.Def_ModularCurve_IgusaScheme
 public import Definitions.Def_ModularCurve_FibreModel
 public import Definitions.Def_ModularCurve_ArithmeticGalois
 public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

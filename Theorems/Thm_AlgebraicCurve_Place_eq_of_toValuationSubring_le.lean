@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_Place_eq_of_toValuationSubring_le
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Definitions.Def_CerednikDrinfeld_OmegaTubes
 public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 public import Definitions.Def_AlgebraicCurve_CurveModel
 public import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex

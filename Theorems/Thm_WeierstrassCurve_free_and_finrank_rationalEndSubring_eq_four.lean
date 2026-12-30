@@ -1,9 +1,11 @@
 module
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import Definitions.Def_WeierstrassCurve_RationalEnd
 public import P2M.Util
 public import P2M.Sol.S_WeierstrassCurve_free_and_finrank_rationalEndSubring_eq_four
+public import P2M.Sol.S_WeierstrassCurve_exists_iterate_frobenius_eq_smul_of_forall_nsmul_char_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

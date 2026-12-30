@@ -5,6 +5,7 @@ public import Definitions.Def_ModularCurve_LaurentCoeff
 public import Definitions.Def_GaloisRep_Flat
 public import Definitions.Def_JacJ1_ChartAlgebra
 public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

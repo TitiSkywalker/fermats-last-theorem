@@ -1,7 +1,5 @@
 module
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

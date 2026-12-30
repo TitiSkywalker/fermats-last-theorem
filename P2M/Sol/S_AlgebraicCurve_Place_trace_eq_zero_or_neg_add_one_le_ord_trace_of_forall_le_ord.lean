@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge
 public import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
 public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
 set_option backward.proofsInPublic true

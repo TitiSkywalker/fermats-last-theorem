@@ -1,6 +1,11 @@
 module
 public import Definitions.Def_AlgebraicCurve_Repartitions
 public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+import Aesop.Frontend.Extension.Init
+import Aesop.Tree.Data
+import Batteries.Data.MLList.Basic
+import Lean.Server.References
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

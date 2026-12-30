@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_TateFormal
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_LaurentCoeff
 public import P2M.Util
 set_option backward.proofsInPublic true

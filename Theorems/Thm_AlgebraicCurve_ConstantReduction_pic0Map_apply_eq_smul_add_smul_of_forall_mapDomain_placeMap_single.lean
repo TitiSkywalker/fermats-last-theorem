@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Mathlib
 public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_ConstantReduction_pic0Map_apply_eq_smul_add_smul_of_forall_mapDomain_placeMap_single

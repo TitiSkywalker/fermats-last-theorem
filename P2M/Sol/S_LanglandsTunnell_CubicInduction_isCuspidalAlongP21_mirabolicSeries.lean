@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Definitions.Def_NumberField_IdeleProductMeasure
 public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
 set_option backward.proofsInPublic true

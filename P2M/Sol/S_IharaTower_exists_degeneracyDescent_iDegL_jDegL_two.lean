@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_HeckeModule_IharaDataAt
 public import Definitions.Def_CohCarrier_Lower
 public import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
 public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT

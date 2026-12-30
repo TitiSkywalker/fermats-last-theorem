@@ -1,6 +1,8 @@
 module
 public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import Definitions.Def_CerednikDrinfeld_MumfordUniformization
+public import Definitions.Def_CerednikDrinfeld_JPrimeTorsionDatum
 public import Definitions.Def_AlgebraicCurve_Repartitions
 public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 public import Definitions.Def_AlgebraicCurve_IsCurveOver

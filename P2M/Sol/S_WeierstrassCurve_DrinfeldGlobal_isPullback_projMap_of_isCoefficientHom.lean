@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 public import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Y_univ
 public import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Z_univ

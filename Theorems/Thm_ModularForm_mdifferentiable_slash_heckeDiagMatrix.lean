@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularForm_HeckeOperator
 public import P2M.Util
 public import P2M.Sol.S_ModularForm_mdifferentiable_slash_heckeDiagMatrix
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

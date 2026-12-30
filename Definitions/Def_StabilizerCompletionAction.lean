@@ -1,5 +1,13 @@
 module
 public import Definitions.Def_AdicCompletionRingFunctoriality
+import Mathlib.Algebra.Lie.Submodule
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
+import Mathlib.Topology.Algebra.Algebra
+import Mathlib.Topology.Algebra.OpenSubgroup
+import Mathlib.Topology.Algebra.UniformRing
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

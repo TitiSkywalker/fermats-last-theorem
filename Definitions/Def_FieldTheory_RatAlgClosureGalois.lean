@@ -1,6 +1,6 @@
 module
 public import Mathlib.Algebra.Algebra.Rat
-public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.FieldTheory.Galois.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true

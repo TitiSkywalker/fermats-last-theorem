@@ -1,20 +1,20 @@
 module
-public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.FieldTheory.RatFunc.Basic
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicGeometry.Morphisms.Flat
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.FieldTheory.RatFunc.Defs
+import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
+import Mathlib.RingTheory.Smooth.Field
 public import Definitions.Def_JacJ1_ChartAlgebra
-public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
-public import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
-public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
-public import Mathlib.RingTheory.Smooth.Field
 public import Mathlib.RingTheory.Smooth.Locus
-public import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
-public import Mathlib.RingTheory.Etale.Kaehler
-public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
-public import Mathlib.RingTheory.Smooth.Fiber
-public import Mathlib.RingTheory.Unramified.LocalRing
-public import Mathlib.RingTheory.LocalRing.ResidueField.Instances
-public import Mathlib.RingTheory.DedekindDomain.Dvr
-public import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.Unramified.LocalRing
+import Mathlib.RingTheory.LocalRing.ResidueField.Instances
+import Mathlib.RingTheory.Flat.TorsionFree
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

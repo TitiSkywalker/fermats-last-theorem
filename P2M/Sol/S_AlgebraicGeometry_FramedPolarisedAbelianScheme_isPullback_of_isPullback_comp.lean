@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
+public import Definitions.Def_SheafOfModules_MonoidalV2
 
 public import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_comp_and_comp_eq_map_of_isScalarTower
 public import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map

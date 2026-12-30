@@ -1,5 +1,22 @@
 module
-public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.Algebra.Category.Ring.FilteredColimits
+import Mathlib.Algebra.GradedMonoid
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.Data.Rat.Floor
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.RingTheory.KrullDimension.Zero
+import Mathlib.RingTheory.Spectrum.Prime.Noetherian
+import Mathlib.Topology.Sheaves.Init
+import Mathlib.Algebra.Category.Grp.FilteredColimits
+import Mathlib.Algebra.Category.Ring.Basic
+import Mathlib.Algebra.Order.Round
+import Mathlib.FieldTheory.Extension
+import Mathlib.FieldTheory.Perfect
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.RingTheory.Artinian.Ring
+import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+import Mathlib.RingTheory.Jacobson.Ring
+import Mathlib.RingTheory.Spectrum.Prime.Topology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

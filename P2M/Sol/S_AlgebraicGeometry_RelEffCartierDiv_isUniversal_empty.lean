@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivFunctor
 public import P2M.Util
 set_option backward.proofsInPublic true

@@ -1,6 +1,10 @@
 module
 
 public import Definitions.Def_NumberField_Completion_HenselianLocalRing
+public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Definitions.Def_Mathlib_RingTheory_Ideal_Quotient_Basic
+public import Mathlib
 public import P2M.Util
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic

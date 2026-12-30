@@ -1,6 +1,9 @@
 module
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
-public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.Order.Filter.Defs
+import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Data.DFinsupp.Module
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 set_option backward.proofsInPublic true

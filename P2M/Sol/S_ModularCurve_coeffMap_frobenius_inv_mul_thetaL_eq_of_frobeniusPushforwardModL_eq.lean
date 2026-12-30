@@ -8,6 +8,7 @@ public import Definitions.Def_AlgebraicCurve_AdelicIndex
 public import Theorems.Thm_ModularCurve_frobeniusInputsModL
 public import Theorems.Thm_ModularCurve_finrankAlong_frobeniusModL
 public import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
 public import P2M.Sol.S_ModularCurve_theta_mul
 public import P2M.Sol.S_ModularCurve_theta_coeff
 public import Theorems.Thm_ModularCurve_theta_qExpand

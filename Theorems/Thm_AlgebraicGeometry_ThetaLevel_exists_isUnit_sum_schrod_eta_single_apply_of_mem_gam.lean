@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_ThetaLevel_exists_isUnit_sum_schrod_eta_single_apply_of_mem_gam
 set_option backward.proofsInPublic true

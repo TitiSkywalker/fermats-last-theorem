@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_ThetaLevel_schrodMat_one_and_schrodMat_mul
 set_option backward.proofsInPublic true

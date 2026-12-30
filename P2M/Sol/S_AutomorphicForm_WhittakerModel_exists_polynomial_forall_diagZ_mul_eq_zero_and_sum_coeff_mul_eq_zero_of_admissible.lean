@@ -1,6 +1,7 @@
 module
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
 public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV

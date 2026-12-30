@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_FormalODModule_nthSeries_pow_comp_comp_act_inv_eq_of_nthSeries_mul_comp_eq
 set_option backward.proofsInPublic true

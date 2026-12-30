@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_ValuationSubring_CompletionDecompositionAction
 public import Definitions.Def_FLTPrelim_Ramification
 public import P2M.Sol.S_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
 set_option backward.proofsInPublic true

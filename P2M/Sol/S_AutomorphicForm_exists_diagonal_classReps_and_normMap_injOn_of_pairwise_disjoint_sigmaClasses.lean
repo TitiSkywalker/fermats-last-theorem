@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_TwistedNormClasses
 public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
 public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues

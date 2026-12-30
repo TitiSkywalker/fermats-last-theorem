@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_LaurentCoeff
 public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
 public import P2M.Util
 public import P2M.Sol.S_ModularCurve_isFractionRing_tensorProduct_laurentBaseChange
 set_option backward.proofsInPublic true

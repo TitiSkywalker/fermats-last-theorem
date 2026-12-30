@@ -1,6 +1,7 @@
 module
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-public import Mathlib.GroupTheory.Index
+import Std.Time.Date.Unit.Week
+import Std.Time.Date.Unit.Year
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

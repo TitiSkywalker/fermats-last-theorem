@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_ModularCurve_UVCrossingModel_span_inf_span_eq_and_pow_notMem_and_iInf_sup_span_pow_eq
 set_option backward.proofsInPublic true

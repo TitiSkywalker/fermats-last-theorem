@@ -1,7 +1,7 @@
 module
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import Mathlib.RingTheory.Kaehler.Basic
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

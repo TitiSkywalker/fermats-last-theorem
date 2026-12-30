@@ -4,6 +4,7 @@ public import Definitions.Def_ModularCurve_NodeDescent
 public import Definitions.Def_ModularCurve_NodeDescentTower
 public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
 public import Theorems.Thm_AlgebraicCurve_Place_exists_forgetConstants_restrict_eq_of_isConstantFieldExtension
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

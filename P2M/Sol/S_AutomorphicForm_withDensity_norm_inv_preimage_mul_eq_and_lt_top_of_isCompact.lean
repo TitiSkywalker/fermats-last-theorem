@@ -1,6 +1,7 @@
 module
 public import P2M.Sol.S_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 set_option backward.proofsInPublic true
 set_option Elab.async true

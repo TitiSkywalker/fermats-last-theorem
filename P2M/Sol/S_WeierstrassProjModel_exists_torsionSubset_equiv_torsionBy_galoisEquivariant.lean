@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Mathlib
 public import Definitions.Def_GaloisRep_Flat
 public import P2M.Util
 set_option backward.proofsInPublic true

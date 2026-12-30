@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_ModularCurve_GeometricBaseChange
+import Std.Time.DateTime.WallTime
+import Mathlib.Algebra.Colimit.DirectLimit
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

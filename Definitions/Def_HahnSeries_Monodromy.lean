@@ -1,6 +1,7 @@
 module
 public import Mathlib.RingTheory.HahnSeries.PowerSeries
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

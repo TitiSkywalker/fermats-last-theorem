@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
 import all Mathlib.RingTheory.Grassmannian
 set_option backward.proofsInPublic true
 set_option Elab.async true

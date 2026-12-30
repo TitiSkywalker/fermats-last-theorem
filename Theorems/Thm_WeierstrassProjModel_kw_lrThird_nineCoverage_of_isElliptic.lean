@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel_ThirdLawCharts
+public import Mathlib
 public import Mathlib.RingTheory.Noetherian.Defs
 public import P2M.Util
 public import P2M.Sol.S_WeierstrassProjModel_kw_lrThird_nineCoverage_of_isElliptic

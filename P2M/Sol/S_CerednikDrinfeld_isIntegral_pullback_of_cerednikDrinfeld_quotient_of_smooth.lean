@@ -1,7 +1,9 @@
 module
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import P2M.Sol.S_AlgebraicGeometry_isIntegral_pullback_of_geometricallyConnected_of_smooth_pullback_snd
 set_option backward.proofsInPublic true
 set_option Elab.async true

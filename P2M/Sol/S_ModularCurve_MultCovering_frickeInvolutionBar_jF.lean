@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_MultCoveringCharts
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
 public import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
 public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
 set_option backward.proofsInPublic true

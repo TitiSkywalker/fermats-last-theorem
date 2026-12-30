@@ -3,6 +3,7 @@ public import Mathlib
 public import Theorems.Thm_AlgebraicGeometry_RelPicard_preimage_smoothLocus_eq_compl_range_and_openImmersion_of_twoGluedSmoothCurves
 public import P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
 public import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

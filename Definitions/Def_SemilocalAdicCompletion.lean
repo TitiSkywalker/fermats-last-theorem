@@ -1,6 +1,20 @@
 module
-public import Mathlib.RingTheory.Noetherian.Nilpotent
+import Mathlib.RingTheory.Finiteness.Ideal
+import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+import Mathlib.RingTheory.Finiteness.Finsupp
+import Mathlib.RingTheory.Nilpotent.Lemmas
+import Mathlib.RingTheory.Noetherian.Defs
 public import Definitions.Def_AdicCompletionRingFunctoriality
+import Std.Time.Date.Unit.Week
+import Std.Time.Date.Unit.Year
+import Mathlib.Algebra.Field.Subfield.Basic
+public import Mathlib.Algebra.Lie.Submodule
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
+import Mathlib.Topology.Algebra.Algebra
+import Mathlib.Topology.Algebra.OpenSubgroup
+import Mathlib.Topology.Algebra.UniformRing
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

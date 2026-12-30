@@ -5,6 +5,7 @@ public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 public import Theorems.Thm_ModularCurve_exists_modularForm_realize_eventuallyEq_div
 public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
 public import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
+public import Theorems.Thm_AlgebraicCurve_Place_mem_maximalIdeal_iff_adicValuation_lt_one
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

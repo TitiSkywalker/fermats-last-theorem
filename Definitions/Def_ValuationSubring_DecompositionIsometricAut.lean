@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
 public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_ValuationSubring_CompletionDecompositionAction
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,8 +1,44 @@
 module
-public import Mathlib.Analysis.Polynomial.MahlerMeasure
-public import Mathlib.MeasureTheory.Integral.TorusIntegral
-public import Mathlib.Topology.Algebra.MvPolynomial
-public import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Algebra.CharZero.Infinite
+import Mathlib.Analysis.BoxIntegral.Partition.Additive
+import Mathlib.Analysis.Complex.Circle
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.LinearAlgebra.QuadraticForm.Basic
+import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+import Mathlib.RingTheory.MvPowerSeries.Basic
+import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
+import Mathlib.Topology.Algebra.StarSubalgebra
+import Mathlib.Topology.FiberBundle.Basic
+import Mathlib.Topology.LocallyFinsupp
+import Mathlib.Algebra.Order.Ring.IsNonarchimedean
+import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.BoxIntegral.Partition.Split
+import Mathlib.Analysis.Normed.Field.UnitBall
+import Mathlib.Analysis.Normed.Lp.lpSpace
+import Mathlib.Analysis.Normed.Module.Bases
+import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+import Mathlib.Data.Multiset.Fintype
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.SplittingField.Construction
+import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
+import Mathlib.MeasureTheory.Covering.Differentiation
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import Mathlib.RingTheory.Polynomial.Bernstein
+import Mathlib.Topology.ContinuousMap.Polynomial
+import Mathlib.Topology.FiberBundle.Trivialization
+import Mathlib.Topology.Homotopy.Contractible
+import Mathlib.Topology.Algebra.MvPolynomial
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_MultCoveringCharts
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
 public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
 public import Definitions.Def_AlgebraicCurve_AdelicIndex
 public import Theorems.Thm_ModularCurve_finrank_riemannRochSpace_sub_finrank_canonicalDivisorOf_sub_eq

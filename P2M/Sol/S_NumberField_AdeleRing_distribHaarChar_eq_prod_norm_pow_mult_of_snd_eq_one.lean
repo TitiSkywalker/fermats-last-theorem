@@ -2,6 +2,7 @@ module
 public import Definitions.Def_NumberField_AdelicHaar
 public import Definitions.Def_NumberField_AdelicBox
 public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Mathlib
 public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 public import P2M.Util
 set_option backward.proofsInPublic true

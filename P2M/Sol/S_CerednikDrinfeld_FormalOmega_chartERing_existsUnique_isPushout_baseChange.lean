@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import P2M.Sol.S_Algebra_isPushout_of_forall_existsUnique_algHom_comp_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true

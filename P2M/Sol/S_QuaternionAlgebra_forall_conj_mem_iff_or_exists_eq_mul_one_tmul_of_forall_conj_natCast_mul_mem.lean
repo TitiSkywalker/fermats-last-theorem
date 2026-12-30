@@ -1,8 +1,10 @@
 module
 public import Mathlib
 public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import Definitions.Def_LocalLanglands_CartanDecomposition
 public import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
+public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

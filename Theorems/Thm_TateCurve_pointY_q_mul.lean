@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_TateCurve_PointSeries
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_TateCurve_pointY_q_mul
 set_option backward.proofsInPublic true

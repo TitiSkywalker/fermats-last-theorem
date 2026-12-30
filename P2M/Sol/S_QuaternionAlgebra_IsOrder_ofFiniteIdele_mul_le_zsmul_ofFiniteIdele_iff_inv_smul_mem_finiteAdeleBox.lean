@@ -1,7 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Theorems.Thm_Submodule_finiteAdeleBox_ofFiniteIdele
 set_option backward.proofsInPublic true
 set_option Elab.async true

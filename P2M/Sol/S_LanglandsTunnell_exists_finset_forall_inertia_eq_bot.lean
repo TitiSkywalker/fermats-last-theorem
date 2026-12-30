@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.Data.ZMod.QuotientRing
 public import P2M.Util

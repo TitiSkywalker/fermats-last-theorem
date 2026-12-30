@@ -1,9 +1,10 @@
 module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.RingTheory.Valuation.ValuationSubring
-public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-public import Definitions.Def_FLTPrelim_GaloisRep
+import Mathlib.Data.Rat.Floor
+import Mathlib.Algebra.Order.Round
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

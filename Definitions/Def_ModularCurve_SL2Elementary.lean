@@ -1,8 +1,20 @@
 module
-public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-public import Mathlib.GroupTheory.Index
-public import Mathlib.Tactic.NoncommRing
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import Mathlib.Data.Fintype.Parity
+import Mathlib.LinearAlgebra.Matrix.Action
+import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.Matrix.Transvection
+import Mathlib.RingTheory.RootsOfUnity.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Order.RelSeries
+import Mathlib.RingTheory.Ideal.Quotient.Defs
+import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.Algebra.EuclideanDomain.Defs
+import Mathlib.Algebra.Star.TensorProduct
+import Mathlib.Data.Rel
+import Mathlib.RingTheory.Adjoin.Basic
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,7 +2,9 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
 public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Mathlib
 public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
 public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 public import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_addXYZ_crossXZ

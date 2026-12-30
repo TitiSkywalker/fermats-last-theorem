@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_ramificationIdx_eq_one_and_inertiaDeg_dvd_of_baseChange_of_unramified
 set_option backward.proofsInPublic true

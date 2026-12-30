@@ -4,6 +4,7 @@ public import Definitions.Def_JacJ1Iface
 public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
 public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
 public import Definitions.Def_SheafOfModules_MonoidalV2
+public import P2M.Util
 public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
 public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar

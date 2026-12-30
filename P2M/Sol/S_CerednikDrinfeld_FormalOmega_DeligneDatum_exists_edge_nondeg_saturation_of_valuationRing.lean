@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import P2M.Sol.S_Module_Invertible_quotient_span_rTensor_mem_and_span_image_eq_of_valuationRing
 public import Theorems.Thm_LT_LatticeTree_FullLattice_eq_of_forall_smul_mem_of_le_of_le
 set_option backward.proofsInPublic true

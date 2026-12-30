@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 public import P2M.Sol.S_AlgebraicGeometry_Scheme_section_ext_and_exists_section_of_isLocalizationAway_of_span_eq_top
 set_option backward.proofsInPublic true

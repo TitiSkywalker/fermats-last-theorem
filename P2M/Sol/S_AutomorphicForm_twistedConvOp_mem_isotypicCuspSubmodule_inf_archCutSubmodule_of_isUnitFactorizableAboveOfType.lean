@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_M4aHerbrand_GenuineDescent
 public import Definitions.Def_NumberField_PlaceTransport
 public import Definitions.Def_NumberField_InfinitePlaceTransport

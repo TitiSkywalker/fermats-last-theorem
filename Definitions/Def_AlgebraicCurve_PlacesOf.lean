@@ -1,7 +1,8 @@
 module
-public import Mathlib.AlgebraicGeometry.FunctionField
-public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Mathlib.AlgebraicGeometry.FunctionField
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import Definitions.Def_AlgebraicCurve_CurveModel
+import Mathlib.FieldTheory.RatFunc.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

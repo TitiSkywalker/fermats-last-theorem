@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_FormalODModule_isODHom_frobSeries_map_of_forall_eq_pow
 set_option backward.proofsInPublic true

@@ -2,7 +2,9 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
 public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
 public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
 public import P2M.Sol.S_WeierstrassCurve_eval_prePsi_variableChange
 public import P2M.Sol.S_WeierstrassCurve_eval_PsiSq_variableChange

@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Mathlib.Algebra.Exact
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Data.ZMod.QuotientRing
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_Mumford_PeriodDatum_exists_torsionEquiv

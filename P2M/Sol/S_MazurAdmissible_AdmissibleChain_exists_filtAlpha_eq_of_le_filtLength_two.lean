@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_MazurAdmissible_GaloisModule
+public import Mathlib.RingTheory.HopfAlgebra.Basic
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

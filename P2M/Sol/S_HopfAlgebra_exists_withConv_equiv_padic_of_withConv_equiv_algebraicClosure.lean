@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_FLTPrelim_Ramification
 public import P2M.Sol.S_HopfAlgebra_bijective_withConv_algHomComp_of_finite_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_LevelFunctionField
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_X0
 public import P2M.Util
 public import P2M.Sol.S_ModularCurve_exists_algebraMap_int_eq_of_mem_zetaSubring_of_forall_algEquiv_apply_eq
 set_option backward.proofsInPublic true

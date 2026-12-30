@@ -4,6 +4,7 @@ public import Mathlib.FieldTheory.Galois.IsGaloisGroup
 public import Mathlib.Algebra.Ring.Action.End
 public import Mathlib.Tactic.Group
 public import Definitions.Def_CerednikDrinfeld_MumfordQuotient
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

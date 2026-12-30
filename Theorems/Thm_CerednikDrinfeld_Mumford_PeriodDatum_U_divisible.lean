@@ -1,7 +1,11 @@
 module
 public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Mathlib.Algebra.Exact
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Data.ZMod.QuotientRing
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_Mumford_PeriodDatum_U_divisible
+public import Mathlib.LinearAlgebra.FreeModule.PID
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

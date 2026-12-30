@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import P2M.Util
 public import P2M.Sol.S_QuaternionAlgebra_nrd_eq_det_of_ringEquiv
 set_option backward.proofsInPublic true

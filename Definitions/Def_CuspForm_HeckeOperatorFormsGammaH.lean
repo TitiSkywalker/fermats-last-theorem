@@ -2,6 +2,12 @@ module
 public import Mathlib.NumberTheory.ModularForms.Basic
 public import Definitions.Def_CohCarrier_Inst
 public import Definitions.Def_ModularForm_HeckeOperator
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
+import Std.Time.DateTime.PlainDateTime
+import Std.Time.Zoned.TimeZone
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

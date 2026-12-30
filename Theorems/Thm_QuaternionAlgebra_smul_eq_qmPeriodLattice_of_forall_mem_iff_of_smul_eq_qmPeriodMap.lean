@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_QuaternionAlgebra_smul_eq_qmPeriodLattice_of_forall_mem_iff_of_smul_eq_qmPeriodMap
 set_option backward.proofsInPublic true

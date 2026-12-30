@@ -5,6 +5,7 @@ public import Theorems.Thm_M4aHerbrand_adeleBaseChange_local_rigidity
 public import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
 public import Definitions.Def_M4aHerbrand_ArchSemilocal
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Mathlib.NumberTheory.NumberField.Completion.Ramification
 set_option backward.proofsInPublic true
 set_option Elab.async true

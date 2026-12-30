@@ -2,6 +2,7 @@ module
 public import Definitions.Def_CuspForm_HeckeLocal
 public import Definitions.Def_CuspForm_Newforms
 public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_HeckeModule_IharaDataAt
 public import Definitions.Def_GaloisRep_LocalConditions
 public import Theorems.Thm_CuspForm_exists_isNewform_point_factor
 public import Theorems.Thm_CuspForm_exists_ne_zero_nsmul_heckeTLin_mem_heckeAlgebra

@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_ModularCurve_ComponentGroupHecke
+public import Mathlib.Algebra.Exact
+public import Mathlib.Data.ZMod.QuotientRing
+public import Mathlib.Tactic.LinearCombination
 public import P2M.Util
 public import P2M.Sol.S_ModularCurve_heckeComponentAction_eq_nsmul_of_offDiagDivides
 set_option backward.proofsInPublic true

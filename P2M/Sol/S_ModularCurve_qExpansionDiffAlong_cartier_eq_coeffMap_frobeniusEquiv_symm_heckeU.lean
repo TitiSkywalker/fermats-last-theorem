@@ -5,6 +5,7 @@ public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_LaurentCoeff
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Definitions.Def_LaurentSeries_HeckeU
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
 public import Theorems.Thm_ModularCurve_coeff_qExpansionDiffAlong_cartier_pow
 set_option backward.proofsInPublic true
 set_option Elab.async true

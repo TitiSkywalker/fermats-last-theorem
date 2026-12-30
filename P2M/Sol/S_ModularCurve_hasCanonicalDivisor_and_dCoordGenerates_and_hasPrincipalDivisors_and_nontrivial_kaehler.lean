@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_SSCarrier
 public import Definitions.Def_ModularCurve_SSHeckeV2
+public import Definitions.Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge
 public import Definitions.Def_AlgebraicCurve_WeilOfKaehler
 public import Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstanceV2
 public import Definitions.Def_ModularCurve_ModPFormFn

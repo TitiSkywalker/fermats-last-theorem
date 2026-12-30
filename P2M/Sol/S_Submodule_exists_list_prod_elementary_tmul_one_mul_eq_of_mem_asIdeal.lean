@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

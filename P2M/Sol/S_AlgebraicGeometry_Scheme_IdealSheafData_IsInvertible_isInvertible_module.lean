@@ -1,8 +1,10 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import P2M.Util
 public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_IdealSheafHom
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

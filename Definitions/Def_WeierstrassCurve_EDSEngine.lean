@@ -1,30 +1,17 @@
 module
-public import Mathlib.NumberTheory.EllipticDivisibilitySequence
+import Mathlib.NumberTheory.EllipticDivisibilitySequence
 public import Definitions.Def_Compat_Mathlib430
-public import Mathlib.Algebra.Ring.NegOnePow
-public import Mathlib.Data.Fin.VecNotation
-public import Mathlib.Data.Fin.Tuple.Sort
-public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-public import Mathlib.Algebra.MvPolynomial.CommRing
-public import Mathlib.Algebra.MvPolynomial.Basic
-public import Mathlib.Tactic.Abel
-public import Mathlib.Tactic.IntervalCases
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.GroupTheory.Perm.Basic
-public import Mathlib.GroupTheory.Perm.Sign
-public import Mathlib.GroupTheory.Perm.Cycle.Type
-public import Mathlib.Algebra.Polynomial.Bivariate
-public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.Algebra.Polynomial.Bivariate
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
 public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Mathlib.FieldTheory.Separable
-public import Mathlib.Data.Nat.Factorization.Induction
-public import Mathlib.Logic.Embedding.Set
-public import Mathlib.SetTheory.Cardinal.Finite
-public import Mathlib.Data.Set.Card
-public import Mathlib.Algebra.Module.Torsion.Basic
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Elab.PreDefinition.WF.Preprocess
+import Lean.Meta.Tactic.NormCast
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

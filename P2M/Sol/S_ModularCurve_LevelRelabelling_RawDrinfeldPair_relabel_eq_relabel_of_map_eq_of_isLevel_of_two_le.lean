@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_ProjModel
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisRelative
 public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 public import Definitions.Def_ModularCurve_LevelRelabelling

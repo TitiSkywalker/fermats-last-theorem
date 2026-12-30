@@ -1,7 +1,9 @@
 module
 public import Definitions.Def_LanglandsTunnell_ExplicitLift
-public import Mathlib.Algebra.Group.Submonoid.Membership
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
+import Aesop.Tree.Data
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_FLTPrelim_Ramification
 public import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 public import P2M.Util
 

@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_LatticeTreeBaseChange
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import Definitions.Def_TwistedNormClasses
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
 public import Mathlib.FieldTheory.Finite.GaloisField

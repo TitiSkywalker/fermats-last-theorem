@@ -4,6 +4,8 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 public import P2M.Util
 public import P2M.Sol.S_IharaLemma_mem_cornerSubmodule_of_forall_exists_pow_sub_algebraMap_smul_mem
+public import Mathlib.RingTheory.Adjoin.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

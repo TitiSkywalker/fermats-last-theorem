@@ -1,5 +1,10 @@
 module
 public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Mathlib.Algebra.Exact
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.ZMod.QuotientRing
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

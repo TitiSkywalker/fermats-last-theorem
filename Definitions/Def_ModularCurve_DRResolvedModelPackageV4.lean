@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_DRModelPackage
 public import Definitions.Def_ModularCurve_X0MqResolvedTable
 public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_IdealSheafHom
 public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
 set_option backward.proofsInPublic true
 set_option Elab.async true

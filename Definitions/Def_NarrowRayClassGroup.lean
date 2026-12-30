@@ -1,12 +1,9 @@
 module
-public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import Mathlib.RingTheory.DedekindDomain.Factorization
-public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-public import Mathlib.RingTheory.ClassGroup
-public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
-public import Mathlib.GroupTheory.QuotientGroup.Finite
-public import Mathlib.Data.Fintype.Units
+import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

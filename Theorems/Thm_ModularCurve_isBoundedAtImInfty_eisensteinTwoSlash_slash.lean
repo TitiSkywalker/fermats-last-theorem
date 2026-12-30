@@ -4,6 +4,7 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
 public import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
 public import P2M.Util
 public import P2M.Sol.S_ModularCurve_isBoundedAtImInfty_eisensteinTwoSlash_slash
+public import Mathlib.RingTheory.Int.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

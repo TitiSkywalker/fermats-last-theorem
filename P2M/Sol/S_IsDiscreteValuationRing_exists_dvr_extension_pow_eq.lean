@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
 public import P2M.Util
 

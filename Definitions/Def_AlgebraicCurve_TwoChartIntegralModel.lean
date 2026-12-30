@@ -1,11 +1,26 @@
 module
-public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.Algebra.Algebra.Shrink
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.FieldTheory.Galois.Basic
+import Mathlib.RingTheory.AdicCompletion.Algebra
+import Mathlib.RingTheory.Extension.Presentation.Core
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
+import Mathlib.RingTheory.Idempotents
+import Mathlib.Algebra.Algebra.TransferInstance
+import Mathlib.AlgebraicGeometry.Morphisms.Separated
+import Mathlib.FieldTheory.PrimitiveElement
+import Mathlib.FieldTheory.SeparableClosure
+import Mathlib.GroupTheory.GroupAction.FixingSubgroup
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.Extension.Presentation.Submersive
+import Mathlib.RingTheory.Finiteness.Prod
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Submodule
+import Mathlib.RingTheory.Polynomial.GaussLemma
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
-public import Mathlib.AlgebraicGeometry.Limits
-public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-public import Mathlib.RingTheory.Localization.Integral
-public import Mathlib.RingTheory.Polynomial.ScaleRoots
-public import Mathlib.Algebra.Polynomial.Lifts
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+import Mathlib.Algebra.Order.BigOperators.Ring.Multiset
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

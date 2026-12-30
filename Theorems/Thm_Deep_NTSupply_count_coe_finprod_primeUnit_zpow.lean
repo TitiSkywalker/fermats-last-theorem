@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Mathlib.Data.Fintype.Units
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+public import Mathlib.RingTheory.ClassGroup
 public import P2M.Util
 public import P2M.Sol.S_Deep_NTSupply_count_coe_finprod_primeUnit_zpow
 set_option backward.proofsInPublic true

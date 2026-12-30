@@ -1,6 +1,8 @@
 module
 
 public import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
+public import Definitions.Def_ModularCurve_ComponentGroupOrder
+public import Mathlib
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import P2M.Util

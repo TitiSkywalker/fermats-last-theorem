@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_MvPolynomial_LogMahlerMeasure
+public import Mathlib.Analysis.Polynomial.MahlerMeasure
+public import Mathlib.MeasureTheory.Integral.TorusIntegral
+public import Mathlib.Topology.Algebra.MvPolynomial
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,7 +1,7 @@
 module
 public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
-public import Mathlib.Tactic.LinearCombination
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

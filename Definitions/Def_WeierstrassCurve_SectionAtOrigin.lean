@@ -2,6 +2,8 @@ module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_ProjModel
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

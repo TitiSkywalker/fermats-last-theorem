@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
 public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+public import Definitions.Def_SheafOfModules_MonoidalV2
 public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_sum_smul_biadditive_mul_eq_sum_smul_biadditive_mul_star
 set_option backward.proofsInPublic true
 set_option Elab.async true

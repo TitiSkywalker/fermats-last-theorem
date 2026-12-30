@@ -2,6 +2,8 @@ module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
 public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
 public import P2M.Util
 set_option backward.proofsInPublic true

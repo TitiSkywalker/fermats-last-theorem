@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_ArithmeticGalois
 public import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 public import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
 set_option backward.proofsInPublic true
 set_option Elab.async true

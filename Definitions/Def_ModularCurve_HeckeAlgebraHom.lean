@@ -1,10 +1,10 @@
 module
-public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import Mathlib.LinearAlgebra.Matrix.Integer
+import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
 public import Definitions.Def_ModularCurve_PeriodMap
-public import Mathlib.RingTheory.Finiteness.Subalgebra
-public import Mathlib.GroupTheory.Schreier
-public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-public import Mathlib.GroupTheory.Finiteness
+import Mathlib.GroupTheory.Schreier
+import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Definitions.Def_Submodule_LocalBox
 public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder

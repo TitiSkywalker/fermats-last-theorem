@@ -1,6 +1,9 @@
 module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Meta.Tactic.NormCast
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

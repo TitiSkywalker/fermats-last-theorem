@@ -3,6 +3,8 @@ module
 public import Mathlib
 public import Theorems.Thm_Algebra_bijective_rTensor_dual_bezoutian_of_forall_field
 public import P2M.Sol.S_Algebra_bijective_rTensor_dual_bezoutian_of_isAlgClosed
+public import P2M.Sol.S_IsArtinianRing_nonempty_quotient_pow_algEquiv_localization_atPrime
+public import P2M.Sol.S_MvPowerSeries_exists_bijective_compr2_mul_of_finite
 public import P2M.Util
 
 set_option backward.proofsInPublic true

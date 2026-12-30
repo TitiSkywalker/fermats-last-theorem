@@ -2,6 +2,8 @@ module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_ProjModel
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_LevelRelabelling
 public import Theorems.Thm_WeierstrassProjModel_mul_comm_of_isPointsEval
 public import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper

@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
 public import P2M.Sol.S_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
 public import P2M.Sol.S_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
 public import P2M.Sol.S_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div

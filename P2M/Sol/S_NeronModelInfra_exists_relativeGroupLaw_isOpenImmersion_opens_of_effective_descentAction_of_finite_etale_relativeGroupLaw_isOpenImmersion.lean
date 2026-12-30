@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 public import Definitions.Def_AlgebraicGeometry_DescentAction
 public import P2M.Sol.S_AlgebraicGeometry_IsSeparated_descendsAlong_surjective_inf_flat_inf_quasiCompact
 set_option backward.proofsInPublic true

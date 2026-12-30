@@ -1,5 +1,11 @@
 module
 public import Definitions.Def_TaylorWiles_Primes
+import Std.Time.DateTime.Timestamp
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.FractionalIdeal.Basic
+import Mathlib.RingTheory.LocalRing.ResidueField.Instances
+import Mathlib.RingTheory.Valuation.Integers
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

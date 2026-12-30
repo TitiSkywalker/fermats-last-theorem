@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Aesop.Tree.Data
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

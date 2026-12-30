@@ -2,6 +2,10 @@ module
 public import Definitions.Def_NumberTheory_DedekindSum
 public import P2M.Util
 public import P2M.Sol.S_dedekindSum_natCast_sub_one
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.LinearCombination
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

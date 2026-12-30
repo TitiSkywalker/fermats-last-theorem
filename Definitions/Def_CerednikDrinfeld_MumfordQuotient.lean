@@ -1,10 +1,10 @@
 module
-public import Mathlib.FieldTheory.Fixed
-public import Mathlib.RingTheory.Localization.FractionRing
-public import Mathlib.RingTheory.Localization.Basic
-public import Mathlib.Algebra.Ring.Action.Group
+import Mathlib.FieldTheory.Fixed
 public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+import Mathlib.Combinatorics.SimpleGraph.Init
+import Std.Time.Date.Unit.Week
+import Std.Time.Date.Unit.Year
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

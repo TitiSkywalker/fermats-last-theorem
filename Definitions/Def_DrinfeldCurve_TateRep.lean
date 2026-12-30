@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import Definitions.Def_ModularCurve_JZeroTateModule
 set_option backward.proofsInPublic true

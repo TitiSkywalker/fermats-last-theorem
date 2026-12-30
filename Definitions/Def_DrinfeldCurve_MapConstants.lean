@@ -1,6 +1,10 @@
 module
 public import Definitions.Def_DrinfeldCurve_FunctionField
-public import Definitions.Def_AlgebraicCurve_Correspondence
+import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+import Definitions.Def_AlgebraicCurve_DivisorPushPull
+import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Mathlib.RingTheory.Valuation.LocalSubring
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

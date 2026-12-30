@@ -2,6 +2,7 @@ module
 public import Theorems.Thm_M4aHerbrand_valuation_adelicNorm_eq_finprod_pow_inertiaDeg
 public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

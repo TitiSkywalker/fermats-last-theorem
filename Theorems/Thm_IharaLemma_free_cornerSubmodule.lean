@@ -4,6 +4,7 @@ public import Mathlib.RingTheory.Finiteness.Cardinality
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import P2M.Util
 public import P2M.Sol.S_IharaLemma_free_cornerSubmodule
+public import Mathlib.RingTheory.LocalRing.Module
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

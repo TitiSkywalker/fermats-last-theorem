@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Algebra.Category.Grp.Ulift
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_Scheme_small_fppfCohomology_zero_of_small_sections
 set_option backward.proofsInPublic true

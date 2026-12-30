@@ -3,7 +3,9 @@ public import Mathlib
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_LanglandsTunnell_ConverseData
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
+public import P2M.Util
 public import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -3,6 +3,7 @@ public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_Mumford_isSchottky_of_relIndex_ne_zero_of_forall_isOfFinOrder_imp_eq_one
+public import Mathlib
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

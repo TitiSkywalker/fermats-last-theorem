@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_M4aHerbrand_AdeleBaseChange
 public import Definitions.Def_DedekindDomain_Completion_BaseChange
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Theorems.Thm_M4aHerbrand_adeleBaseChange_local_rigidity
 public import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
 set_option backward.proofsInPublic true

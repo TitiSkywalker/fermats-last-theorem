@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Mathlib.Data.Fintype.Units
+public import Mathlib.RingTheory.ClassGroup
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra

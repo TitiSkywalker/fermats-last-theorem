@@ -5,6 +5,7 @@ public import Definitions.Def_ModularCurve_X0
 public import Definitions.Def_ModularCurve_GenusNumerics
 public import Theorems.Thm_CuspForm_gamma0_eq_zero_of_mul_dedekindPsi_lt_twelve
 public import Theorems.Thm_CuspForm_gamma0_weight_two_eq_zero_of_genusFormula_eq_zero
+public import P2M.Sol.S_CuspForm_finiteDimensional_cuspForm
 public import Theorems.Thm_ModularCurve_genusFormula_four
 public import Theorems.Thm_ModularCurve_genusFormula_nine
 public import P2M.Util

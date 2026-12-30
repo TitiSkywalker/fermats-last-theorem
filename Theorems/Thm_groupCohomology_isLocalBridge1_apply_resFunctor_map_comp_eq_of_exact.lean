@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GroupCohomology_LocalBridge
+public import Definitions.Def_GroupCohomology_ContinuousH1
 public import P2M.Util
 public import P2M.Sol.S_groupCohomology_isLocalBridge1_apply_resFunctor_map_comp_eq_of_exact
 set_option backward.proofsInPublic true

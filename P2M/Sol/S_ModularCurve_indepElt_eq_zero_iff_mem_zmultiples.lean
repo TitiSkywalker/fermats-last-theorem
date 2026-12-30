@@ -1,7 +1,10 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_WeierstrassCurve_DivPolyMulFormulaCore
+public import Theorems.Thm_WeierstrassCurve_ellipticNet_four
+public import Theorems.Thm_WeierstrassCurve_ellipticNet_three
 public import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 public import P2M.Sol.S_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
 set_option backward.proofsInPublic true

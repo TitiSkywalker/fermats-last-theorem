@@ -1,6 +1,7 @@
 module
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Mathlib
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

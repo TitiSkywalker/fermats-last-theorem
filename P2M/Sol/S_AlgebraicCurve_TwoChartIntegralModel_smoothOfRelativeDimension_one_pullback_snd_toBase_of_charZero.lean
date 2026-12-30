@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
 public import Definitions.Def_AlgebraicCurve_CurveModelSmooth
+public import Definitions.Def_AlgebraicCurve_CurveModel
 public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_algEquiv_tensor_chartAlg
 set_option backward.proofsInPublic true
 set_option Elab.async true

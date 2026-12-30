@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
 public import Definitions.Def_AlgebraicCurve_PlaceEvaluation

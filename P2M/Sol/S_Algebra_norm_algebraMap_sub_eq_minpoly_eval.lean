@@ -2,6 +2,8 @@ module
 
 public import Mathlib.RingTheory.Norm.Transitivity
 public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import P2M.Util
 
 set_option backward.proofsInPublic true

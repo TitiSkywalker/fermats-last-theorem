@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel_ThirdLawCharts
+public import Mathlib
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 public import P2M.Util
 set_option backward.proofsInPublic true

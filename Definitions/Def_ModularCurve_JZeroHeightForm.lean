@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_ModularCurve_JZeroNaiveHeight
 public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Mathlib
 public import Definitions.Def_AlgebraicCurve_Repartitions
 set_option backward.proofsInPublic true
 set_option Elab.async true

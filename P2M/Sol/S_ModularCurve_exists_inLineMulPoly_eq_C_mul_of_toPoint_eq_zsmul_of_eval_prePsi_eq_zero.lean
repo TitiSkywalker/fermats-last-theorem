@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_WeierstrassH1Pow
 public import P2M.Sol.S_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
 public import P2M.Sol.S_WeierstrassCurve_Affine_evalEval_psi_sq

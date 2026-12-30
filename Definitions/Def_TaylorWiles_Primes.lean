@@ -1,9 +1,17 @@
 module
 public import Mathlib.RingTheory.Frobenius
-public import Mathlib.NumberTheory.RamificationInertia.Galois
-public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
-public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Algebra.Category.ModuleCat.Basic
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+import Mathlib.RingTheory.LocalRing.ResidueField.Instances
+import Mathlib.Algebra.Category.ModuleCat.Semi
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+import Mathlib.FieldTheory.Galois.Infinite
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+import Mathlib.RingTheory.IsGaloisGroup.Basic
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

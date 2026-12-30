@@ -1,8 +1,12 @@
 module
 public import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
-public import Mathlib.RingTheory.DedekindDomain.Factorization
-public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
-public import Mathlib.Data.ZMod.QuotientRing
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import Mathlib.RingTheory.LocalRing.ResidueField.Instances
+import Mathlib.RingTheory.Valuation.Integers
+import Mathlib.Data.ZMod.QuotientRing
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,11 +1,9 @@
 module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-public import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.RingTheory.PowerSeries.Inverse
-public import Mathlib.RingTheory.PowerSeries.Order
 public import Mathlib.RingTheory.PowerSeries.Substitution
-public import Mathlib.RingTheory.MvPowerSeries.Substitution
-public import Mathlib.RingTheory.MvPowerSeries.Order
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

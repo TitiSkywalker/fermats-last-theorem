@@ -1,8 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
-public import Mathlib.Algebra.Algebra.Hom
-public import Mathlib.LinearAlgebra.Prod
-public import Mathlib.RingTheory.TensorProduct.Basic
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

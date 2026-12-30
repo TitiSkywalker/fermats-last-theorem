@@ -4,6 +4,8 @@ public import Mathlib.RingTheory.Polynomial.IsIntegral
 public import Mathlib.RingTheory.Valuation.LocalSubring
 public import Mathlib.RingTheory.Algebraic.Basic
 public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Localization.AtPrime.Basic

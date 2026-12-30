@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 public import Definitions.Def_AutomorphicForm_SmoothingKernel
 public import Definitions.Def_HaarQuotient

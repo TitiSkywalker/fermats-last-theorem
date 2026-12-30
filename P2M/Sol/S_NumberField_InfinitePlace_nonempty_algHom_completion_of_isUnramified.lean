@@ -1,6 +1,7 @@
 module
 
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Mathlib.NumberTheory.NumberField.Completion.Ramification
 public import P2M.Util
 

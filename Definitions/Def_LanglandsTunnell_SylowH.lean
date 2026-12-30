@@ -1,9 +1,13 @@
 module
 
 public import Definitions.Def_LanglandsTunnell_Lift48
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.NumberTheory.NumberField.Basic
-public import Mathlib.FieldTheory.Galois.Basic
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Meta.Tactic.NormCast
+import Std.Time.DateTime.PlainDateTime
+import Std.Time.Zoned.TimeZone
 
 set_option backward.proofsInPublic true
 set_option Elab.async true

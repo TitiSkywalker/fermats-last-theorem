@@ -1,15 +1,9 @@
 module
-public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-public import Mathlib.RingTheory.DedekindDomain.AdicValuation
-public import Mathlib.RingTheory.Localization.Integral
-public import Mathlib.RingTheory.Valuation.Integral
-public import Mathlib.RingTheory.Polynomial.ScaleRoots
-public import Mathlib.Algebra.Polynomial.Lifts
-public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-public import Mathlib.RingTheory.Algebraic.Basic
-public import Mathlib.FieldTheory.Perfect
+import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.Valuation.Integral
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

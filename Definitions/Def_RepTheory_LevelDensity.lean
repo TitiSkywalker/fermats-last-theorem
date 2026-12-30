@@ -2,7 +2,14 @@ module
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Data.Complex.Basic
-public import Mathlib.Topology.Compactness.Compact
+import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.Topology.Constructions
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.Finset.Piecewise
+import Mathlib.Order.Filter.Cofinite
+import Mathlib.Order.Filter.Curry
+import Mathlib.Order.ZornAtoms
+import Mathlib.Topology.Constructions.SumProd
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

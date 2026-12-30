@@ -1,7 +1,10 @@
 module
 public import Definitions.Def_ModularCurve_UniformizedHeckeCurve
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Definitions.Def_ModularForm_HeckeOperator
 public import P2M.Util
 public import P2M.Sol.S_ModularCurve_UniformizedHeckeCurve_exists_mul_prod_smul_eq_of_forall_mem_support_corr
+public import Mathlib
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

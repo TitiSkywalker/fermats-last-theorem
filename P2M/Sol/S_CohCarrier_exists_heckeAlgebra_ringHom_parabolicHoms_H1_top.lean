@@ -3,6 +3,8 @@ public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_ModularCurve_PeriodHomPair
 public import Definitions.Def_CuspForm_HeckeAlgebra
 public import Theorems.Thm_CohCarrier_exists_eichlerShimura_H1_top
+public import Theorems.Thm_ModularCurve_Period_charInvolution_heckeOperatorHom
+public import Theorems.Thm_ModularCurve_periodMap_heckeULin
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

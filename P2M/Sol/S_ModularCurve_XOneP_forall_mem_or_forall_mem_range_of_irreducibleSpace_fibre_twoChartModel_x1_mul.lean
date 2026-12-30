@@ -11,6 +11,7 @@ public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
 public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
 public import Definitions.Def_SheafOfModules_Monoidal
+public import P2M.Util
 public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 
 public import Definitions.Def_ModularCurve_ModularUnit

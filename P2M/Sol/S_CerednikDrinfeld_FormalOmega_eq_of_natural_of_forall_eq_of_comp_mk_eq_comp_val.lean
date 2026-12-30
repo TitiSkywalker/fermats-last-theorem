@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import P2M.Sol.S_CerednikDrinfeld_Onr_isDiscreteValuationRing_equalizer_and_irreducible
 public import P2M.Sol.S_CerednikDrinfeld_Onr_faithfullyFlat
 public import P2M.Sol.S_AlgebraicGeometry_existsUnique_specMap_comp_eq_of_faithfullyFlat

@@ -4,6 +4,7 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Theorems.Thm_Algebra_PatchingDatum_nonempty_patchingLevel_bot
+public import P2M.Sol.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot
 public import Theorems.Thm_Algebra_PatchingLevel_free_and_ker_eq_span
 public import P2M.Sol.S_RingHom_bijective_of_surjective_of_smul_eq
 public import P2M.Sol.S_Module_Free_of_surjective_of_smul_eq

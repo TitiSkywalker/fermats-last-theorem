@@ -3,6 +3,9 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_LambdaSeries
 public import Theorems.Thm_ModularCurve_transcendental_lambdaModC
 public import Theorems.Thm_ModularCurve_jq_mul_lambdaModC_mul_one_sub_pow_four
+public import P2M.Sol.S_ModularCurve_laurent_qParam_coeff_unique
+public import Theorems.Thm_ModularCurve_eisenstein4_mul_etaProd_identity
+public import Theorems.Thm_ModularCurve_qExpand_two_etaProd_pow_twentyfour
 public import Theorems.Thm_ModularCurve_modularPolynomialFamily
 set_option backward.proofsInPublic true
 set_option Elab.async true

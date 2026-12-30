@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
 public import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
 public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
 public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2

@@ -2,6 +2,7 @@ module
 public import Definitions.Def_M4aHerbrand_IdeleClassVocab
 public import P2M.Util
 public import P2M.Sol.S_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

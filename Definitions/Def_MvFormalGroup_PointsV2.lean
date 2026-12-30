@@ -1,7 +1,13 @@
 module
 public import Definitions.Def_MvFormalGroup_NegV2
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Algebra.Module.Congruence.Defs
+import Mathlib.LinearAlgebra.LinearPMap
+import Mathlib.SetTheory.Ordinal.Basic
+import Mathlib.Tactic.Module
 public import Mathlib.RingTheory.AdicCompletion.Topology
-public import Mathlib.RingTheory.Finiteness.Ideal
+import Mathlib.RingTheory.Finiteness.Ideal
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

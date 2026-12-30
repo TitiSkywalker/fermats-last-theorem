@@ -2,6 +2,9 @@ module
 public import Definitions.Def_ModularCurve_AtkinLehnerPartial
 public import Definitions.Def_ModularCurve_HeckeOperator
 public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Mathlib.Algebra.Module.LinearMap.Rat
+public import Mathlib.FieldTheory.LinearDisjoint
 public import Theorems.Thm_ModularCurve_coeffEmb_qExpand
 set_option backward.proofsInPublic true
 set_option Elab.async true

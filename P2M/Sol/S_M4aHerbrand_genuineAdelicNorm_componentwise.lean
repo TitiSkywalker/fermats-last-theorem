@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_M4aHerbrand_GenuineBeta
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Theorems.Thm_M4aHerbrand_adeleBaseChange_local_rigidity
 set_option backward.proofsInPublic true
 set_option Elab.async true

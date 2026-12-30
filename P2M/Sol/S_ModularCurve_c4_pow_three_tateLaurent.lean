@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_TateFormal
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Theorems.Thm_ModularCurve_eisenstein4_cube_sub_mk_sq
 set_option backward.proofsInPublic true
 set_option Elab.async true

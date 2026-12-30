@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_HaarQuotient
 public import P2M.Util

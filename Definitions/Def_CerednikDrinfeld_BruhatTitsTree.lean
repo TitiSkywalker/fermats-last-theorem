@@ -1,8 +1,14 @@
 module
 public import Definitions.Def_LatticeTreeOrbital
+import Mathlib.Data.Complex.Basic
 public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
+import Std.Time.DateTime.PlainDateTime
+import Std.Time.Zoned.TimeZone
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

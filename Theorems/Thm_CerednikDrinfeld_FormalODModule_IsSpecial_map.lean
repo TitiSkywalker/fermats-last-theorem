@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_FormalODModule_IsSpecial_map
 set_option backward.proofsInPublic true

@@ -1,8 +1,20 @@
 module
 public import Definitions.Def_ModularCurve_ComponentGroup
+import Mathlib.Algebra.Algebra.Subalgebra.Basic
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Algebra.Order.Nonneg.Module
+import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.Algebra.Star.SelfAdjoint
+import Mathlib.Data.Finsupp.Fintype
+import Mathlib.Data.ZMod.Basic
+import Mathlib.GroupTheory.FreeAbelianGroup
+import Mathlib.Order.Filter.Bases.Basic
+import Mathlib.Order.RelSeries
+import Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

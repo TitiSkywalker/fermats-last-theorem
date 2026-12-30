@@ -47,6 +47,7 @@ public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Definitions.Def_FrobeniusDensity_ClassGroupLSeries
+public import Mathlib
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Complex.CauchyIntegral

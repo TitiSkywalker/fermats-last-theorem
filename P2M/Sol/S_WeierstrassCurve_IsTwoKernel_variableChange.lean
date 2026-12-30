@@ -3,6 +3,7 @@ public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
 public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
 public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
 public import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_HeckeModule_IharaDataAt
 public import P2M.Util
 public import P2M.Sol.S_IharaTower_iDegL_one_unitRoot_sub_iDegL_intertwines_heckeT
 set_option backward.proofsInPublic true

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
 set_option backward.proofsInPublic true
 set_option Elab.async true

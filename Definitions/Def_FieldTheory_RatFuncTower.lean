@@ -1,7 +1,5 @@
 module
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-public import Mathlib.RingTheory.Localization.FractionRing
-public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Algebra.Rat
 set_option backward.proofsInPublic true
 set_option Elab.async true

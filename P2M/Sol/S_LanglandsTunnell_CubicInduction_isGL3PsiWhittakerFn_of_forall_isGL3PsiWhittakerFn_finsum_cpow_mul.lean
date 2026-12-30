@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import P2M.Sol.S_LanglandsTunnell_eq_of_forall_finsum_cpow_neg_mul_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true

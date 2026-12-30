@@ -4,6 +4,8 @@ public import Definitions.Def_ModularCurve_HeckeProj
 public import Definitions.Def_CuspForm_IntegralLattice
 public import Theorems.Thm_CuspForm_exists_ringHom_zmod_of_eisenstein_injective
 public import Theorems.Thm_CuspForm_exists_qIntegral_qCoeff_apply_one_eq_of_hasIntegralBasis
+public import Theorems.Thm_CuspForm_exists_mem_heckeAlgebra_qCoeff_apply_one_eq
+public import Theorems.Thm_CuspForm_linearIndependent_of_mem_intLattice
 public import Mathlib.RingTheory.Coprime.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true

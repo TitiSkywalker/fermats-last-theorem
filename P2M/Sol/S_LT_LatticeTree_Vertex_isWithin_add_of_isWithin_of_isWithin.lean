@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_LatticeTreeBaseChange
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

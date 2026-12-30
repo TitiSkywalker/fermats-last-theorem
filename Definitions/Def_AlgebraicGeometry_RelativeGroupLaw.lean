@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Mathlib
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

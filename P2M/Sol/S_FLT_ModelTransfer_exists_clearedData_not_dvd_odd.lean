@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_ModelTransfer_ClearedData
+public import Definitions.Def_FLTPrelim_Modularity
 public import Mathlib.Tactic.IntervalCases
 public import P2M.Util
 set_option backward.proofsInPublic true

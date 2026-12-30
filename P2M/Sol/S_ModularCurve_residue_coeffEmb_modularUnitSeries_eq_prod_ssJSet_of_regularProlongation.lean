@@ -4,6 +4,7 @@ public import Definitions.Def_ModularCurve_ModularUnit
 public import Definitions.Def_ModularCurve_X0ModL
 public import Definitions.Def_ModularCurve_ArithmeticGalois
 public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
 public import Definitions.Def_ModularCurve_SupersingularModuli
 public import Definitions.Def_ModularCurve_JWidth
 public import Definitions.Def_EllipticCurve_FrobeniusTrace

@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+import Std.Time.DateTime.Timestamp
+public import Definitions.Def_AlgebraicCurve_Correspondence
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_NumberField_PlaceTransport
 public import Definitions.Def_DedekindDomain_Completion_BaseChange
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Theorems.Thm_NumberField_PlaceTransport_under_smul
 public import Theorems.Thm_NumberField_PlaceTransport_transport_adicCompletionSemialgHom
 set_option backward.proofsInPublic true

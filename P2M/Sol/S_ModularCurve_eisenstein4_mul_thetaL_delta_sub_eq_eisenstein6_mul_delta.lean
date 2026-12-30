@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_TateFormal
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_QExpansionDiff
 public import P2M.Sol.S_ModularForm_qExpansion_E4_mul_theta_discriminant_sub
 public import P2M.Sol.S_ModularCurve_qExpansion_E6_eq_map_mk

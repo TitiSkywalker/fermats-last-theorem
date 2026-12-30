@@ -1,10 +1,37 @@
 module
 public import Mathlib.RingTheory.MvPowerSeries.Substitution
 public import Mathlib.LinearAlgebra.Matrix.Defs
-public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Mathlib.RingTheory.Ideal.Span
-public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.EuclideanDomain.Defs
+import Mathlib.Algebra.Module.Congruence.Defs
+import Mathlib.Algebra.Order.Nonneg.Module
+import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Data.Matrix.Basic
+import Mathlib.GroupTheory.FreeAbelianGroup
+import Mathlib.LinearAlgebra.FreeModule.Basic
+import Mathlib.LinearAlgebra.LinearPMap
+import Mathlib.SetTheory.Ordinal.Basic
+import Mathlib.Algebra.Algebra.Pi
+import Mathlib.Algebra.BigOperators.RingEquiv
+import Mathlib.Algebra.Group.AddChar
+import Mathlib.Algebra.Module.Torsion.Field
+import Mathlib.Algebra.Ring.Action.Rat
+import Mathlib.Data.Finset.Sort
+import Mathlib.Data.Finsupp.Fintype
+import Mathlib.Data.Matrix.Mul
+import Mathlib.GroupTheory.Abelianization.Defs
+import Mathlib.GroupTheory.DedekindFinite
+import Mathlib.GroupTheory.FreeGroup.Basic
+import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.Order.IsNormal
+import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.RingTheory.Ideal.Quotient.Basic
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.Data.Nat.Prime.Defs
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Meta.Tactic.NormCast
+import Std.Time.DateTime.PlainDateTime
+import Std.Time.Zoned.TimeZone
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

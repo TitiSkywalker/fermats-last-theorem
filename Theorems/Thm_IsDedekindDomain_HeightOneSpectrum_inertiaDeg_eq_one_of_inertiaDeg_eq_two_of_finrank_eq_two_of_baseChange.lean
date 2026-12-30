@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_inertiaDeg_eq_one_of_inertiaDeg_eq_two_of_finrank_eq_two_of_baseChange
 set_option backward.proofsInPublic true

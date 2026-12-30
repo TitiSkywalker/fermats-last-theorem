@@ -1,7 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
 public import Definitions.Def_EllipticCurve_WeilPairingFun
 public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add

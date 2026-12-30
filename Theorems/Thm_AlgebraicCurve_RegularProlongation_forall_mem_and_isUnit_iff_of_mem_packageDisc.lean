@@ -3,8 +3,10 @@ public import Mathlib
 public import Definitions.Def_AlgebraicCurve_RegularProlongation
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_SemistableChartsComap
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_RegularProlongation_forall_mem_and_isUnit_iff_of_mem_packageDisc
+public import Definitions.Def_AlgebraicCurve_SemistableModel
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

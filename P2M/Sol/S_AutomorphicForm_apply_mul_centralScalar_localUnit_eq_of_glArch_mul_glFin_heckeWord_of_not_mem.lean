@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
 public import Definitions.Def_LocalLanglands_HeckeCosetLocal
 public import Definitions.Def_AdelicDock_LocalEmbedding

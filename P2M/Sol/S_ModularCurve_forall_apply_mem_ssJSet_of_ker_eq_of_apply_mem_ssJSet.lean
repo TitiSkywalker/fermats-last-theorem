@@ -3,6 +3,9 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_SupersingularModuli
 public import Theorems.Thm_ModularCurve_ssJSet_eq_image_algebraMap_of_isAlgClosed
 public import Theorems.Thm_ModularCurve_mem_ssJSet_map_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
+public import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

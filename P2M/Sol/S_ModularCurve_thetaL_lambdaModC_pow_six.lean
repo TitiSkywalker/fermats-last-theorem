@@ -6,6 +6,9 @@ public import Definitions.Def_ModularCurve_QExpansionDiff
 public import Definitions.Def_ModularCurve_ModularUnit
 public import Theorems.Thm_ModularCurve_thetaL_jq_pow_six
 public import Theorems.Thm_ModularCurve_qExpand_two_jq_mul_lambdaModC_sq
+public import P2M.Sol.S_ModularCurve_laurent_qParam_coeff_unique
+public import Theorems.Thm_ModularCurve_qExpand_two_eisenstein4_mul_etaProd_pow_eight
+public import Theorems.Thm_ModularCurve_qExpand_two_etaProd_pow_twentyfour
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

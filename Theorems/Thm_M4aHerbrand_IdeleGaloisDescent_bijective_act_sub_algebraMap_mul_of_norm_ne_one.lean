@@ -3,6 +3,7 @@ public import Definitions.Def_M4aHerbrand_IdeleClassVocab
 public import Mathlib.RingTheory.Norm.Basic
 public import P2M.Util
 public import P2M.Sol.S_M4aHerbrand_IdeleGaloisDescent_bijective_act_sub_algebraMap_mul_of_norm_ne_one
+public import Mathlib
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

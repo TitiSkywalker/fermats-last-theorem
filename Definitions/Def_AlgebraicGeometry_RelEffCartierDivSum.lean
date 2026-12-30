@@ -1,7 +1,13 @@
 module
-public import Mathlib.AlgebraicGeometry.Limits
+import Mathlib.AlgebraicGeometry.Limits
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-public import Definitions.Def_AlgebraicCurve_SymmetricPower
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.AlgebraicGeometry.FunctionField
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
+import Mathlib.RingTheory.Smooth.Field
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

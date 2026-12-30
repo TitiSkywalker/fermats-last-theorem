@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_DrinfeldCurve_FunctionField
 public import P2M.Sol.S_MvPowerSeries_isNoetherianRing_fin
 set_option backward.proofsInPublic true
 set_option Elab.async true

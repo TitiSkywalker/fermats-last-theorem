@@ -1,7 +1,22 @@
 module
-public import Definitions.Def_FLTPrelim_Modularity
+import Mathlib.Algebra.GradedMonoid
+public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.LinearAlgebra.SpecialLinearGroup
+import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.RingTheory.FractionalIdeal.Inverse
+import Mathlib.Topology.Algebra.UniformField
+import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import Mathlib.Data.Matrix.Reflection
+import Mathlib.LinearAlgebra.Charpoly.BaseChange
+import Mathlib.MeasureTheory.Integral.Bochner.L1
+import Mathlib.RingTheory.FractionalIdeal.Operations
+import Mathlib.Topology.Algebra.UniformRing
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Tactic.LinearCombination
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

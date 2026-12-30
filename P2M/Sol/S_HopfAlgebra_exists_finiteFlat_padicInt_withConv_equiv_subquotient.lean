@@ -4,6 +4,8 @@ public import Mathlib
 public import P2M.Sol.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain_of_fixedPoints
 public import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 public import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_padicInt_quotient_of_equivariant_surjection
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_GaloisRep_Flat
 public import P2M.Util
 
 set_option backward.proofsInPublic true

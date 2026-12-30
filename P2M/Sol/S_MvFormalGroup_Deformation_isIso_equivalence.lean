@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_MvFormalGroup_Deformation
+public import Mathlib.Algebra.CharP.Defs
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

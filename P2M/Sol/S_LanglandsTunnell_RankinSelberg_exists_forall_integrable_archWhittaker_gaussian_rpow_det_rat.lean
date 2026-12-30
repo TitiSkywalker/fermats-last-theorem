@@ -11,6 +11,7 @@ public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 public import Definitions.Def_NumberField_IdeleProductMeasure
 public import Mathlib.MeasureTheory.Group.FundamentalDomain
 public import Theorems.Thm_LanglandsTunnell_Converse_exists_lintegral_mul_density_archMeasure_le_lintegral_iwasawa
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Group.Integral
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic

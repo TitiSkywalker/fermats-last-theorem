@@ -1,5 +1,14 @@
 module
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.Calculus.FormalMultilinearSeries
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import Mathlib.Tactic.Positivity.Finset
+import Mathlib.Topology.Algebra.Module.Alternating.Basic
+import Mathlib.Topology.Sets.Closeds
+import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.LinearAlgebra.Alternating.Basic
+import Mathlib.Tactic.Rify
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

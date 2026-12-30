@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_CuspForm_HeckeLocal
 public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_HeckeModule_IharaDataAt
 public import Definitions.Def_ModularCurve_PeriodMap
 public import Definitions.Def_CohCarrier_Lower
 public import Definitions.Def_CohCarrier_Inst

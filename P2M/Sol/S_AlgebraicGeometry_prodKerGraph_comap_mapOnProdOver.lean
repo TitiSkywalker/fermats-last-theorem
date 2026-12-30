@@ -1,6 +1,7 @@
 module
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
 public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_pullbackAlong_ofPoint
 public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
 set_option backward.proofsInPublic true

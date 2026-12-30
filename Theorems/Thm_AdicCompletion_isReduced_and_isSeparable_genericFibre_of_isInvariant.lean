@@ -3,6 +3,8 @@ public import Mathlib
 public import Definitions.Def_AdicCompletionGaloisAction
 public import P2M.Util
 public import P2M.Sol.S_AdicCompletion_isReduced_and_isSeparable_genericFibre_of_isInvariant
+public import Definitions.Def_AdicCompletionTensorRing
+public import Definitions.Def_SemilocalAdicCompletion
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

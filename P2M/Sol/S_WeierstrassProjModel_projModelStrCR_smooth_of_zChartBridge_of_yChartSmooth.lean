@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Mathlib
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.RingTheory.RingHom.Smooth
 public import Mathlib.RingTheory.MvPolynomial.Ideal

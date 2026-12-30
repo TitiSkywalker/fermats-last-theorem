@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_MvFormalGroup_BasicV2
 public import P2M.Util
 public import P2M.Sol.S_MvPowerSeries_eventually_coeff_mem_span_pow_of_subst_eq_X_of_exists_polynomial_inverse_mod
+public import Definitions.Def_MvFormalGroup_NegV2
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

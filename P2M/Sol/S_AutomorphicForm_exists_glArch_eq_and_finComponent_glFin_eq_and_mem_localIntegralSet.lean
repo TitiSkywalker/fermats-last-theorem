@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_AdelicDock_LocalEmbedding
 public import P2M.Util
 set_option backward.proofsInPublic true

@@ -2,6 +2,7 @@ module
 public import Mathlib.NumberTheory.Height.NumberField
 public import P2M.Util
 public import P2M.Sol.S_Height_logHeight_coeff_factor_le
+public import Mathlib.Analysis.Polynomial.MahlerMeasure
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,6 +2,8 @@ module
 public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
 public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,9 @@
 module
 public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_LevelNormalForm
 public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
 public import P2M.Sol.S_WeierstrassCurve_eval_prePsi_Phi_div_PsiSq_eq_zero_of_eval_prePsi_eq_zero
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_WeierstrassCurve_Velu
 public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Mathlib
 public import P2M.Sol.S_WeierstrassCurve_exists_addEquiv_point_variableChange
 set_option backward.proofsInPublic true
 set_option Elab.async true

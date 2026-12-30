@@ -4,6 +4,7 @@ public import Definitions.Def_ArtinL_Abelian
 public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 
 public import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers

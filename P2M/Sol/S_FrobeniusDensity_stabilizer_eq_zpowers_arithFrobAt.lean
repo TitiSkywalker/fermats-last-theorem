@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_FrobeniusDensity_BadPrimes
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.GroupTheory.GroupAction.Basic
 public import P2M.Util

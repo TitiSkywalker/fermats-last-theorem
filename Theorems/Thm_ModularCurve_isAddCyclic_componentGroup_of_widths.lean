@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
+public import Definitions.Def_ModularCurve_ComponentGroupOrder
+public import Mathlib
 public import P2M.Sol.S_ModularCurve_isAddCyclic_componentGroup_of_widths
 set_option backward.proofsInPublic true
 set_option Elab.async true

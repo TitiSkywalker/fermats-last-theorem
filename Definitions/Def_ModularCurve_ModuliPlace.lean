@@ -5,6 +5,7 @@ public import Definitions.Def_ModularCurve_QAdicPlaceMod
 public import Definitions.Def_ModularCurve_ModuliPointMap
 public import Definitions.Def_WeierstrassCurve_ReduceHom
 public import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
 public import Definitions.Def_AlgebraicCurve_Correspondence
 set_option backward.proofsInPublic true
 set_option Elab.async true

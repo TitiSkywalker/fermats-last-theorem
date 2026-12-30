@@ -3,6 +3,8 @@ public import Mathlib
 public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_Place_analyticCoord_of_center
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

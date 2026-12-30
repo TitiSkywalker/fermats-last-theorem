@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_AdelicDock_LocalEmbedding
 public import P2M.Sol.S_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
 set_option backward.proofsInPublic true

@@ -2,6 +2,7 @@ module
 public import Definitions.Def_CohCarrier_Inst
 public import Definitions.Def_IharaLemma_IdempotentSplitting
 public import Definitions.Def_CuspForm_CornerPairingFamily
+public import Definitions.Def_HeckeModule_IharaDataAt
 public import Definitions.Def_CuspForm_HeckeLocal
 public import Definitions.Def_GaloisRep_LocalConditions
 set_option backward.proofsInPublic true

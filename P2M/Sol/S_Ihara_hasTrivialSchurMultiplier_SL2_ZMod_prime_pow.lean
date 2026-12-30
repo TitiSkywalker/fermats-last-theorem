@@ -8,9 +8,12 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.GroupTheory.Coset.Card
 public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_step
+public import Mathlib.RingTheory.ZMod.UnitsCyclic
 public import Mathlib.Data.ZMod.QuotientGroup
 public import Mathlib.Data.Int.GCD
 public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_sq
+public import P2M.Sol.S_Ihara_ker_eq_bot_of_stem_of_fibre
+public import P2M.Sol.S_Ihara_sl2_zmod_sq_congruence_preimage_commute
 public import Theorems.Thm_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
 public import P2M.Sol.S_Ihara_isPerfect_SL2_ZMod_prime_pow
 set_option backward.proofsInPublic true

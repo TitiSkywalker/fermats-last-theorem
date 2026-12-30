@@ -2,6 +2,9 @@ module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_ProjModel
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
 public import P2M.Util
 public import P2M.Sol.S_WeierstrassCurve_DrinfeldGlobal_section_eq_of_specMap_comp_eq_of_injective
 set_option backward.proofsInPublic true

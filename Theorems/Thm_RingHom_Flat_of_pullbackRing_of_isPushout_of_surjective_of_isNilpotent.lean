@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
 public import P2M.Util
 public import P2M.Sol.S_RingHom_Flat_of_pullbackRing_of_isPushout_of_surjective_of_isNilpotent
 set_option backward.proofsInPublic true

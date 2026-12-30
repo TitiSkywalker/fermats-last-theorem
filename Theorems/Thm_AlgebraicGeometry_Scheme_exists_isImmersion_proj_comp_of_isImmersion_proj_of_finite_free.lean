@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
+public import Definitions.Def_SheafOfModules_MonoidalV2
 public import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_isImmersion_proj_comp_of_isImmersion_proj_of_finite_free
 set_option backward.proofsInPublic true
 set_option Elab.async true

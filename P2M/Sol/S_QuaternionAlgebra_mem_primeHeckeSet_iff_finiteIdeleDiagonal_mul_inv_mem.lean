@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Definitions.Def_MvFormalGroup_IsShiftBy
 public import P2M.Util
 set_option backward.proofsInPublic true

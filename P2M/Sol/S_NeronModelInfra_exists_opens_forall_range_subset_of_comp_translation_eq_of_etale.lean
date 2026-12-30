@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 public import P2M.Sol.S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
 set_option backward.proofsInPublic true
 set_option Elab.async true

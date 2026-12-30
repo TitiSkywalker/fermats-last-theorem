@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 public import Theorems.Thm_NeronModelInfra_exists_opens_extension_of_forall_nhds_extension
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,9 +1,13 @@
 module
 public import Definitions.Def_TaylorWiles_Primes
-public import Mathlib.Analysis.Asymptotics.Defs
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Asymptotics.Defs
+import Mathlib.Algebra.Category.ModuleCat.Semi
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.RingTheory.LocalRing.ResidueField.Instances
+import Mathlib.RingTheory.Valuation.Integers
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.FieldTheory.Fixed
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

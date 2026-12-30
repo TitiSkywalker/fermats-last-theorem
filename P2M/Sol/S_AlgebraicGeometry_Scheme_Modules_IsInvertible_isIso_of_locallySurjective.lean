@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Mathlib
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 public import P2M.Util
 set_option backward.proofsInPublic true

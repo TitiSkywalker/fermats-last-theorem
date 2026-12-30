@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Mathlib.RingTheory.Norm.Basic
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_Divisor_correspondence_congr
 set_option backward.proofsInPublic true

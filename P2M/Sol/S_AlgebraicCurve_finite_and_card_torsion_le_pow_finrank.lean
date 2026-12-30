@@ -6,6 +6,7 @@ public import Theorems.Thm_AlgebraicCurve_CartierB_linearIndependent_of_cartier_
 public import Theorems.Thm_AlgebraicCurve_pDigits_existsUnique
 public import Theorems.Thm_AlgebraicCurve_cartierOperator_existsUnique
 public import Theorems.Thm_AlgebraicCurve_isRegularDiff_dlog_of_dvd_ord
+public import Theorems.Thm_AlgebraicCurve_Place_D_ne_zero_of_ord_eq_one
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.Data.ZMod.Basic

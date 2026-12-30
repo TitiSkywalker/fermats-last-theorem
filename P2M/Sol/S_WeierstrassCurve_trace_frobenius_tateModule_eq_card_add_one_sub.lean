@@ -7,6 +7,7 @@ public import Theorems.Thm_FrobeniusEndo_kerDeg_frobEnd_one_one
 public import Theorems.Thm_FrobeniusEndo_frobCharEqOnPoints_of_line
 public import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 public import Theorems.Thm_WeierstrassCurve_det_frobenius_tateModule_eq_card
+public import Theorems.Thm_WeierstrassCurve_exists_pairing_torsionBy
 public import P2M.Sol.S_LinearMap_trace_eq_of_sq_sub_smul_add_eq_zero_of_det_eq
 set_option backward.proofsInPublic true
 set_option Elab.async true

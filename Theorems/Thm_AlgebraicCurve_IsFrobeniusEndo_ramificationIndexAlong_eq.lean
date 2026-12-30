@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+public import Mathlib.RingTheory.Norm.Basic
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_IsFrobeniusEndo_ramificationIndexAlong_eq
 public import Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0

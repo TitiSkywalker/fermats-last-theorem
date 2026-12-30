@@ -1,6 +1,7 @@
 module
 public import P2M.Sol.S_IsArtinianRing_exists_units_eq_mul_apply_of_prod_iterate_apply_eq_one
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

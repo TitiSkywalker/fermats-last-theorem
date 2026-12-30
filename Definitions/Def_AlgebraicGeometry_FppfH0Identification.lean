@@ -1,7 +1,12 @@
 module
-public import Mathlib.CategoryTheory.Sites.Continuous
+import Mathlib.CategoryTheory.Sites.Continuous
 public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+import Mathlib.Algebra.Category.Grp.AB
+import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+import Std.Time.DateTime.Timestamp
+import Mathlib.CategoryTheory.Monoidal.Transport
+import Mathlib.RingTheory.FractionalIdeal.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

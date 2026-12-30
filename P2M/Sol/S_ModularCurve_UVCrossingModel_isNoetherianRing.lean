@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Mathlib
 public import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
 set_option backward.proofsInPublic true
 set_option Elab.async true

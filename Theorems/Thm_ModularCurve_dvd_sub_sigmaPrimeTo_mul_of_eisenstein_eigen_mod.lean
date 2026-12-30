@@ -2,6 +2,10 @@ module
 public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
 public import P2M.Util
 public import P2M.Sol.S_ModularCurve_dvd_sub_sigmaPrimeTo_mul_of_eisenstein_eigen_mod
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,9 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_AutomorphicForm_TransversalMeasure
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
 set_option backward.proofsInPublic true
 set_option Elab.async true

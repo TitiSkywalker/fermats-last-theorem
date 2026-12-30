@@ -11,6 +11,8 @@ public import Theorems.Thm_ModularCurve_coeffEmb_qExpand
 public import Theorems.Thm_ModularCurve_exists_kroneckerCongruence_of_prime
 public import Theorems.Thm_ModularCurve_existsUnique_kroneckerRemainder
 public import Theorems.Thm_ModularCurve_eval_kroneckerRemainder_ne_zero_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_ssJSet_finite
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

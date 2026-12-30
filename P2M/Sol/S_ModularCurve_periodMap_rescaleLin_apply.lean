@@ -2,6 +2,7 @@ module
 public import Definitions.Def_CohCarrier_Level
 public import Definitions.Def_ModularCurve_PeriodMapBundled
 public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Mathlib
 public import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Mul

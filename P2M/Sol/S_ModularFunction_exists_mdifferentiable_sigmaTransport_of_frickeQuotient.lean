@@ -4,6 +4,7 @@ public import Mathlib
 public import Theorems.Thm_WLight_frickeFunction_modularity_package
 public import P2M.Sol.S_WLight_qExpansion_sigmaTransport_package
 public import P2M.Sol.S_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
+public import P2M.Sol.S_WLight_frickeFunction_orbit_package
 public import P2M.Sol.S_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
 public import Theorems.Thm_WLight_exists_mdifferentiable_div_of_monicRel
 public import P2M.Util

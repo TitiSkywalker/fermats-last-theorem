@@ -2,6 +2,8 @@ module
 public import Mathlib
 public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_CuspForm_Petersson
+public import Definitions.Def_ModularCurve_PeriodMapBundled
 public import Theorems.Thm_ModularForm_heckeU_slash_eq_self_of_mem_GammaH
 public import Theorems.Thm_ModularForm_heckeU_add_slash_slash_eq_self_of_mem_GammaH
 public import Theorems.Thm_CuspForm_stableT

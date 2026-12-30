@@ -1,9 +1,7 @@
 module
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.NumberTheory.Divisors
-public import Mathlib.Algebra.MvPolynomial.PDeriv
-public import Mathlib.Data.Fin.VecNotation
-public import Mathlib.LinearAlgebra.Span.Defs
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,7 +1,9 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_PlaceWidth
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
 public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge
 public import Definitions.Def_ModularCurve_X0ModL
 public import Definitions.Def_ModularCurve_PhiGen
 public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm

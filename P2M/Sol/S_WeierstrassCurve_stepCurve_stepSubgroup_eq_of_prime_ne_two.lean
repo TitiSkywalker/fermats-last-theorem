@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
 public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
 public import Definitions.Def_WeierstrassCurve_VeluPointMap
 public import Theorems.Thm_WeierstrassCurve_isOddVeluSet_oddOrderSummingSet

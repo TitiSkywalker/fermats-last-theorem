@@ -3,6 +3,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import Mathlib
 public import P2M.Sol.S_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal
 set_option backward.proofsInPublic true
 set_option Elab.async true

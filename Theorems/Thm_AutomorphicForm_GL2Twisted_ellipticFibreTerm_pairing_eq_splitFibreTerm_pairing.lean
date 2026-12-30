@@ -1,9 +1,12 @@
 module
 public import Definitions.Def_AutomorphicForm_GL2TwistedMonomialFibres
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Mathlib.RingTheory.Polynomial.Chebyshev
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import P2M.Util
 public import P2M.Sol.S_AutomorphicForm_GL2Twisted_ellipticFibreTerm_pairing_eq_splitFibreTerm_pairing
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

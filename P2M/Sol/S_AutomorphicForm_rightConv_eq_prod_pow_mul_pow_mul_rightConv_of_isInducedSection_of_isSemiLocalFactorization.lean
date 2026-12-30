@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_LocalLanglands_HeckeCosetLocal
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_AutomorphicForm_InducedSection

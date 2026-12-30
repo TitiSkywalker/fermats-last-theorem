@@ -1,6 +1,7 @@
 module
 
 public import Definitions.Def_TateCurve_QSeries
+public import Mathlib
 public import P2M.Util
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 public import Mathlib.Analysis.Normed.Ring.Ultra

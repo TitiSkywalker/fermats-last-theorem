@@ -5,6 +5,7 @@ public import Definitions.Def_ModularCurve_ToricMonodromyPart
 public import Definitions.Def_ModularCurve_ToricDescentData
 public import Definitions.Def_ModularCurve_ComponentGroupHecke
 public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Definitions.Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

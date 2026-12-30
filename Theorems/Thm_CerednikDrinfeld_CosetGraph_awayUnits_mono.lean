@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_CosetGraph_awayUnits_mono
 set_option backward.proofsInPublic true

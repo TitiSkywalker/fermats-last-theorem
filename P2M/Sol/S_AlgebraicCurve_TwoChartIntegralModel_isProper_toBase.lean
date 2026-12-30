@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import Mathlib.AlgebraicGeometry.ValuativeCriterion
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.RingTheory.Valuation.ValuationRing

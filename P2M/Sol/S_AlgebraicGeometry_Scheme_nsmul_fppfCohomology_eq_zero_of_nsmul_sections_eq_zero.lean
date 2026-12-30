@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Algebra.Category.Grp.Ulift
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 public import Mathlib.Algebra.Category.Grp.Preadditive
 public import P2M.Util

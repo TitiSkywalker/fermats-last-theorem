@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Mathlib.RingTheory.Norm.Basic
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
 set_option backward.proofsInPublic true

@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Mathlib.Algebra.Module.LinearMap.Rat
+public import Mathlib.FieldTheory.LinearDisjoint
 public import Definitions.Def_ModularCurve_ArithmeticGalois
 public import P2M.Util
 set_option backward.proofsInPublic true

@@ -1,10 +1,7 @@
 module
 public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-public import Mathlib.GroupTheory.Index
-public import Mathlib.GroupTheory.GroupAction.Quotient
-public import Mathlib.Tactic.Group
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.FinCases
+import Lean.Elab.Tactic.RCases
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

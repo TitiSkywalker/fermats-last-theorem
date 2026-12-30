@@ -1,8 +1,12 @@
 module
 public import Mathlib.NumberTheory.Zsqrtd.Basic
-public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.ZMod.Defs
+import Mathlib.Algebra.Group.Fin.Basic
+import Mathlib.Data.Nat.ModEq
 public import Mathlib.LinearAlgebra.Matrix.Notation
-public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Data.Sym.Sym2.Init
+import Mathlib.Tactic.NormNum.GCD
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

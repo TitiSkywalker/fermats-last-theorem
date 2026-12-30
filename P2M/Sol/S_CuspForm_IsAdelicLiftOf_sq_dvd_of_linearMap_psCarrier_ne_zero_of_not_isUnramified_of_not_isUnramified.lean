@@ -4,6 +4,9 @@ public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
 public import Definitions.Def_LocalNewvector_CharConductor
 public import Theorems.Thm_LocalNewvector_PSCarrier_fixedSubmodule_padicK1_zero_eq_bot
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 public import P2M.Sol.S_NeronModelInfra_exists_specializes_fst_eq_snd_eq_of_specializes_snd
 public import P2M.Sol.S_NeronModelInfra_exists_mem_opens_forall_dense_preimage_fst_of_forall_maximal_mem
 set_option backward.proofsInPublic true

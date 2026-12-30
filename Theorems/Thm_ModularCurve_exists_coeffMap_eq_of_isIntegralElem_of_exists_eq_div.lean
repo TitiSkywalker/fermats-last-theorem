@@ -5,6 +5,7 @@ public import Mathlib.RingTheory.Polynomial.RationalRoot
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import P2M.Util
 public import P2M.Sol.S_ModularCurve_exists_coeffMap_eq_of_isIntegralElem_of_exists_eq_div
+public import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

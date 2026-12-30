@@ -6,6 +6,7 @@ public import Definitions.Def_NumberField_AdelicHeight
 public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
 public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition
 public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
 set_option backward.proofsInPublic true
 set_option Elab.async true

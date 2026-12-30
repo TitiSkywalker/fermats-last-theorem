@@ -1,5 +1,5 @@
 module
-public import Definitions.Def_AlgebraicGeometry_IdealSheafHom
+import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 public import Definitions.Def_AlgebraicCurve_UniversalDivisor
 set_option backward.proofsInPublic true
 set_option Elab.async true

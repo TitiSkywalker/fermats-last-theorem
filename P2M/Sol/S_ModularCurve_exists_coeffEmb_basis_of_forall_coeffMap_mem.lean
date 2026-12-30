@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_ModularCurve_LaurentCoeff
 public import Definitions.Def_ModularCurve_ModPFormFn
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
 public import P2M.Sol.S_Submodule_span_fixedPoints_semilinear_eq_top
 set_option backward.proofsInPublic true
 set_option Elab.async true

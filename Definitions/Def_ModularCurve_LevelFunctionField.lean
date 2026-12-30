@@ -1,8 +1,18 @@
 module
-public import Definitions.Def_ModularCurve_X0
-public import Definitions.Def_ModularCurve_LaurentCoeff
+import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.RingTheory.PowerSeries.PiTopology
+import Mathlib.Data.Int.Interval
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.RingTheory.Binomial
+import Mathlib.RingTheory.HahnSeries.PowerSeries
+import Mathlib.RingTheory.HahnSeries.Summable
+import Mathlib.RingTheory.MvPowerSeries.PiTopology
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.PowerSeries.Trunc
 public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import Lean.Meta.Tactic.NormCast
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

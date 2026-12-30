@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import P2M.Util
 
 set_option backward.proofsInPublic true

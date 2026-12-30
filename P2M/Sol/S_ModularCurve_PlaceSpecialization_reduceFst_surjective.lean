@@ -2,6 +2,8 @@ module
 public import Mathlib
 public import Definitions.Def_ModularCurve_GlueData
 public import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_surjective
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
 public import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
 public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
 set_option backward.proofsInPublic true

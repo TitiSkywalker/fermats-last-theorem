@@ -5,6 +5,7 @@ public import Definitions.Def_ModularCurve_ReductionModL
 public import Definitions.Def_ValuationSubring_ReduceAt
 public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_eq_ord_coeffMap
 public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_good
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_good
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

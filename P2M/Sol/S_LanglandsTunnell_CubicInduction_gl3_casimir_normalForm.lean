@@ -2,6 +2,7 @@ module
 
 public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
 public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
 public import P2M.Util
 
 set_option backward.proofsInPublic true

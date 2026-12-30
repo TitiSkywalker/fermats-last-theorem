@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Definitions.Def_TateCurve_QShift
+public import Theorems.Thm_TateCurve_defectCoeff_one
 public import Theorems.Thm_TateCurve_defect_qExpansion
 public import Theorems.Thm_TateCurve_pointX_q_mul
 public import Theorems.Thm_TateCurve_pointY_q_mul

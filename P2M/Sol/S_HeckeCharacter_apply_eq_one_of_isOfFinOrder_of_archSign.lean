@@ -1,5 +1,8 @@
 module
 public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Mathlib.Data.Fintype.Units
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+public import Mathlib.RingTheory.ClassGroup
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -3,6 +3,8 @@ public import Mathlib.MeasureTheory.Group.FundamentalDomain
 public import Definitions.Def_HaarQuotient
 public import P2M.Util
 public import P2M.Sol.S_HaarQuotient_setLIntegral_eq_lintegral_setLIntegral_mul_out
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

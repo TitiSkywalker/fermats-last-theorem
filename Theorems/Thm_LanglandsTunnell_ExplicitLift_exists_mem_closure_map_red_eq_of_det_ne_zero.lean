@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.Group.Submonoid.Membership
 public import P2M.Util
 public import P2M.Sol.S_LanglandsTunnell_ExplicitLift_exists_mem_closure_map_red_eq_of_det_ne_zero

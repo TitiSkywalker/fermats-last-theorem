@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Mathlib.RingTheory.Norm.Basic
 public import Definitions.Def_AlgebraicCurve_IsCurveOver
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicCurve_Place_inertiaDegAlong_eq_one_of_isAlgClosed

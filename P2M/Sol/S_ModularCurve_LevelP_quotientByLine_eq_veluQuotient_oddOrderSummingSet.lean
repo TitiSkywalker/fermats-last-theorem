@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_KatzLevelPQuotient
+public import Definitions.Def_ModularCurve_JqCoeff
 public import Definitions.Def_WeierstrassCurve_Velu
 public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
 public import P2M.Sol.S_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div

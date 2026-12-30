@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_FullLevelTate_IsoHom
 public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Definitions.Def_GaloisRep_TameCharacter
 public import Mathlib.FieldTheory.Finite.Trace
 public import Mathlib.RingTheory.Norm.Defs

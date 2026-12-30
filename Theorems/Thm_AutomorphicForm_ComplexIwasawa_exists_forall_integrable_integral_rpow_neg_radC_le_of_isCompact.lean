@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Fourier.FourierTransformDeriv
 public import Mathlib.Topology.Compactness.Compact
 public import P2M.Util
 public import P2M.Sol.S_AutomorphicForm_ComplexIwasawa_exists_forall_integrable_integral_rpow_neg_radC_le_of_isCompact
+public import Mathlib
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

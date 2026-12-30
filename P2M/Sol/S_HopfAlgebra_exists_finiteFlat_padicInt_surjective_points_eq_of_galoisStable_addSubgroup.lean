@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_FLTPrelim_Ramification
 public import P2M.Sol.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain_of_fixedPoints
 public import P2M.Util
 

@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
+public import Definitions.Def_ModularCurve_CanonicalDivisor
 public import Definitions.Def_ModularCurve_QExpansionDiff
 public import P2M.Util
 set_option backward.proofsInPublic true

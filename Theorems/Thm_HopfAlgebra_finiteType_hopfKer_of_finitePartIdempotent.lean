@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_HopfAlgebra_HopfKer
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_HopfAlgebra_finiteType_hopfKer_of_finitePartIdempotent
 set_option backward.proofsInPublic true

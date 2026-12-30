@@ -1,6 +1,8 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
 public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence

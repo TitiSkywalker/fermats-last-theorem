@@ -1,5 +1,10 @@
 module
 public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.LocalRing.ResidueField.Instances
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

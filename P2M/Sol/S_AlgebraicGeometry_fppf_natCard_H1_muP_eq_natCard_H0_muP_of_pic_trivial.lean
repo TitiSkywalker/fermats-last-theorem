@@ -1,5 +1,13 @@
 module
 public import Definitions.Def_AlgebraicGeometry_FppfKummerCalculus
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Algebra.Exact
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
+public import Mathlib.Data.Fintype.Units
+public import Mathlib.RingTheory.ClassGroup
+public import Mathlib.RingTheory.Flat.Rank
+public import Mathlib.RingTheory.PicardGroup
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

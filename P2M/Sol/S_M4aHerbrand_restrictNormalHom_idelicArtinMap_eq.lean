@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
 public import Definitions.Def_NumberField_PlaceDecompositionAction
 public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
 public import Definitions.Def_NormIndex_AdmissibleExpOfDegree

@@ -1,6 +1,14 @@
 module
-public import Definitions.Def_ModularCurve_JqCoeff
+public import Mathlib.RingTheory.LaurentSeries
+import Mathlib.Data.Int.Interval
+import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.RingTheory.Binomial
+import Mathlib.RingTheory.HahnSeries.PowerSeries
+import Mathlib.RingTheory.HahnSeries.Summable
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.PowerSeries.Trunc
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import Std.Time.DateTime
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_GroupCohomology_SelmerAdm
+public import Definitions.Def_GroupCohomology_SelmerLe
 public import Definitions.Def_DualSelmer_ExtConditions
 public import Definitions.Def_ExtCitation_KummerBridge
 public import Definitions.Def_Stickelberger_Basic

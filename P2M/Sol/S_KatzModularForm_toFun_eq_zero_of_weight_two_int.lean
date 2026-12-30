@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_ModularForm_KatzLevelOne
+public import Mathlib
 public import Definitions.Def_ModularCurve_LaurentCoeff
 public import Theorems.Thm_ModularCurve_map_coeffMap_tateLaurent
 set_option backward.proofsInPublic true

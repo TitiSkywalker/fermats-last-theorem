@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_TateCurve_QSeries
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_TateCurve_nnnorm_c4
 set_option backward.proofsInPublic true

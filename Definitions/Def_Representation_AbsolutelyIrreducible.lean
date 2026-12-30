@@ -1,6 +1,5 @@
 module
 public import Mathlib.RepresentationTheory.Irreducible
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

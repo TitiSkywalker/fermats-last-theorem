@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
 public import P2M.Sol.S_AlgebraicGeometry_exists_comp_fromSpecResidueField_eq_of_range_subset_singleton
 public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
 set_option backward.proofsInPublic true

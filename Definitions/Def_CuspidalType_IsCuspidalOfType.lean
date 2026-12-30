@@ -1,13 +1,10 @@
 module
-public import Mathlib.RepresentationTheory.Subrepresentation
+import Mathlib.RepresentationTheory.Subrepresentation
 public import Mathlib.LinearAlgebra.Projectivization.Action
 public import Mathlib.LinearAlgebra.Projectivization.Cardinality
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.LinearAlgebra.Charpoly.Basic
-public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.FieldTheory.Finite.GaloisField
 public import Definitions.Def_Compat_Mathlib430
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

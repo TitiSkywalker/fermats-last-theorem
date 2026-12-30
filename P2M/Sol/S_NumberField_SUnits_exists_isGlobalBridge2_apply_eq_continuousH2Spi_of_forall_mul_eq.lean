@@ -9,6 +9,8 @@ public import Definitions.Def_GroupCohomology_RelationHomDefect
 public import Theorems.Thm_Rep_isZero_tateCohomology_ihom_free
 public import Theorems.Thm_Rep_homSeqOne_shortExact
 public import Theorems.Thm_NumberField_SUnits_isGlobalBridge2_apply_map_homSeq_f_eq_continuousH2Spi_of_eq_delta
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_LocalBridge
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

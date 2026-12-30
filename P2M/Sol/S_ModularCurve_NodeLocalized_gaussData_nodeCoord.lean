@@ -2,6 +2,8 @@ module
 public import Mathlib
 public import Theorems.Thm_ModularCurve_modularEval_kroneckerRemainder
 public import Theorems.Thm_ModularCurve_eval_kroneckerRemainder_ne_zero_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_ssJSet_finite
 public import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
 public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
 public import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
@@ -9,6 +11,7 @@ public import Theorems.Thm_ModularCurve_kroneckerCongruence
 public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
 public import Definitions.Def_AlgebraicCurve_SemistableCharts
 public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

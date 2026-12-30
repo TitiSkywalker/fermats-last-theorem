@@ -2,6 +2,7 @@ module
 public import Definitions.Def_CuspidalType_IsCuspidalOfType
 public import P2M.Util
 public import P2M.Sol.S_CuspidalType_exists_semilinearMap_steinberg_quotient_forall_apply_eq_and_exists_basis_eq_of_steinberg_quotient_zmod
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -7,6 +7,7 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Definitions.Def_AlgebraicCurve_CurveModel
 public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Mathlib.RingTheory.Norm.Basic
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

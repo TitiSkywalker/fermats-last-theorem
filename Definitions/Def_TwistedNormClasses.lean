@@ -1,17 +1,15 @@
 module
 public import Definitions.Def_AutomorphicForm_SigmaConjugacy
-public import Mathlib.Tactic.Group
-public import Mathlib.Logic.Function.Iterate
-public import Mathlib.Algebra.BigOperators.Group.List.Basic
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-public import Mathlib.Algebra.Polynomial.Lifts
-public import Mathlib.FieldTheory.Galois.Basic
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import Mathlib.Algebra.Polynomial.Lifts
+import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.RingTheory.Norm.Transitivity
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.Algebra.Group.Conj
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Ring
-public import Mathlib.LinearAlgebra.Matrix.Trace
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Elab.Tactic.RCases
+import Lean.Meta.Tactic.NormCast
+import Std.Time.DateTime.PlainDateTime
+import Std.Time.Zoned.TimeZone
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

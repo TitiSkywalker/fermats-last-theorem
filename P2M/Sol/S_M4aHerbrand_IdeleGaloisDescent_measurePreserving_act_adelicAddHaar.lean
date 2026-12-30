@@ -2,6 +2,7 @@ module
 public import Definitions.Def_M4aHerbrand_IdeleClassVocab
 public import Definitions.Def_NumberField_AdelicHaar
 public import Definitions.Def_HaarMeasure_HaarChar_FiniteOrderAutomorphism
+public import Mathlib
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

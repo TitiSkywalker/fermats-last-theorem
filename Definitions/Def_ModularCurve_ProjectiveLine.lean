@@ -1,7 +1,10 @@
 module
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-public import Mathlib.GroupTheory.GroupAction.Quotient
-public import Mathlib.Data.Finite.Prod
+import Aesop.Tree.Data
+import Batteries.Tactic.OpenPrivate
+import Lean.Meta.Tactic.NormCast
+import Std.Time.DateTime.PlainDateTime
+import Std.Time.Zoned.TimeZone
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

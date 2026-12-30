@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 public import P2M.Util

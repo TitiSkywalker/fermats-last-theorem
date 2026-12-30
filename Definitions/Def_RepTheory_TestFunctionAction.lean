@@ -1,10 +1,16 @@
 module
 public import Mathlib.MeasureTheory.Group.Measure
-public import Mathlib.MeasureTheory.Measure.Haar.Basic
+import Mathlib.Topology.Sets.Compacts
+import Mathlib.Topology.QuasiSeparated
 public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.Algebra.Support
-public import Mathlib.Topology.Algebra.OpenSubgroup
-public import Mathlib.Algebra.Module.BigOperators
+import Mathlib.Topology.Algebra.OpenSubgroup
+import Mathlib.Algebra.Module.BigOperators
+import Aesop.Forward.State
+import Aesop.Frontend.Extension.Init
+import Aesop.Tree.UnsafeQueue
+import Batteries.Data.MLList.Basic
+import Lean.Server.References
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

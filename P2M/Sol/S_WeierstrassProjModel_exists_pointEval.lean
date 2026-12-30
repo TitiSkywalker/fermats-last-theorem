@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Mathlib
 public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
 public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
 public import P2M.Util

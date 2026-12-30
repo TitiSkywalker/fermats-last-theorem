@@ -1,6 +1,13 @@
 module
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import Mathlib.Algebra.CharP.Frobenius
+import Mathlib.Algebra.Polynomial.Eval.SMul
+import Mathlib.Algebra.Polynomial.RingDivision
+import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.RingTheory.Localization.Basic
+import Mathlib.RingTheory.MatrixPolynomialAlgebra
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

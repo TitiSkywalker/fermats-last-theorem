@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

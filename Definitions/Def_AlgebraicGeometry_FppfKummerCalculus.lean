@@ -1,6 +1,13 @@
 module
 public import Definitions.Def_AlgebraicGeometry_FppfH0Identification
+import Mathlib.Algebra.Category.Grp.AB
+import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+import Mathlib.CategoryTheory.Monoidal.Skeleton
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.RingTheory.FractionalIdeal.Basic
 public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+import Std.Time.DateTime.Timestamp
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

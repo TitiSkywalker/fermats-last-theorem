@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import P2M.Util
 public import Definitions.Def_LanglandsTunnell_CubicInduction_KFinite3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicGeometry_FGSubalgebra
+public import Mathlib
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_FGSubalgebra_nonempty_isColimit_cocone
 set_option backward.proofsInPublic true

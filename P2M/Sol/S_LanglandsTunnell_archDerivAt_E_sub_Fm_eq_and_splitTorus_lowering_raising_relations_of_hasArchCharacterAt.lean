@@ -11,6 +11,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Definitions.Def_AutomorphicForm_BorelSubgroup
 public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

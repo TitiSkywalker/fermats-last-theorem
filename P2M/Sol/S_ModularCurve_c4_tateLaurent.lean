@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_TateFormal
+public import Definitions.Def_ModularCurve_JqCoeff
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

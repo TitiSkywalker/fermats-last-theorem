@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_CuspForm_Petersson
+public import Definitions.Def_ModularCurve_PeriodMapBundled
 public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
 public import P2M.Sol.S_CuspForm_finiteDimensional_of_isArithmetic
 set_option backward.proofsInPublic true

@@ -1,7 +1,10 @@
 module
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-public import Definitions.Def_ModularCurve_AtPPackage
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Combinatorics.Matroid.Init
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.L1
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

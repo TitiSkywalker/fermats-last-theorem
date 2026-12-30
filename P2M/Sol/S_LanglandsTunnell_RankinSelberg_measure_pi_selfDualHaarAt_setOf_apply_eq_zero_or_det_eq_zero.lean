@@ -1,5 +1,7 @@
 module
 public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
 public import P2M.Sol.S_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
 set_option backward.proofsInPublic true

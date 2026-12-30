@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_PlacesOf
 public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverSectional
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
 public import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
 public import Theorems.Thm_AlgebraicCurve_exists_closedPoint_range_stalk_eq
 public import P2M.Sol.S_AlgebraicCurve_eq_of_range_stalk_eq

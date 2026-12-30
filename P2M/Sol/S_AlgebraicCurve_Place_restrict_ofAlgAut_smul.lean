@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Mathlib.RingTheory.Norm.Basic
 public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
 public import P2M.Util
 set_option backward.proofsInPublic true

@@ -1,6 +1,19 @@
 module
 public import Definitions.Def_InvariantBaseChange
+import Mathlib.Algebra.Module.LocalizedModule.Basic
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.FieldTheory.IntermediateField.Basic
+import Mathlib.GroupTheory.GroupAction.Ring
+import Mathlib.LinearAlgebra.Alternating.Basic
+import Mathlib.Tactic.Positivity.Finset
 public import Definitions.Def_AdicCompletionTensorRing
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Data.Finsupp.MonomialOrder
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
+import Mathlib.Topology.Algebra.Algebra
+import Mathlib.Topology.Algebra.OpenSubgroup
+import Mathlib.Topology.Algebra.UniformRing
 public import Definitions.Def_StabilizerCompletionAction
 set_option backward.proofsInPublic true
 set_option Elab.async true

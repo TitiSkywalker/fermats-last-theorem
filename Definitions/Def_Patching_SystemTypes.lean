@@ -1,13 +1,9 @@
 module
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
-public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-public import Mathlib.RingTheory.FiniteType
-public import Mathlib.Topology.Algebra.Ring.Basic
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Regular.RegularSequence
-public import Mathlib.Algebra.Module.Torsion.Basic
-public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Mathlib.Order.Filter.Ultrafilter.Defs
-public import Mathlib.Data.ENat.Lattice
+public import Mathlib.LinearAlgebra.Dimension.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
+public import Mathlib
 public import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_natAbs_det
 set_option backward.proofsInPublic true
 set_option Elab.async true

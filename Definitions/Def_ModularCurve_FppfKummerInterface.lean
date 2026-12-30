@@ -1,5 +1,6 @@
 module
-public import Mathlib.Algebra.Exact
+public import Mathlib.Algebra.Exact.Basic
+import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.GroupTheory.Index
 set_option backward.proofsInPublic true
 set_option Elab.async true

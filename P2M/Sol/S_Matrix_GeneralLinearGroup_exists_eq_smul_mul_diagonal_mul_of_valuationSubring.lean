@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import P2M.Util
 public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
 
 set_option backward.proofsInPublic true
 set_option Elab.async true

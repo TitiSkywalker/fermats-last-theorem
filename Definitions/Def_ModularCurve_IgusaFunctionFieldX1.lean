@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_ModularCurve_IgusaFunctionField
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_Differentials
 public import Definitions.Def_ModularCurve_X1
 set_option backward.proofsInPublic true
 set_option Elab.async true

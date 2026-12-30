@@ -1,7 +1,10 @@
 module
 public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import P2M.Util
 public import P2M.Sol.S_DrinfeldCurve_isDomain_coordRing_of_ne_one
+public import Mathlib.Algebra.MvPolynomial.Division
+public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

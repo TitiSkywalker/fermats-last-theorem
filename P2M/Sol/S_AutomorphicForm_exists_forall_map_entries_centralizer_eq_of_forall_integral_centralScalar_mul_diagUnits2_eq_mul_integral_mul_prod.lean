@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Definitions.Def_NumberField_TateGlobalZeta
 public import Definitions.Def_NumberField_IdeleProductMeasure
 public import Definitions.Def_LocalLanglands_HeckeCosetLocal
@@ -8,8 +9,11 @@ public import Definitions.Def_AutomorphicForm_WindingDatum
 public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
 public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+public import Definitions.Def_M4aHerbrand_GenuineDescent
 public import Definitions.Def_AutomorphicForm_WeylIntertwining
 public import Theorems.Thm_AutomorphicForm_glArch_centralScalar_mul_diagUnits2
+public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

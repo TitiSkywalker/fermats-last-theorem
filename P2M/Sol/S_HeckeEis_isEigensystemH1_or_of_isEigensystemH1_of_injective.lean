@@ -3,6 +3,7 @@ public import Mathlib
 public import Definitions.Def_Gamma0HeckeOperatorHom
 public import Definitions.Def_Gamma0CoeffCohomology
 public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_ProjectiveLineMatrixAction
 public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
 public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
 public import Theorems.Thm_ModularCurve_index_heckeUpper

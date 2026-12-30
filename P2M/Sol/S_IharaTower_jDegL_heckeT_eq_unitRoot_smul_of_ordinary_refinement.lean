@@ -8,6 +8,7 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Filtration
 public import Mathlib.Tactic.Module
 public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_HeckeModule_IharaDataAt
 public import Theorems.Thm_IharaLemma_eq_zero_of_mem_cornerSubmodule_of_intertwining_nilpotent
 set_option backward.proofsInPublic true
 set_option Elab.async true

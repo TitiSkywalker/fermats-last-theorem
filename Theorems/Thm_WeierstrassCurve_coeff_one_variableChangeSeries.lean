@@ -2,6 +2,7 @@ module
 public import Definitions.Def_WeierstrassCurve_VariableChangeSeries
 public import P2M.Util
 public import P2M.Sol.S_WeierstrassCurve_coeff_one_variableChangeSeries
+public import Mathlib
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

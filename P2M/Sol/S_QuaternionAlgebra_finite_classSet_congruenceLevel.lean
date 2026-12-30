@@ -1,6 +1,8 @@
 module
 public import Mathlib
 public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
 public import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
 public import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
 public import Theorems.Thm_Submodule_ofFiniteIdele_one

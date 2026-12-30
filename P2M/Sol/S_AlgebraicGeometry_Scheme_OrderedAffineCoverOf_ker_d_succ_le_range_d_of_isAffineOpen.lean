@@ -3,6 +3,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.RingTheory.LocalProperties.Submodule
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
+public import Mathlib
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -2,6 +2,9 @@ module
 public import Definitions.Def_CohCarrier_Tower
 public import Definitions.Def_CuspForm_AuxLevelHeckeModule
 public import Theorems.Thm_CohCarrier_isEis_kernel_pair_of_prime
+public import Theorems.Thm_CohCarrier_heckeT_iDeg_interchange
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
+public import Theorems.Thm_Ihara_exists_principalCongruenceAway_le_of_finiteIndex
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

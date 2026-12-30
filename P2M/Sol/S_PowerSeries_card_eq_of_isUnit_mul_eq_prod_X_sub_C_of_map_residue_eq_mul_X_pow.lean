@@ -7,6 +7,9 @@ public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
 public import Definitions.Def_WeierstrassCurve_FormalGroup
 public import Definitions.Def_WeierstrassCurve_ProjModel
 public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_AlgebraicCurve_SymmetricPower
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
 public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
 public import P2M.Util
 

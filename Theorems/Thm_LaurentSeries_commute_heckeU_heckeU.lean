@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_LaurentSeries_HeckeU
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
 public import Definitions.Def_LaurentSeries_HeckeV
 public import Definitions.Def_ModularCurve_X0
 public import Definitions.Def_ModularCurve_LaurentCoeff

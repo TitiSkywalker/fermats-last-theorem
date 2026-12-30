@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_SemistableChartsComap
 public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
 public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
 public import P2M.Sol.S_RingHom_formallySmooth_and_formallyUnramified_of_directed_union

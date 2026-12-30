@@ -5,6 +5,7 @@ public import Definitions.Def_PDivisibleGroup_Dimension
 public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
 public import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_torsion_of_isFinite_of_flat
+public import Definitions.Def_JacJ1Iface
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

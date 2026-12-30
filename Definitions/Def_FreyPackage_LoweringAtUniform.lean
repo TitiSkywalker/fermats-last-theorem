@@ -10,6 +10,7 @@ public import Definitions.Def_GaloisRep_GlobalUnramifiedAt
 public import Definitions.Def_FreyPackage_GaloisRep
 public import Definitions.Def_FreyPackage_ExchangeCase
 public import Definitions.Def_FreyPackage_LoweringAt
+public import Definitions.Def_FreyPackage_AtPNewLowering
 public import Definitions.Def_WeierstrassCurve_Semistability
 set_option backward.proofsInPublic true
 set_option Elab.async true

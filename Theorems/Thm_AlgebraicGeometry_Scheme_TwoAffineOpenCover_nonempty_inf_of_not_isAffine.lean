@@ -2,6 +2,7 @@ module
 public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 public import P2M.Util
 public import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_inf_of_not_isAffine
+public import Mathlib
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

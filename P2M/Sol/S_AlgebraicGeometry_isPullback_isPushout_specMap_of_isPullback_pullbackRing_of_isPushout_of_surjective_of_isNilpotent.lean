@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
 public import P2M.Sol.S_CommRingCat_isPushout_of_isPullback_of_isPullback_of_isPushout_of_surjective
 public import P2M.Sol.S_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
 set_option backward.proofsInPublic true

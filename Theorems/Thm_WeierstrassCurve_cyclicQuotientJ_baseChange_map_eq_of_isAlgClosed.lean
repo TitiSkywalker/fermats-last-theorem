@@ -1,8 +1,11 @@
 module
 public import Mathlib
 public import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
 public import P2M.Util
 public import P2M.Sol.S_WeierstrassCurve_cyclicQuotientJ_baseChange_map_eq_of_isAlgClosed
+public import Definitions.Def_WeierstrassCurve_VeluBundledMap
+public import Definitions.Def_WeierstrassCurve_VeluEquivariance
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

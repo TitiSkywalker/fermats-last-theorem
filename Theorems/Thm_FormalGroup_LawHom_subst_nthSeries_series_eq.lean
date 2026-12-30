@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_FormalGroup_NSeries
+public import Mathlib
 public import Definitions.Def_FormalGroup_DrinfeldBasis
 public import Definitions.Def_FormalGroup_PointTransport
 public import P2M.Util

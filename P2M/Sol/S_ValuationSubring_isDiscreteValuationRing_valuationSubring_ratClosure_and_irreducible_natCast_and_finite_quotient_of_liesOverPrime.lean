@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_ValuationSubring_CompletionDecompositionAction
 public import Definitions.Def_FLTPrelim_Ramification
 public import P2M.Util
 set_option backward.proofsInPublic true

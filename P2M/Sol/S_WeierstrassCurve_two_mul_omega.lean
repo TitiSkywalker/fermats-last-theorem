@@ -1,6 +1,8 @@
 module
 public import Definitions.Def_EllipticCurve_DivisionPolynomialOmega
 public import Definitions.Def_WeierstrassCurve_EDSEngine
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import Mathlib.Data.Fin.Tuple.Sort
 public import P2M.Util
 set_option backward.proofsInPublic true
 set_option Elab.async true

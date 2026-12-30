@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 public import P2M.Util
 public import P2M.Sol.S_CerednikDrinfeld_SpecialFormal_frobSeries_comp_map_residueMap_eq_map_residueMap_comp_frobSeries
 set_option backward.proofsInPublic true

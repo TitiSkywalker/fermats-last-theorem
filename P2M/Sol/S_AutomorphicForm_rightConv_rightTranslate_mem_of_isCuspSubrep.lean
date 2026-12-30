@@ -1,6 +1,7 @@
 module
 public import Definitions.Def_AutomorphicForm_CuspidalConstituent
 public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar

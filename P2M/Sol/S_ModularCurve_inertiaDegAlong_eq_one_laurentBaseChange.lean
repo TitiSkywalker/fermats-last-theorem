@@ -3,6 +3,7 @@ public import Definitions.Def_ModularCurve_HeckeOperator
 public import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
 public import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionField
 public import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_of_isAlgClosed
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

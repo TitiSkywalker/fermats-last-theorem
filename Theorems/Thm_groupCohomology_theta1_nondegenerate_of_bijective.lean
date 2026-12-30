@@ -1,5 +1,6 @@
 module
 public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Mathlib
 public import Definitions.Def_GroupCohomology_Selmer
 public import P2M.Util
 public import P2M.Sol.S_groupCohomology_theta1_nondegenerate_of_bijective

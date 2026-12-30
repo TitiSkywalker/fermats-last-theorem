@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import Definitions.Def_SheafOfModules_Monoidal
+public import P2M.Util
 
 set_option backward.proofsInPublic true
 set_option Elab.async true

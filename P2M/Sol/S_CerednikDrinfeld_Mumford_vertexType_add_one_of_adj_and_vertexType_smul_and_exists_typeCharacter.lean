@@ -1,6 +1,9 @@
 module
 public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
 public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Mathlib.Algebra.Exact
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Data.ZMod.QuotientRing
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.FinCases

@@ -1,5 +1,7 @@
 module
 public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+public import P2M.Sol.S_Int_exists_modEq_and_modEq_and_isCoprime
+public import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers
 public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
 public import Definitions.Def_AdelicDock_LocalEmbedding
 set_option backward.proofsInPublic true
